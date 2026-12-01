@@ -282,14 +282,15 @@ namespace Stripe
             {
                 using (var document = System.Text.Json.JsonDocument.Parse(content))
                 {
+                    var root = document.RootElement;
+                    var isObject = root.ValueKind == System.Text.Json.JsonValueKind.Object;
+
                     if (statusCode == HttpStatusCode.OK)
                     {
-                        return null;
+                        return isObject ? null : RequestTelemetry.Outcome.InvalidResponseError;
                     }
 
-                    var root = document.RootElement;
-                    return root.ValueKind == System.Text.Json.JsonValueKind.Object
-                        && root.TryGetProperty("error", out _)
+                    return isObject && root.TryGetProperty("error", out _)
                         ? RequestTelemetry.Outcome.ApiError
                         : RequestTelemetry.Outcome.InvalidResponseError;
                 }
@@ -390,8 +391,6 @@ namespace Stripe
                         includeStatus: false);
                     throw;
                 }
-
-                stopwatch.Stop();
 
                 if (!this.ShouldRetry(
                     retry,

@@ -255,6 +255,32 @@ namespace StripeTests
             Assert.Equal(200, metrics.GetProperty("http_status").GetInt32());
         }
 
+        [Theory]
+        [InlineData("null")]
+        [InlineData("[]")]
+        public void NonObjectJsonSuccessBodyIsInvalidResponse(string body)
+        {
+            var metrics = this.SendAndGetMetrics(
+                maxNetworkRetries: 0,
+                (_) => JsonResponse(HttpStatusCode.OK, body, null));
+
+            Assert.Equal("invalid_response", metrics.GetProperty("error").GetString());
+            Assert.Equal(200, metrics.GetProperty("http_status").GetInt32());
+        }
+
+        [Fact]
+        public void DurationIncludesReadingTheResponseBody()
+        {
+            var metrics = this.SendAndGetMetrics(
+                maxNetworkRetries: 0,
+                (_) => new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new SlowBodyContent("{}", TimeSpan.FromMilliseconds(300)),
+                });
+
+            Assert.True(metrics.GetProperty("request_duration_ms").GetInt64() >= 250);
+        }
+
         [Fact]
         public void ConnectionErrorIsRecordedWithoutStatusOrRequestId()
         {
@@ -529,6 +555,32 @@ namespace StripeTests
                     Headers = { { "Request-Id", requestId } },
                     Content = new StringContent("{}", Encoding.UTF8),
                 };
+            }
+        }
+
+        private sealed class SlowBodyContent : HttpContent
+        {
+            private readonly byte[] body;
+            private readonly TimeSpan delay;
+
+            public SlowBodyContent(string body, TimeSpan delay)
+            {
+                this.body = Encoding.UTF8.GetBytes(body);
+                this.delay = delay;
+            }
+
+            protected override async Task SerializeToStreamAsync(
+                System.IO.Stream stream,
+                System.Net.TransportContext context)
+            {
+                await Task.Delay(this.delay).ConfigureAwait(false);
+                await stream.WriteAsync(this.body, 0, this.body.Length).ConfigureAwait(false);
+            }
+
+            protected override bool TryComputeLength(out long length)
+            {
+                length = this.body.Length;
+                return true;
             }
         }
     }
