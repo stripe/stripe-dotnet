@@ -196,8 +196,9 @@ namespace Stripe
             this.RecordMetrics(
                 sent,
                 request,
-                ClassifyBody(response.StatusCode, content),
-                includeStatus: true);
+                null,
+                includeStatus: true,
+                responseBody: content);
 
             return new StripeResponse(response.StatusCode, response.Headers, content)
             {
@@ -309,7 +310,8 @@ namespace Stripe
             SentRequest sent,
             StripeRequest request,
             string error,
-            bool includeStatus)
+            bool includeStatus,
+            string responseBody = null)
         {
             if (!this.EnableTelemetry)
             {
@@ -318,6 +320,11 @@ namespace Stripe
 
             try
             {
+                if (responseBody != null)
+                {
+                    error = ClassifyBody(sent.Response.StatusCode, responseBody);
+                }
+
                 var outcome = new RequestTelemetry.Outcome
                 {
                     Error = error,
