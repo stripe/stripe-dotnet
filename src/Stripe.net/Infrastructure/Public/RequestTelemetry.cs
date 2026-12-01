@@ -62,22 +62,50 @@ namespace Stripe
         /// <param name="usage">Tracked behaviors.</param>
         public void MaybeEnqueueMetrics(HttpResponseMessage response, TimeSpan duration, List<string> usage)
         {
-            if (!response.Headers.Contains("Request-Id"))
-            {
-                return;
-            }
+            this.MaybeEnqueueMetrics(
+                new Outcome
+                {
+                    RequestId = GetRequestId(response),
+                    HttpStatus = (int)response.StatusCode,
+                },
+                duration,
+                usage);
+        }
 
+        /// <summary>
+        /// Enqueues a metrics item describing the terminal outcome of a request, unless the
+        /// queue is full or a metric ID cannot be generated. Never throws.
+        /// </summary>
+        /// <param name="outcome">The outcome of the request.</param>
+        /// <param name="duration">The request duration.</param>
+        /// <param name="usage">Tracked behaviors.</param>
+        internal void MaybeEnqueueMetrics(Outcome outcome, TimeSpan duration, List<string> usage)
+        {
             if (this.prevRequestMetrics.Count >= MaxRequestMetricsQueueSize)
             {
                 return;
             }
 
-            var requestId = response.Headers.GetValues("Request-Id").First();
+            string requestMetricId;
+            try
+            {
+                requestMetricId = Guid.NewGuid().ToString();
+            }
+            catch (Exception)
+            {
+                // Telemetry must not change the result of the API request.
+                return;
+            }
 
             var metrics = new RequestMetrics
             {
-                RequestId = requestId,
+                RequestId = string.IsNullOrEmpty(outcome.RequestId) ? null : outcome.RequestId,
+                HttpStatus = outcome.HttpStatus,
+                Error = outcome.Error,
+                RequestStartMs = outcome.RequestStartMs,
+                RetryCount = outcome.RetryCount,
                 RequestDurationMs = (long)duration.TotalMilliseconds,
+                RequestMetricId = requestMetricId,
             };
 
             if (usage != null && usage.Count > 0)
@@ -86,6 +114,32 @@ namespace Stripe
             }
 
             this.prevRequestMetrics.Enqueue(metrics);
+        }
+
+        private static string GetRequestId(HttpResponseMessage response)
+        {
+            return response.Headers.Contains("Request-Id")
+                ? response.Headers.GetValues("Request-Id").First()
+                : null;
+        }
+
+        /// <summary>The terminal outcome of a client request.</summary>
+        internal class Outcome
+        {
+            public const string TimeoutError = "timeout";
+            public const string ConnectionError = "connection_error";
+            public const string InvalidResponseError = "invalid_response";
+            public const string ApiError = "api_error";
+
+            public string RequestId { get; set; }
+
+            public int? HttpStatus { get; set; }
+
+            public string Error { get; set; }
+
+            public long RequestStartMs { get; set; }
+
+            public int RetryCount { get; set; }
         }
 
         private class ClientTelemetryPayload
@@ -97,16 +151,40 @@ namespace Stripe
 
         private class RequestMetrics
         {
-            [JsonProperty("request_id")]
+            [JsonProperty("request_id", NullValueHandling = NullValueHandling.Ignore)]
             [STJS.JsonPropertyName("request_id")]
+            [STJS.JsonIgnore(Condition = STJS.JsonIgnoreCondition.WhenWritingNull)]
             public string RequestId { get; set; }
+
+            [JsonProperty("http_status", NullValueHandling = NullValueHandling.Ignore)]
+            [STJS.JsonPropertyName("http_status")]
+            [STJS.JsonIgnore(Condition = STJS.JsonIgnoreCondition.WhenWritingNull)]
+            public int? HttpStatus { get; set; }
+
+            [JsonProperty("error", NullValueHandling = NullValueHandling.Ignore)]
+            [STJS.JsonPropertyName("error")]
+            [STJS.JsonIgnore(Condition = STJS.JsonIgnoreCondition.WhenWritingNull)]
+            public string Error { get; set; }
+
+            [JsonProperty("request_start_ms")]
+            [STJS.JsonPropertyName("request_start_ms")]
+            public long RequestStartMs { get; set; }
+
+            [JsonProperty("retry_count")]
+            [STJS.JsonPropertyName("retry_count")]
+            public int RetryCount { get; set; }
 
             [JsonProperty("request_duration_ms")]
             [STJS.JsonPropertyName("request_duration_ms")]
             public long RequestDurationMs { get; set; }
 
-            [JsonProperty("usage")]
+            [JsonProperty("request_metric_id")]
+            [STJS.JsonPropertyName("request_metric_id")]
+            public string RequestMetricId { get; set; }
+
+            [JsonProperty("usage", NullValueHandling = NullValueHandling.Ignore)]
             [STJS.JsonPropertyName("usage")]
+            [STJS.JsonIgnore(Condition = STJS.JsonIgnoreCondition.WhenWritingNull)]
             public List<string> Usage { get; set; }
         }
     }
