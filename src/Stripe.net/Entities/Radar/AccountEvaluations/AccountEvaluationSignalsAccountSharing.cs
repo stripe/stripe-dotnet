@@ -8,6 +8,10 @@ namespace Stripe.Radar
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
     public class AccountEvaluationSignalsAccountSharing : StripeEntity<AccountEvaluationSignalsAccountSharing>
     {
+        [JsonProperty("additional_details")]
+        [STJS.JsonPropertyName("additional_details")]
+        public AccountEvaluationSignalsAccountSharingAdditionalDetails AdditionalDetails { get; set; }
+
         /// <summary>
         /// Score for this signal (float between 0.0-100.0).
         /// </summary>

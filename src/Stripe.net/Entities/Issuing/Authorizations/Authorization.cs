@@ -60,6 +60,14 @@ namespace Stripe.Issuing
         public bool Approved { get; set; }
 
         /// <summary>
+        /// Details about ATM activity, such as the ATM name and location. Present only for ATM
+        /// transactions (MCC 6011) on supported networks; null otherwise.
+        /// </summary>
+        [JsonProperty("atm_data")]
+        [STJS.JsonPropertyName("atm_data")]
+        public AuthorizationAtmData AtmData { get; set; }
+
+        /// <summary>
         /// How the card details were provided.
         /// One of: <c>chip</c>, <c>contactless</c>, <c>keyed_in</c>, <c>online</c>, or
         /// <c>swipe</c>.

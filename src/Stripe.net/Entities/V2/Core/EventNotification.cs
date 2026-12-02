@@ -87,9 +87,9 @@ namespace Stripe.V2.Core
 
             // Scope the client to this event's own context (clearing any Stripe-Account the
             // caller's client was configured with) so that fetching the event or its related
-            // object never leaks a stale connected-account header alongside the event's context.
-            // If the event carries no context, there's nothing to scope: use the client as-is.
-            en.Client = en.Context != null ? client.WithStripeContext(en.Context) : client;
+            // object never sends the client's default account or context instead. A platform-owned
+            // event has no context, so its client sends neither header.
+            en.Client = client.WithStripeContext(en.Context);
 
             return en;
         }

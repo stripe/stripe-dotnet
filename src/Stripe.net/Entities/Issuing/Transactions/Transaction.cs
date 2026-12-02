@@ -50,6 +50,14 @@ namespace Stripe.Issuing
         [STJS.JsonPropertyName("amount_details")]
         public TransactionAmountDetails AmountDetails { get; set; }
 
+        /// <summary>
+        /// Details about ATM activity, such as the ATM name and location. Present only for ATM
+        /// transactions (MCC 6011) on supported networks; null otherwise.
+        /// </summary>
+        [JsonProperty("atm_data")]
+        [STJS.JsonPropertyName("atm_data")]
+        public TransactionAtmData AtmData { get; set; }
+
         #region Expandable Authorization
 
         /// <summary>

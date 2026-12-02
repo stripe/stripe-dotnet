@@ -17,7 +17,7 @@ namespace Stripe.TestHelpers
 
         /// <summary>
         /// The blockchain network of the simulated crypto deposit.
-        /// One of: <c>base</c>, <c>ethereum</c>, <c>polygon</c>, <c>solana</c>, or <c>tempo</c>.
+        /// One of: <c>base</c>, <c>solana</c>, or <c>tempo</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -27,7 +27,9 @@ namespace Stripe.TestHelpers
 
         /// <summary>
         /// The token currency of the simulated crypto deposit.
-        /// One of: <c>usdc</c>, <c>usdg</c>, or <c>usdp</c>.
+        /// One of: <c>ousd</c>, <c>phantom_cash</c>, or <c>usdc</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
         [JsonProperty("token_currency")]
         [STJS.JsonPropertyName("token_currency")]
