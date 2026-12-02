@@ -14,5 +14,12 @@ namespace Stripe
         [JsonProperty("buyer_id")]
         [STJS.JsonPropertyName("buyer_id")]
         public string BuyerId { get; set; }
+
+        /// <summary>
+        /// ID of the multi-use Mandate created by, or used to make, this Toss Pay payment.
+        /// </summary>
+        [JsonProperty("mandate")]
+        [STJS.JsonPropertyName("mandate")]
+        public string Mandate { get; set; }
     }
 }

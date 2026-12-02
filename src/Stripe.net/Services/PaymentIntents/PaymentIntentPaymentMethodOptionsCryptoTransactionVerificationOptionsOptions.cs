@@ -10,7 +10,7 @@ namespace Stripe
     {
         /// <summary>
         /// The network on which the transaction was submitted.
-        /// One of: <c>base</c>, <c>ethereum</c>, <c>polygon</c>, <c>solana</c>, or <c>tempo</c>.
+        /// One of: <c>base</c>, <c>solana</c>, or <c>tempo</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

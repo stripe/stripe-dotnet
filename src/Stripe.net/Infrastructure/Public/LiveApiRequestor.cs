@@ -367,12 +367,9 @@ namespace Stripe
             {
                 // Scope the requestor to this event's own context (clearing any Stripe-Account
                 // this requestor was configured with) so that fetching the event's related
-                // object never leaks a stale connected-account header alongside the event's
-                // context. If the event carries no context, there's nothing to scope: use the
-                // requestor as-is.
-                v2Event.Requestor = string.IsNullOrEmpty(v2Event.Context)
-                    ? this
-                    : this.WithStripeContext(v2Event.Context);
+                // object never sends this requestor's default account or context instead. A
+                // platform-owned event has no context, so its requestor sends neither header.
+                v2Event.Requestor = this.WithStripeContext(v2Event.Context);
             }
 
             return obj;

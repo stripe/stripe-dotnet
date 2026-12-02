@@ -48,6 +48,16 @@ namespace Stripe
         public DateTime Created { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
+        /// How was the exemption created.
+        /// One of: <c>automatic_customer_liability_shift</c>, or <c>manual</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
+        /// </summary>
+        [JsonProperty("creation_source")]
+        [STJS.JsonPropertyName("creation_source")]
+        public string CreationSource { get; set; }
+
+        /// <summary>
         /// ID of the customer this tax exemption belongs to.
         /// </summary>
         [JsonProperty("customer")]
