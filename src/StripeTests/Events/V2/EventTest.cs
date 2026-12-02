@@ -1,6 +1,7 @@
 namespace StripeTests.V2
 {
     using System;
+    using System.Collections.Generic;
     using System.Linq;
     using System.Net.Http;
     using System.Security.Cryptography;
@@ -65,6 +66,21 @@ namespace StripeTests.V2
                   ""type"": ""billing.meter"",
                   ""url"": ""/v1/billing/meters/me_123"",
                   ""stripe_context"": ""acct_123""
+                }
+              }";
+
+        // A platform-owned event: same as v2KnownEventPayload, but with no context.
+        private static string v2KnownPlatformEventPayload =
+            @"{
+                ""id"": ""evt_234"",
+                ""object"": ""v2.core.event"",
+                ""type"": ""v1.billing.meter.error_report_triggered"",
+                ""created"": ""2022-02-15T00:27:45.330Z"",
+                ""livemode"": true,
+                ""related_object"": {
+                  ""id"": ""me_123"",
+                  ""type"": ""billing.meter"",
+                  ""url"": ""/v1/billing/meters/me_123""
                 }
               }";
 
@@ -157,6 +173,28 @@ namespace StripeTests.V2
             using var hmac = new HMACSHA256(keyBytes);
             byte[] hashBytes = hmac.ComputeHash(messageBytes);
             return StringUtils.ToHexString(hashBytes);
+        }
+
+        /// <summary>
+        /// Asserts that every recorded request was scoped to the event's own context: a
+        /// platform-owned event sends neither Stripe-Account nor Stripe-Context, and an event
+        /// with a context sends only that context.
+        /// </summary>
+        private static void AssertScopedToEventContext(List<HttpRequestMessage> requests, bool platformOwned)
+        {
+            Assert.NotEmpty(requests);
+            foreach (var request in requests)
+            {
+                Assert.False(request.Headers.Contains("Stripe-Account"), $"unexpected Stripe-Account header on {request.RequestUri}");
+                if (platformOwned)
+                {
+                    Assert.False(request.Headers.Contains("Stripe-Context"), $"unexpected Stripe-Context header on {request.RequestUri}");
+                }
+                else
+                {
+                    Assert.Equal(new[] { "context 123" }, request.Headers.GetValues("Stripe-Context"));
+                }
+            }
         }
 
         /// <summary>
@@ -256,6 +294,44 @@ namespace StripeTests.V2
                 StripeAccount = stripeAccount,
                 HttpClient = httpClient,
             });
+        }
+
+        /// <summary>
+        /// Builds a client configured with both a default Stripe-Account and a default
+        /// Stripe-Context, wired to the shared mock HTTP handler.
+        /// </summary>
+        private StripeClient BuildClientWithDefaultAccountAndContext()
+        {
+            var httpClient = new SystemNetHttpClient(new HttpClient(this.MockHttpClientFixture.MockHandler.Object));
+            return new StripeClient(new StripeClientOptions
+            {
+                ApiKey = "sk_test_123",
+                StripeAccount = "acct_default",
+                StripeContext = "ctx_default",
+                HttpClient = httpClient,
+            });
+        }
+
+        /// <summary>
+        /// Sets up the mock http client to answer any request with the given payload, recording
+        /// every request it receives from now on.
+        /// </summary>
+        /// <param name="payload">The json payload to respond with.</param>
+        /// <returns>The list the requests are recorded into.</returns>
+        private List<HttpRequestMessage> CaptureRequests(string payload)
+        {
+            var requests = new List<HttpRequestMessage>();
+            this.MockHttpClientFixture.MockHandler.Protected()
+                .Setup<Task<HttpResponseMessage>>(
+                    "SendAsync",
+                    ItExpr.IsAny<HttpRequestMessage>(),
+                    ItExpr.IsAny<CancellationToken>())
+                .Callback<HttpRequestMessage, CancellationToken>((request, _) => requests.Add(request))
+                .ReturnsAsync(() => new HttpResponseMessage
+                {
+                    Content = new StringContent(payload),
+                });
+            return requests;
         }
 
         [Fact]
@@ -553,6 +629,75 @@ namespace StripeTests.V2
                         m.Headers.Contains("Stripe-Context") &&
                         m.Headers.GetValues("Stripe-Context").First() == "context 123"),
                     ItExpr.IsAny<CancellationToken>());
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task FetchEventFromNotifIsScopedToEventContext(bool platformOwned)
+        {
+            var payload = platformOwned ? v2KnownPlatformEventPayload : v2KnownEventPayload;
+            var client = this.BuildClientWithDefaultAccountAndContext();
+            var notif = this.AssertAndCast<V1BillingMeterErrorReportTriggeredEventNotification>(
+                client.ParseEventNotification(payload, GenerateSigHeader(payload), WebhookSecret));
+
+            var requests = this.CaptureRequests(payload);
+            var fetched = await notif.FetchEventAsync();
+            Assert.Equal("evt_234", fetched.Id);
+            AssertScopedToEventContext(requests, platformOwned);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task FetchRelatedObjectFromNotifIsScopedToEventContext(bool platformOwned)
+        {
+            var payload = platformOwned ? v2KnownPlatformEventPayload : v2KnownEventPayload;
+            var client = this.BuildClientWithDefaultAccountAndContext();
+            var notif = this.AssertAndCast<V1BillingMeterErrorReportTriggeredEventNotification>(
+                client.ParseEventNotification(payload, GenerateSigHeader(payload), WebhookSecret));
+
+            var requests = this.CaptureRequests(meterPayload);
+            var relatedObject = await notif.FetchRelatedObjectAsync();
+            Assert.Equal("meter_123", relatedObject.Id);
+            AssertScopedToEventContext(requests, platformOwned);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task FetchRelatedObjectFromFetchedEventIsScopedToEventContext(bool platformOwned)
+        {
+            var payload = platformOwned ? v2KnownPlatformEventPayload : v2KnownEventPayload;
+            var client = this.BuildClientWithDefaultAccountAndContext();
+            var notif = this.AssertAndCast<V1BillingMeterErrorReportTriggeredEventNotification>(
+                client.ParseEventNotification(payload, GenerateSigHeader(payload), WebhookSecret));
+
+            this.MockResponse(payload);
+            var stripeEvent = await notif.FetchEventAsync();
+
+            var requests = this.CaptureRequests(meterPayload);
+            var relatedObject = await stripeEvent.FetchRelatedObjectAsync();
+            Assert.Equal("meter_123", relatedObject.Id);
+            AssertScopedToEventContext(requests, platformOwned);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task FetchRelatedObjectFromRetrievedEventIsScopedToEventContext(bool platformOwned)
+        {
+            var payload = platformOwned ? v2KnownPlatformEventPayload : v2KnownEventPayload;
+            var client = this.BuildClientWithDefaultAccountAndContext();
+
+            this.MockResponse(payload);
+            var stripeEvent = this.AssertAndCast<V1BillingMeterErrorReportTriggeredEvent>(
+                await client.V2.Core.Events.GetAsync("evt_234"));
+
+            var requests = this.CaptureRequests(meterPayload);
+            var relatedObject = await stripeEvent.FetchRelatedObjectAsync();
+            Assert.Equal("meter_123", relatedObject.Id);
+            AssertScopedToEventContext(requests, platformOwned);
         }
 
         [Fact]
