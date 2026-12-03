@@ -77,15 +77,13 @@ namespace Stripe
             // The end of the section generated from our OpenAPI spec
         };
 
-        // Deprecated in .NET 9; but tls 1.2 became a default after .NET Framework 4.7
-#if !NET9_0_OR_GREATER
+        // ServicePointManager only affects HttpClient on .NET Framework (modern .NET's
+        // SocketsHttpHandler ignores it), so this is only needed where we might be running on it.
+#if NETFRAMEWORK || NETSTANDARD2_0
         static SystemNetHttpClient()
         {
-            // Enable support for TLS 1.2, as Stripe's API requires it. This should only be
-            // necessary for .NET Framework 4.5 as more recent runtimes should have TLS 1.2 enabled
-            // by default, but it can be disabled in some environments.
-            ServicePointManager.SecurityProtocol = ServicePointManager.SecurityProtocol |
-                SecurityProtocolType.Tls12;
+            ServicePointManager.SecurityProtocol =
+                EnsureTls12Enabled(ServicePointManager.SecurityProtocol);
         }
 #endif
 
@@ -221,6 +219,35 @@ namespace Stripe
             }
 
             return string.Empty;
+        }
+
+        /// <summary>
+        /// Returns the protocols to use so that TLS 1.2 (which Stripe's API requires) is enabled,
+        /// without capping the connection at TLS 1.2.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// When <paramref name="current"/> is <c>SecurityProtocolType.SystemDefault</c>
+        /// (the default for apps targeting .NET Framework 4.7+), the OS picks the protocol version,
+        /// which includes TLS 1.3 where it's supported. Since <c>SystemDefault</c> is <c>0</c>,
+        /// OR-ing <c>Tls12</c> into it would replace "let the OS decide" with "TLS 1.2 only",
+        /// so we leave it alone.
+        /// </para>
+        /// <para>
+        /// Otherwise, an explicit set of protocols is in use (e.g. <c>Ssl3 | Tls</c> on apps
+        /// targeting .NET Framework 4.6 or earlier), so we add TLS 1.2 to it.
+        /// </para>
+        /// </remarks>
+        internal static SecurityProtocolType EnsureTls12Enabled(SecurityProtocolType current)
+        {
+            // SecurityProtocolType.SystemDefault (0) isn't defined in the net462 reference
+            // assemblies, so compare against the raw value.
+            if (current == (SecurityProtocolType)0)
+            {
+                return current;
+            }
+
+            return current | SecurityProtocolType.Tls12;
         }
 
         private async Task<(HttpResponseMessage responseMessage, int retries)> SendHttpRequest(

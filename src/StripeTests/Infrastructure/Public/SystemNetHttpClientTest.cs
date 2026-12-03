@@ -16,6 +16,14 @@ namespace StripeTests
 
     public class SystemNetHttpClientTest : BaseStripeTest
     {
+        // Raw SecurityProtocolType values, since some members are obsolete on modern .NET and
+        // SystemDefault/Tls13 aren't in the net462 reference assemblies.
+        private const SecurityProtocolType SystemDefault = (SecurityProtocolType)0;
+        private const SecurityProtocolType Ssl3 = (SecurityProtocolType)48;
+        private const SecurityProtocolType Tls10 = (SecurityProtocolType)192;
+        private const SecurityProtocolType Tls12 = (SecurityProtocolType)3072;
+        private const SecurityProtocolType Tls13 = (SecurityProtocolType)12288;
+
         public SystemNetHttpClientTest(MockHttpClientFixture mockHttpClientFixture)
             : base(mockHttpClientFixture)
         {
@@ -209,6 +217,29 @@ namespace StripeTests
         {
             var result = SystemNetHttpClient.DetectAIAgent(key => null);
             Assert.Equal(string.Empty, result);
+        }
+
+        [Fact]
+        public void EnsureTls12EnabledLeavesSystemDefaultAlone()
+        {
+            // OR-ing Tls12 into SystemDefault (0) would cap the connection at TLS 1.2 and prevent
+            // the OS from negotiating TLS 1.3.
+            Assert.Equal(SystemDefault, SystemNetHttpClient.EnsureTls12Enabled(SystemDefault));
+        }
+
+        [Fact]
+        public void EnsureTls12EnabledAddsTls12ToLegacyDefaults()
+        {
+            Assert.Equal(
+                Ssl3 | Tls10 | Tls12,
+                SystemNetHttpClient.EnsureTls12Enabled(Ssl3 | Tls10));
+        }
+
+        [Fact]
+        public void EnsureTls12EnabledPreservesExplicitTls13()
+        {
+            Assert.Equal(Tls12 | Tls13, SystemNetHttpClient.EnsureTls12Enabled(Tls13));
+            Assert.Equal(Tls12 | Tls13, SystemNetHttpClient.EnsureTls12Enabled(Tls12 | Tls13));
         }
 
         [Fact]
