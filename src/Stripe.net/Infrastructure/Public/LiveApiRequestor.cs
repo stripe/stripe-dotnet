@@ -105,10 +105,12 @@ namespace Stripe
         /// scoping applied to deserialized <see cref="V2.Core.Event"/> objects.
         /// </summary>
         /// <param name="context">The StripeContext to scope the new requestor to.</param>
+        /// <param name="apiKey">The API key for the scoped requestor, or null to keep the current key.</param>
         /// <returns>A new LiveApiRequestor scoped to <paramref name="context"/>.</returns>
-        internal LiveApiRequestor WithStripeContext(StripeContext context)
+        internal LiveApiRequestor WithStripeContext(StripeContext context, string apiKey = null)
         {
             var scopedOptions = this.clientOptions.Clone();
+            scopedOptions.ApiKey = apiKey ?? scopedOptions.ApiKey;
             scopedOptions.StripeAccount = null;
             scopedOptions.StripeContext = context;
 
@@ -138,7 +140,7 @@ namespace Stripe
             var response = await this.HttpClient.MakeRequestAsync(request, cancellationToken)
                 .ConfigureAwait(false);
 
-            return this.ProcessResponse<T>(response, apiMode);
+            return this.ProcessResponse<T>(response, apiMode, request.AuthorizationHeader.Parameter);
         }
 
         public override async Task<Stream> RequestStreamingAsync(
@@ -324,7 +326,7 @@ namespace Stripe
                 apiMode);
         }
 
-        private T ProcessResponse<T>(StripeResponse response, ApiMode apiMode)
+        private T ProcessResponse<T>(StripeResponse response, ApiMode apiMode, string apiKey)
             where T : IStripeEntity
         {
             if (response.StatusCode != HttpStatusCode.OK)
@@ -365,11 +367,17 @@ namespace Stripe
             // and ensure the type exposes an internal Requestor property.
             if (obj is V2.Core.Event v2Event)
             {
-                // Scope the requestor to this event's own context (clearing any Stripe-Account
-                // this requestor was configured with) so that fetching the event's related
-                // object never sends this requestor's default account or context instead. A
-                // platform-owned event has no context, so its requestor sends neither header.
-                v2Event.Requestor = this.WithStripeContext(v2Event.Context);
+                v2Event.Requestor = this.WithStripeContext(v2Event.Context, apiKey);
+            }
+            else if (obj is V2.StripeList<V2.Core.Event> eventList && eventList.Data != null)
+            {
+                foreach (var item in eventList.Data)
+                {
+                    if (item != null)
+                    {
+                        item.Requestor = this.WithStripeContext(item.Context, apiKey);
+                    }
+                }
             }
 
             return obj;
