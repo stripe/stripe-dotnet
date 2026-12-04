@@ -282,6 +282,13 @@ namespace Stripe.V2.Core
         public AccountCreateConfigurationMerchantCapabilitiesPaycoPaymentsOptions PaycoPayments { get; set; }
 
         /// <summary>
+        /// Allows an eligible account to perform Billing operations that facilitate money movement.
+        /// </summary>
+        [JsonProperty("payment_instruction")]
+        [STJS.JsonPropertyName("payment_instruction")]
+        public AccountCreateConfigurationMerchantCapabilitiesPaymentInstructionOptions PaymentInstruction { get; set; }
+
+        /// <summary>
         /// Allow the merchant to process PayNow payments.
         /// </summary>
         [JsonProperty("paynow_payments")]

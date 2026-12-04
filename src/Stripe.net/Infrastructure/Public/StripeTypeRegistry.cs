@@ -177,6 +177,8 @@ namespace Stripe
                 { "person", typeof(Person) },
                 { "plan", typeof(Plan) },
                 { "price", typeof(Price) },
+                { "pricing_experiment", typeof(PricingExperiment) },
+                { "pricing_experiment_assignment", typeof(PricingExperimentAssignment) },
                 { "privacy.redaction_job", typeof(Privacy.RedactionJob) },
                 {
                     "privacy.redaction_job_validation_error", typeof(
@@ -334,6 +336,10 @@ namespace Stripe
                 { "v2.core.account_person", typeof(V2.Core.AccountPerson) },
                 { "v2.core.account_person_token", typeof(V2.Core.AccountPersonToken) },
                 { "v2.core.account_session", typeof(V2.Core.AccountSession) },
+                {
+                    "v2.core.account_tax_information_requirements_update_result", typeof(
+                    V2.Core.AccountTaxInformationRequirementsUpdateResult)
+                },
                 { "v2.core.account_token", typeof(V2.Core.AccountToken) },
                 { "v2.core.approval_request", typeof(V2.Core.ApprovalRequest) },
                 { "v2.core.batch_job", typeof(V2.Core.BatchJob) },

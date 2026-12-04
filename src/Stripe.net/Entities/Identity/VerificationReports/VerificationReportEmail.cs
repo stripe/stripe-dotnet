@@ -74,6 +74,13 @@ namespace Stripe.Identity
         public decimal ObservedEmailTenureDays { get; set; }
 
         /// <summary>
+        /// Whether ownership of the email address has been verified.
+        /// </summary>
+        [JsonProperty("ownership_verified")]
+        [STJS.JsonPropertyName("ownership_verified")]
+        public bool OwnershipVerified { get; set; }
+
+        /// <summary>
         /// Confidence that the provided phone matches the email records.
         /// One of: <c>highest</c>, <c>low</c>, <c>normal</c>, or <c>unknown</c>.
         ///

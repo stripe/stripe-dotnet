@@ -15,8 +15,8 @@ namespace Stripe.Reporting
     /// documentation</a> for those Report Type IDs, along with required and optional
     /// parameters.
     ///
-    /// Note that certain report types can only be run based on your live-mode data (not
-    /// test-mode data), and will error when queried without a <a
+    /// Certain report types can only be run based on your live-mode data (not sandbox data),
+    /// and will error when queried without a <a
     /// href="https://docs.stripe.com/keys#test-live-modes">live-mode API key</a>.
     /// </summary>
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
@@ -66,8 +66,8 @@ namespace Stripe.Reporting
         public List<string> DefaultColumns { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

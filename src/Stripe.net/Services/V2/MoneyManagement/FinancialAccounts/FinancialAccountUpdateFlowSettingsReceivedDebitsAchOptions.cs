@@ -10,14 +10,16 @@ namespace Stripe.V2.MoneyManagement
     {
         /// <summary>
         /// Whether ACH received debits are enabled. Omit to preserve the current setting, which
-        /// defaults to true. Other restrictions still apply.
+        /// defaults to true.
         /// </summary>
         [JsonProperty("enabled")]
         [STJS.JsonPropertyName("enabled")]
         public bool? Enabled { get; set; }
 
         /// <summary>
-        /// Controls whether ACH debits without a matching active mandate are allowed or rejected.
+        /// Whether ACH debits need a matching active SpendingMandate. If <c>required</c>, every
+        /// non-micro deposit ACH debit without an active SpendingMandate is rejected. If
+        /// <c>optional</c>, ACH debits are allowed with or without one.
         /// One of: <c>optional</c>, or <c>required</c>.
         /// </summary>
         [JsonProperty("mandate_behavior")]

@@ -25,7 +25,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Test helper: closes a test-mode Issuing dispute as won or lost.</p>.
+        /// <p>Test helper: closes an Issuing dispute in a sandbox as won or lost.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Dispute Close(string id, DisputeCloseOptions options = null, RequestOptions requestOptions = null)
         {
@@ -33,7 +33,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Test helper: closes a test-mode Issuing dispute as won or lost.</p>.
+        /// <p>Test helper: closes an Issuing dispute in a sandbox as won or lost.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Dispute> CloseAsync(string id, DisputeCloseOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -42,7 +42,7 @@ namespace Stripe.TestHelpers.Issuing
 
         /// <summary>
         /// <p>Test helper: overrides the <c>grant_deadline</c> and <c>revocable_after</c>
-        /// timestamps on a test-mode Issuing dispute’s provisional credit, allowing tests to
+        /// timestamps on an Issuing dispute’s provisional credit in a sandbox, allowing tests to
         /// simulate timer-driven status transitions without waiting for real regulatory deadlines
         /// to pass.</p>.
         /// </summary>
@@ -53,7 +53,7 @@ namespace Stripe.TestHelpers.Issuing
 
         /// <summary>
         /// <p>Test helper: overrides the <c>grant_deadline</c> and <c>revocable_after</c>
-        /// timestamps on a test-mode Issuing dispute’s provisional credit, allowing tests to
+        /// timestamps on an Issuing dispute’s provisional credit in a sandbox, allowing tests to
         /// simulate timer-driven status transitions without waiting for real regulatory deadlines
         /// to pass.</p>.
         /// </summary>
@@ -63,8 +63,9 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Test helper: populates <c>network_lifecycle.dispute_response</c> on a test-mode Visa
-        /// Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.</p>.
+        /// <p>Test helper: populates <c>network_lifecycle.dispute_response</c> on a Visa Issuing
+        /// Dispute in a sandbox using placeholder file tokens. Only supported for Visa
+        /// disputes.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Dispute SimulateNetworkLifecycleDisputeResponse(string id, DisputeSimulateNetworkLifecycleDisputeResponseOptions options = null, RequestOptions requestOptions = null)
         {
@@ -72,8 +73,9 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Test helper: populates <c>network_lifecycle.dispute_response</c> on a test-mode Visa
-        /// Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.</p>.
+        /// <p>Test helper: populates <c>network_lifecycle.dispute_response</c> on a Visa Issuing
+        /// Dispute in a sandbox using placeholder file tokens. Only supported for Visa
+        /// disputes.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Dispute> SimulateNetworkLifecycleDisputeResponseAsync(string id, DisputeSimulateNetworkLifecycleDisputeResponseOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -81,8 +83,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Test helper: populates <c>network_lifecycle.pre_arbitration_response</c> on a
-        /// test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa
+        /// <p>Test helper: populates <c>network_lifecycle.pre_arbitration_response</c> on a Visa
+        /// Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa
         /// disputes in the collaboration flow.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Dispute SimulateNetworkLifecyclePreArbitrationResponse(string id, DisputeSimulateNetworkLifecyclePreArbitrationResponseOptions options = null, RequestOptions requestOptions = null)
@@ -91,8 +93,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Test helper: populates <c>network_lifecycle.pre_arbitration_response</c> on a
-        /// test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa
+        /// <p>Test helper: populates <c>network_lifecycle.pre_arbitration_response</c> on a Visa
+        /// Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa
         /// disputes in the collaboration flow.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Dispute> SimulateNetworkLifecyclePreArbitrationResponseAsync(string id, DisputeSimulateNetworkLifecyclePreArbitrationResponseOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
@@ -101,8 +103,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Test helper: populates <c>network_lifecycle.pre_arbitration_submission</c> on a
-        /// test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa
+        /// <p>Test helper: populates <c>network_lifecycle.pre_arbitration_submission</c> on a Visa
+        /// Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa
         /// disputes.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Dispute SimulateNetworkLifecyclePreArbitrationSubmission(string id, DisputeSimulateNetworkLifecyclePreArbitrationSubmissionOptions options = null, RequestOptions requestOptions = null)
@@ -111,8 +113,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Test helper: populates <c>network_lifecycle.pre_arbitration_submission</c> on a
-        /// test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa
+        /// <p>Test helper: populates <c>network_lifecycle.pre_arbitration_submission</c> on a Visa
+        /// Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa
         /// disputes.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Dispute> SimulateNetworkLifecyclePreArbitrationSubmissionAsync(string id, DisputeSimulateNetworkLifecyclePreArbitrationSubmissionOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)

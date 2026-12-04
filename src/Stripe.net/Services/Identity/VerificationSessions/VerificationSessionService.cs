@@ -58,8 +58,8 @@ namespace Stripe.Identity
         /// <p>After the VerificationSession is created, display a verification modal using the
         /// session <c>client_secret</c> or send your users to the session’s <c>url</c>.</p>.
         ///
-        /// <p>If your API key is in test mode, verification checks won’t actually process, though
-        /// everything else will occur as if in live mode.</p>.
+        /// <p>If you use a sandbox API key, verification checks don’t process, though everything
+        /// else occurs as if in live mode.</p>.
         ///
         /// <p>Related guide: <a
         /// href="https://stripe.com/docs/identity/verify-identity-documents">Verify your users’
@@ -76,8 +76,8 @@ namespace Stripe.Identity
         /// <p>After the VerificationSession is created, display a verification modal using the
         /// session <c>client_secret</c> or send your users to the session’s <c>url</c>.</p>.
         ///
-        /// <p>If your API key is in test mode, verification checks won’t actually process, though
-        /// everything else will occur as if in live mode.</p>.
+        /// <p>If you use a sandbox API key, verification checks don’t process, though everything
+        /// else occurs as if in live mode.</p>.
         ///
         /// <p>Related guide: <a
         /// href="https://stripe.com/docs/identity/verify-identity-documents">Verify your users’

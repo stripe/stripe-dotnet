@@ -30,8 +30,8 @@ namespace Stripe.Radar
         public string Level { get; set; }
 
         /// <summary>
-        /// Fraud risk score for this evaluation. Score in the range [0,100], formatted as a 2
-        /// decimal float, with higher scores indicating a higher likelihood of fraud.
+        /// Fraud risk score for this evaluation, from 0 to 100 inclusive. The score is formatted to
+        /// two decimal places; higher scores indicate a higher likelihood of fraud.
         /// </summary>
         [JsonProperty("score")]
         [STJS.JsonPropertyName("score")]

@@ -20772,6 +20772,40 @@ namespace StripeTests
         }
 
         [Fact]
+        public void TestV2CoreAccountPost6()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/update_tax_information_requirements",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.AccountTaxInformationRequirementsUpdateResult accountTaxInformationRequirementsUpdateResult = service
+                .UpdateTaxInformationRequirements("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/update_tax_information_requirements");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountPost6Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/update_tax_information_requirements",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.AccountTaxInformationRequirementsUpdateResult accountTaxInformationRequirementsUpdateResult = await service
+                .UpdateTaxInformationRequirementsAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/update_tax_information_requirements");
+        }
+
+        [Fact]
         public void TestV2CoreAccountsPersonGet()
         {
             this.StubRequest(

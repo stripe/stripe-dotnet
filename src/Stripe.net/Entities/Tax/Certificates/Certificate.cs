@@ -8,8 +8,9 @@ namespace Stripe.Tax
 
     /// <summary>
     /// A Tax Certificate associates an uploaded exemption or resale certificate file with a
-    /// customer's tax exemption. A tax exemption can have multiple certificates. Deleting a tax
-    /// exemption also deletes its certificates, but retains their uploaded files.
+    /// customer's tax exemption. A tax exemption can have at most one certificate with
+    /// <c>deleted</c> set to <c>false</c>. Deleting a tax exemption also deletes its
+    /// certificates, but retains their uploaded files.
     /// </summary>
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
     public class Certificate : StripeEntity<Certificate>, IHasId, IHasObject
@@ -83,8 +84,8 @@ namespace Stripe.Tax
         #endregion
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

@@ -11,7 +11,7 @@ namespace Stripe.TestHelpers.Issuing
         /// <summary>
         /// Optional. A test value to populate network_data.acquirer_reference_number on the
         /// resulting Issuing Transaction. Must contain only digits and be at most 23 characters
-        /// long. This value is intended only for integration validation in testmode and does not
+        /// long. This value is intended only for integration validation in a sandbox and doesn't
         /// need to correspond to a real network-assigned acquirer reference number.
         /// </summary>
         [JsonProperty("acquirer_reference_number")]

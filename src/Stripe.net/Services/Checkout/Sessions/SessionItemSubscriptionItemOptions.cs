@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec
 namespace Stripe.Checkout
 {
+    using System.Collections.Generic;
     using Newtonsoft.Json;
     using Stripe.Infrastructure;
     using STJS = System.Text.Json.Serialization;
@@ -49,5 +50,13 @@ namespace Stripe.Checkout
         [JsonProperty("quantity")]
         [STJS.JsonPropertyName("quantity")]
         public long? Quantity { get; set; }
+
+        /// <summary>
+        /// The <a href="https://docs.stripe.com/api/tax_rates">tax rates</a> which apply to this
+        /// line item.
+        /// </summary>
+        [JsonProperty("tax_rates")]
+        [STJS.JsonPropertyName("tax_rates")]
+        public List<string> TaxRates { get; set; }
     }
 }

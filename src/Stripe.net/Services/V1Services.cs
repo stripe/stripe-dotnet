@@ -69,6 +69,7 @@ namespace Stripe
         private PayoutService payouts;
         private PlanService plans;
         private PriceService prices;
+        private PricingExperimentService pricingExperiments;
         private PrivacyService privacy;
         private ProductService products;
         private ProductCatalogService productCatalog;
@@ -297,6 +298,9 @@ namespace Stripe
             this.Requestor);
 
         public virtual PriceService Prices => this.prices ??= new PriceService(
+            this.Requestor);
+
+        public virtual PricingExperimentService PricingExperiments => this.pricingExperiments ??= new PricingExperimentService(
             this.Requestor);
 
         public virtual PrivacyService Privacy => this.privacy ??= new PrivacyService(
