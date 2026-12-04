@@ -8,6 +8,7 @@ namespace Stripe
     using System.Net;
     using System.Net.Http;
     using System.Net.Http.Headers;
+    using System.Text;
     using System.Threading;
     using System.Threading.Tasks;
     using Newtonsoft.Json;
@@ -173,17 +174,36 @@ namespace Stripe
             StripeRequest request,
             CancellationToken cancellationToken = default)
         {
-            var (response, retries) = await this.SendHttpRequest(request, cancellationToken).ConfigureAwait(false);
+            var sent = await this.SendHttpRequest(request, cancellationToken).ConfigureAwait(false);
+            var response = sent.Response;
 
-            var reader = new StreamReader(
-                await response.Content.ReadAsStreamAsync().ConfigureAwait(false));
-
-            return new StripeResponse(
-                response.StatusCode,
-                response.Headers,
-                await reader.ReadToEndAsync().ConfigureAwait(false))
+            string content;
+            try
             {
-                NumRetries = retries,
+                var reader = new StreamReader(
+                    await response.Content.ReadAsStreamAsync().ConfigureAwait(false));
+                content = await reader.ReadToEndAsync().ConfigureAwait(false);
+            }
+            catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
+            {
+                this.RecordMetrics(
+                    sent,
+                    request,
+                    RequestTelemetry.Outcome.ClassifyException(exception),
+                    includeStatus: true);
+                throw;
+            }
+
+            this.RecordMetrics(
+                sent,
+                request,
+                null,
+                includeStatus: true,
+                responseBody: content);
+
+            return new StripeResponse(response.StatusCode, response.Headers, content)
+            {
+                NumRetries = sent.Retries,
             };
         }
 
@@ -191,14 +211,44 @@ namespace Stripe
             StripeRequest request,
             CancellationToken cancellationToken = default)
         {
-            var (response, retries) = await this.SendHttpRequest(request, cancellationToken).ConfigureAwait(false);
+            var sent = await this.SendHttpRequest(request, cancellationToken).ConfigureAwait(false);
+            var response = sent.Response;
 
-            return new StripeStreamedResponse(
-                response.StatusCode,
-                response.Headers,
-                await response.Content.ReadAsStreamAsync().ConfigureAwait(false))
+            var body = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+
+            if (response.StatusCode == HttpStatusCode.OK || !this.EnableTelemetry)
             {
-                NumRetries = retries,
+                this.RecordMetrics(sent, request, null, includeStatus: true);
+            }
+            else
+            {
+                // Error bodies are small and the caller reads them in full anyway, so buffering
+                // them lets us classify the error without changing what the caller sees.
+                string content;
+                try
+                {
+                    using (var reader = new StreamReader(body))
+                    {
+                        content = await reader.ReadToEndAsync().ConfigureAwait(false);
+                    }
+                }
+                catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
+                {
+                    this.RecordMetrics(
+                        sent,
+                        request,
+                        RequestTelemetry.Outcome.ClassifyException(exception),
+                        includeStatus: true);
+                    throw;
+                }
+
+                this.RecordMetrics(sent, request, null, includeStatus: true, responseBody: content);
+                body = new MemoryStream(Encoding.UTF8.GetBytes(content));
+            }
+
+            return new StripeStreamedResponse(response.StatusCode, response.Headers, body)
+            {
+                NumRetries = sent.Retries,
             };
         }
 
@@ -248,12 +298,92 @@ namespace Stripe
             return current | SecurityProtocolType.Tls12;
         }
 
-        private async Task<(HttpResponseMessage responseMessage, int retries)> SendHttpRequest(
+        private static string ClassifyConnectionError(Exception exception)
+        {
+            return exception is OperationCanceledException
+                ? RequestTelemetry.Outcome.TimeoutError
+                : RequestTelemetry.Outcome.ConnectionError;
+        }
+
+        private static string ClassifyBody(HttpStatusCode statusCode, string content)
+        {
+            try
+            {
+                using (var document = System.Text.Json.JsonDocument.Parse(content))
+                {
+                    var root = document.RootElement;
+                    var isObject = root.ValueKind == System.Text.Json.JsonValueKind.Object;
+
+                    if (statusCode == HttpStatusCode.OK)
+                    {
+                        return isObject ? null : RequestTelemetry.Outcome.InvalidResponseError;
+                    }
+
+                    return isObject && root.TryGetProperty("error", out _)
+                        ? RequestTelemetry.Outcome.ApiError
+                        : RequestTelemetry.Outcome.InvalidResponseError;
+                }
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                return RequestTelemetry.Outcome.InvalidResponseError;
+            }
+        }
+
+        /// <summary>
+        /// Records the terminal outcome of a request. Telemetry must never change the result of
+        /// the API request, so any failure here is swallowed.
+        /// </summary>
+        private void RecordMetrics(
+            SentRequest sent,
+            StripeRequest request,
+            string error,
+            bool includeStatus,
+            string responseBody = null)
+        {
+            if (!this.EnableTelemetry)
+            {
+                return;
+            }
+
+            try
+            {
+                if (responseBody != null)
+                {
+                    error = RequestTelemetry.Outcome.ClassifyResponseBody(sent.Response.StatusCode, responseBody);
+                }
+
+                var outcome = new RequestTelemetry.Outcome
+                {
+                    Error = error,
+                    RequestStartMs = sent.StartMs,
+                    RetryCount = sent.Retries,
+                };
+
+                if (includeStatus && sent.Response != null)
+                {
+                    outcome.HttpStatus = (int)sent.Response.StatusCode;
+                    outcome.RequestId = RequestTelemetry.GetRequestId(sent.Response);
+                }
+
+                this.requestTelemetry.MaybeEnqueueMetrics(
+                    outcome,
+                    sent.Stopwatch.Elapsed,
+                    request.Usage);
+            }
+            catch (Exception)
+            {
+                // Intentionally ignored; see the method documentation.
+            }
+        }
+
+        private async Task<SentRequest> SendHttpRequest(
             StripeRequest request,
             CancellationToken cancellationToken)
         {
-            TimeSpan duration;
             Exception requestException;
+            Stopwatch stopwatch;
+            long startMs;
             HttpResponseMessage response = null;
             int retry = 0;
 
@@ -268,7 +398,8 @@ namespace Stripe
 
                 var httpRequest = this.BuildRequestMessage(request);
 
-                var stopwatch = Stopwatch.StartNew();
+                startMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                stopwatch = Stopwatch.StartNew();
 
                 try
                 {
@@ -284,10 +415,15 @@ namespace Stripe
                 {
                     requestException = exception;
                 }
-
-                stopwatch.Stop();
-
-                duration = stopwatch.Elapsed;
+                catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
+                {
+                    this.RecordMetrics(
+                        new SentRequest(null, retry, startMs, stopwatch),
+                        request,
+                        RequestTelemetry.Outcome.ClassifyException(exception),
+                        includeStatus: false);
+                    throw;
+                }
 
                 if (!this.ShouldRetry(
                     retry,
@@ -302,17 +438,19 @@ namespace Stripe
                 await Task.Delay(this.SleepTime(retry)).ConfigureAwait(false);
             }
 
+            var sent = new SentRequest(response, retry, startMs, stopwatch);
+
             if (requestException != null)
             {
+                this.RecordMetrics(
+                    sent,
+                    request,
+                    RequestTelemetry.Outcome.ClassifyException(requestException),
+                    includeStatus: false);
                 throw requestException;
             }
 
-            if (this.EnableTelemetry)
-            {
-                this.requestTelemetry.MaybeEnqueueMetrics(response, duration, request.Usage);
-            }
-
-            return (response, retry);
+            return sent;
         }
 
         private string BuildStripeClientUserAgentString()
@@ -508,6 +646,29 @@ namespace Stripe
             }
 
             return delay;
+        }
+
+        private sealed class SentRequest
+        {
+            public SentRequest(
+                HttpResponseMessage response,
+                int retries,
+                long startMs,
+                Stopwatch stopwatch)
+            {
+                this.Response = response;
+                this.Retries = retries;
+                this.StartMs = startMs;
+                this.Stopwatch = stopwatch;
+            }
+
+            public HttpResponseMessage Response { get; }
+
+            public int Retries { get; }
+
+            public long StartMs { get; }
+
+            public Stopwatch Stopwatch { get; }
         }
     }
 }

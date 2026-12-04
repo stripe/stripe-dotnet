@@ -357,6 +357,11 @@ namespace Stripe
                 };
             }
 
+            if (obj == null)
+            {
+                throw BuildInvalidResponseException(response);
+            }
+
             obj.StripeResponse = response;
 
             // Some deserialized types need a reference to the requestor (e.g. V2
