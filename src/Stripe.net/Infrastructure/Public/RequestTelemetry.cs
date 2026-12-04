@@ -74,7 +74,7 @@ namespace Stripe
 
         /// <summary>
         /// Enqueues a metrics item describing the terminal outcome of a request, unless the
-        /// queue is full or a metric ID cannot be generated. Never throws.
+        /// queue is full.
         /// </summary>
         /// <param name="outcome">The outcome of the request.</param>
         /// <param name="duration">The request duration.</param>
@@ -86,17 +86,6 @@ namespace Stripe
                 return;
             }
 
-            string requestMetricId;
-            try
-            {
-                requestMetricId = Guid.NewGuid().ToString();
-            }
-            catch (Exception)
-            {
-                // Telemetry must not change the result of the API request.
-                return;
-            }
-
             var metrics = new RequestMetrics
             {
                 RequestId = string.IsNullOrEmpty(outcome.RequestId) ? null : outcome.RequestId,
@@ -105,7 +94,7 @@ namespace Stripe
                 RequestStartMs = outcome.RequestStartMs,
                 RetryCount = outcome.RetryCount,
                 RequestDurationMs = (long)duration.TotalMilliseconds,
-                RequestMetricId = requestMetricId,
+                RequestMetricId = Guid.NewGuid().ToString(),
             };
 
             if (usage != null && usage.Count > 0)
