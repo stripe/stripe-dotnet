@@ -30,7 +30,8 @@ namespace Stripe.Issuing
 
         /// <summary>
         /// The delivery company that shipped a card.
-        /// One of: <c>correos</c>, <c>dhl</c>, <c>fedex</c>, <c>royal_mail</c>, or <c>usps</c>.
+        /// One of: <c>australia_post</c>, <c>correos</c>, <c>dhl</c>, <c>fedex</c>,
+        /// <c>royal_mail</c>, or <c>usps</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

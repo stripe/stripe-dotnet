@@ -57,7 +57,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Refund a test-mode Transaction.</p>.
+        /// <p>Refund a Transaction in a sandbox.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Transaction Refund(string id, TransactionRefundOptions options = null, RequestOptions requestOptions = null)
         {
@@ -65,7 +65,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Refund a test-mode Transaction.</p>.
+        /// <p>Refund a Transaction in a sandbox.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Transaction> RefundAsync(string id, TransactionRefundOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

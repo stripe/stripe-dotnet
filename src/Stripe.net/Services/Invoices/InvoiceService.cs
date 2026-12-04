@@ -392,7 +392,7 @@ namespace Stripe
         /// the normal schedule, you can do so. When sending invoices that have already been paid,
         /// there will be no reference to the payment in the email.</p>.
         ///
-        /// <p>Requests made in test-mode result in no emails being sent, despite sending an
+        /// <p>Requests made in a sandbox result in no emails being sent, despite sending an
         /// <c>invoice.sent</c> event.</p>.
         /// </summary>
         public virtual Invoice SendInvoice(string id, InvoiceSendOptions options = null, RequestOptions requestOptions = null)
@@ -407,7 +407,7 @@ namespace Stripe
         /// the normal schedule, you can do so. When sending invoices that have already been paid,
         /// there will be no reference to the payment in the email.</p>.
         ///
-        /// <p>Requests made in test-mode result in no emails being sent, despite sending an
+        /// <p>Requests made in a sandbox result in no emails being sent, despite sending an
         /// <c>invoice.sent</c> event.</p>.
         /// </summary>
         public virtual Task<Invoice> SendInvoiceAsync(string id, InvoiceSendOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
