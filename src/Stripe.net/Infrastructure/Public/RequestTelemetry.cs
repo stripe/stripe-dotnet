@@ -68,6 +68,7 @@ namespace Stripe
                 {
                     RequestId = GetRequestId(response),
                     HttpStatus = (int)response.StatusCode,
+                    RequestStartMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - (long)duration.TotalMilliseconds,
                 },
                 duration,
                 usage);
