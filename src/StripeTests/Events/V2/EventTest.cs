@@ -728,6 +728,7 @@ namespace StripeTests.V2
         [InlineData(null, "sk_test_123")]
         [InlineData("", "sk_test_123")]
         [InlineData("sk_test_event", "sk_test_event")]
+        [InlineData(" sk_test_event", " sk_test_event")]
         public async Task FetchRelatedObjectFromListedEventsUsesEventKeyAndContext(string apiKey, string expectedKey)
         {
             var client = this.BuildClientWithDefaultAccountAndContext();

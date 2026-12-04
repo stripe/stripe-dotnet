@@ -105,12 +105,11 @@ namespace Stripe
         /// scoping applied to deserialized <see cref="V2.Core.Event"/> objects.
         /// </summary>
         /// <param name="context">The StripeContext to scope the new requestor to.</param>
-        /// <param name="apiKey">The API key for the scoped requestor, or null to keep the current key.</param>
         /// <returns>A new LiveApiRequestor scoped to <paramref name="context"/>.</returns>
-        internal LiveApiRequestor WithStripeContext(StripeContext context, string apiKey = null)
+        internal LiveApiRequestor WithStripeContext(StripeContext context)
         {
             var scopedOptions = this.clientOptions.Clone();
-            scopedOptions.ApiKey = apiKey ?? scopedOptions.ApiKey;
+            scopedOptions.HttpClient = this.HttpClient;
             scopedOptions.StripeAccount = null;
             scopedOptions.StripeContext = context;
 
@@ -367,7 +366,7 @@ namespace Stripe
             // and ensure the type exposes an internal Requestor property.
             if (obj is V2.Core.Event v2Event)
             {
-                v2Event.Requestor = this.WithStripeContext(v2Event.Context, apiKey);
+                this.InitializeEvent(v2Event, apiKey);
             }
             else if (obj is V2.StripeList<V2.Core.Event> eventList && eventList.Data != null)
             {
@@ -375,12 +374,18 @@ namespace Stripe
                 {
                     if (item != null)
                     {
-                        item.Requestor = this.WithStripeContext(item.Context, apiKey);
+                        this.InitializeEvent(item, apiKey);
                     }
                 }
             }
 
             return obj;
+        }
+
+        private void InitializeEvent(V2.Core.Event v2Event, string apiKey)
+        {
+            v2Event.Requestor = this.WithStripeContext(v2Event.Context);
+            v2Event.RequestApiKey = apiKey;
         }
 
         /// <summary>Sends a request to Stripe's API as a synchronous operation.</summary>
