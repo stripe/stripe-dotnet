@@ -131,25 +131,14 @@ namespace Stripe
 
             public int RetryCount { get; set; }
 
-            /// <summary>
-            /// Buckets a transport-level failure into a fixed error string, so that nothing from
-            /// the exception (which could contain sensitive data) is reported.
-            /// </summary>
-            /// <param name="exception">The exception thrown while sending or reading.</param>
-            /// <returns>The error string.</returns>
+            // Returns a fixed string rather than the exception text, which could contain sensitive data.
             public static string ClassifyException(Exception exception)
             {
                 return exception is OperationCanceledException ? TimeoutError : ConnectionError;
             }
 
-            /// <summary>
-            /// Buckets a received response into a fixed error string based only on the shape of
-            /// its body: a 200 must be a JSON object, anything else must be a JSON object with
-            /// an <c>error</c> key.
-            /// </summary>
-            /// <param name="statusCode">The HTTP status code.</param>
-            /// <param name="content">The response body.</param>
-            /// <returns>The error string, or null if the response is a success.</returns>
+            // Classifies by body shape only: a 200 must be a JSON object, anything else must be
+            // a JSON object with an `error` key. Returns null for a successful response.
             public static string ClassifyResponseBody(HttpStatusCode statusCode, string content)
             {
                 try
