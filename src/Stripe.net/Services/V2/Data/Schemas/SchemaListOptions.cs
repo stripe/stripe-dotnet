@@ -10,16 +10,6 @@ namespace Stripe.V2.Data
     public class SchemaListOptions : V2.ListOptions
     {
         /// <summary>
-        /// If supplied, only return schemas belonging to this dataset.
-        /// One of: <c>analytical</c>.
-        ///
-        /// This enum can grow over time; additional values may be added in the future.
-        /// </summary>
-        [JsonProperty("dataset")]
-        [STJS.JsonPropertyName("dataset")]
-        public string Dataset { get; set; }
-
-        /// <summary>
         /// Any optional includes (see https://docs.stripe.com/api-includable-response-values).
         /// One of: <c>columns</c>.
         ///

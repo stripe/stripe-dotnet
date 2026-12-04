@@ -31,7 +31,9 @@ namespace Stripe.V2.Core
         public BatchJobCreateNotificationSuppressionOptions NotificationSuppression { get; set; }
 
         /// <summary>
-        /// Allows the user to skip validation.
+        /// Set to <c>false</c> to have Stripe validate your input file before executing any
+        /// requests. Set to <c>true</c> to skip that file validation. Individual requests can still
+        /// fail.
         /// </summary>
         [JsonProperty("skip_validation")]
         [STJS.JsonPropertyName("skip_validation")]

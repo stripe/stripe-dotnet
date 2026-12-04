@@ -18,7 +18,8 @@ namespace Stripe.V2.MoneyManagement
 
         /// <summary>
         /// The preferred networks to use for this OutboundTransfer.
-        /// One of: <c>ach</c>, <c>fedwire</c>, <c>fps</c>, <c>sepa</c>, or <c>swift</c>.
+        /// One of: <c>ach</c>, <c>fedwire</c>, <c>fps</c>, <c>sepa</c>, <c>sepa_instant</c>, or
+        /// <c>swift</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

@@ -25,7 +25,8 @@ namespace Stripe.Terminal
 
         /// <summary>
         /// <p>Creates a new <c>OnboardingLink</c> object that contains a redirect_url used for
-        /// onboarding onto Tap to Pay on iPhone.</p>.
+        /// onboarding onto Tap to Pay on iPhone. The returned URL expires 30 minutes after
+        /// creation.</p>.
         /// </summary>
         public virtual OnboardingLink Create(OnboardingLinkCreateOptions options, RequestOptions requestOptions = null)
         {
@@ -34,7 +35,8 @@ namespace Stripe.Terminal
 
         /// <summary>
         /// <p>Creates a new <c>OnboardingLink</c> object that contains a redirect_url used for
-        /// onboarding onto Tap to Pay on iPhone.</p>.
+        /// onboarding onto Tap to Pay on iPhone. The returned URL expires 30 minutes after
+        /// creation.</p>.
         /// </summary>
         public virtual Task<OnboardingLink> CreateAsync(OnboardingLinkCreateOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

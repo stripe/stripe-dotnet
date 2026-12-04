@@ -86,6 +86,16 @@ namespace Stripe.Terminal
         public string Label { get; set; }
 
         /// <summary>
+        /// The last time this reader reported to Stripe backend. Measured in seconds since the Unix
+        /// epoch.
+        /// </summary>
+        [JsonProperty("last_reported_at")]
+        [JsonConverter(typeof(UnixDateTimeConverter))]
+        [STJS.JsonPropertyName("last_reported_at")]
+        [STJS.JsonConverter(typeof(STJUnixDateTimeConverter))]
+        public DateTime? LastReportedAt { get; set; }
+
+        /// <summary>
         /// The last time this reader reported to Stripe backend. Timestamp is measured in
         /// milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use
         /// seconds, this field uses milliseconds.
@@ -97,8 +107,8 @@ namespace Stripe.Terminal
         public DateTime? LastSeenAt { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
