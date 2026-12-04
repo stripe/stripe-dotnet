@@ -5,6 +5,9 @@ namespace Stripe
     using System.Net.Http;
     using System.Threading;
     using System.Threading.Tasks;
+    using Newtonsoft.Json;
+
+    using STJS = System.Text.Json.Serialization;
 
     /// <summary>
     /// A default implementation of the <see cref="IStripeClient"/> interface.  This is used by
@@ -30,6 +33,8 @@ namespace Stripe
 
         /// <summary>Gets the API key used by the client to send requests.</summary>
         /// <value>The API key used by the client to send requests.</value>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
         public string ApiKey => this.Requestor?.ApiKey;
 
         /// <summary>Gets the client ID used by the client in OAuth requests.</summary>
