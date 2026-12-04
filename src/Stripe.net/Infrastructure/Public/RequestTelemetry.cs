@@ -4,6 +4,7 @@ namespace Stripe
     using System.Collections.Concurrent;
     using System.Collections.Generic;
     using System.Linq;
+    using System.Net;
     using System.Net.Http;
     using Newtonsoft.Json;
     using Stripe.Infrastructure;
@@ -72,6 +73,13 @@ namespace Stripe
                 usage);
         }
 
+        internal static string GetRequestId(HttpResponseMessage response)
+        {
+            return response.Headers.Contains("Request-Id")
+                ? response.Headers.GetValues("Request-Id").First()
+                : null;
+        }
+
         /// <summary>
         /// Enqueues a metrics item describing the terminal outcome of a request, unless the
         /// queue is full.
@@ -105,13 +113,6 @@ namespace Stripe
             this.prevRequestMetrics.Enqueue(metrics);
         }
 
-        private static string GetRequestId(HttpResponseMessage response)
-        {
-            return response.Headers.Contains("Request-Id")
-                ? response.Headers.GetValues("Request-Id").First()
-                : null;
-        }
-
         /// <summary>The terminal outcome of a client request.</summary>
         internal class Outcome
         {
@@ -129,6 +130,50 @@ namespace Stripe
             public long RequestStartMs { get; set; }
 
             public int RetryCount { get; set; }
+
+            /// <summary>
+            /// Buckets a transport-level failure into a fixed error string, so that nothing from
+            /// the exception (which could contain sensitive data) is reported.
+            /// </summary>
+            /// <param name="exception">The exception thrown while sending or reading.</param>
+            /// <returns>The error string.</returns>
+            public static string ClassifyException(Exception exception)
+            {
+                return exception is OperationCanceledException ? TimeoutError : ConnectionError;
+            }
+
+            /// <summary>
+            /// Buckets a received response into a fixed error string based only on the shape of
+            /// its body: a 200 must be a JSON object, anything else must be a JSON object with
+            /// an <c>error</c> key.
+            /// </summary>
+            /// <param name="statusCode">The HTTP status code.</param>
+            /// <param name="content">The response body.</param>
+            /// <returns>The error string, or null if the response is a success.</returns>
+            public static string ClassifyResponseBody(HttpStatusCode statusCode, string content)
+            {
+                try
+                {
+                    using (var document = System.Text.Json.JsonDocument.Parse(content))
+                    {
+                        var root = document.RootElement;
+                        var isObject = root.ValueKind == System.Text.Json.JsonValueKind.Object;
+
+                        if (statusCode == HttpStatusCode.OK)
+                        {
+                            return isObject ? null : InvalidResponseError;
+                        }
+
+                        return isObject && root.TryGetProperty("error", out _)
+                            ? ApiError
+                            : InvalidResponseError;
+                    }
+                }
+                catch (System.Text.Json.JsonException)
+                {
+                    return InvalidResponseError;
+                }
+            }
         }
 
         private class ClientTelemetryPayload

@@ -188,7 +188,7 @@ namespace Stripe
                 this.RecordMetrics(
                     sent,
                     request,
-                    ClassifyConnectionError(exception),
+                    RequestTelemetry.Outcome.ClassifyException(exception),
                     includeStatus: true);
                 throw;
             }
@@ -322,7 +322,7 @@ namespace Stripe
             {
                 if (responseBody != null)
                 {
-                    error = ClassifyBody(sent.Response.StatusCode, responseBody);
+                    error = RequestTelemetry.Outcome.ClassifyResponseBody(sent.Response.StatusCode, responseBody);
                 }
 
                 var outcome = new RequestTelemetry.Outcome
@@ -335,9 +335,7 @@ namespace Stripe
                 if (includeStatus && sent.Response != null)
                 {
                     outcome.HttpStatus = (int)sent.Response.StatusCode;
-                    outcome.RequestId = sent.Response.Headers.Contains("Request-Id")
-                        ? sent.Response.Headers.GetValues("Request-Id").First()
-                        : null;
+                    outcome.RequestId = RequestTelemetry.GetRequestId(sent.Response);
                 }
 
                 this.requestTelemetry.MaybeEnqueueMetrics(
@@ -394,7 +392,7 @@ namespace Stripe
                     this.RecordMetrics(
                         new SentRequest(null, retry, startMs, stopwatch),
                         request,
-                        ClassifyConnectionError(exception),
+                        RequestTelemetry.Outcome.ClassifyException(exception),
                         includeStatus: false);
                     throw;
                 }
@@ -419,7 +417,7 @@ namespace Stripe
                 this.RecordMetrics(
                     sent,
                     request,
-                    ClassifyConnectionError(requestException),
+                    RequestTelemetry.Outcome.ClassifyException(requestException),
                     includeStatus: false);
                 throw requestException;
             }
