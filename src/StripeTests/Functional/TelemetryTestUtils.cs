@@ -35,12 +35,11 @@ namespace StripeTests
             var requestId = metrics.GetProperty("request_id").GetString();
             var duration = metrics.GetProperty("request_duration_ms").GetInt64();
 
-            List<string> usage = null;
-            if (metrics.TryGetProperty("usage", out var usageRaw))
+            var usage = new List<string>();
+            if (metrics.TryGetProperty("usage", out var usageRaw)
+                && usageRaw.ValueKind != JsonValueKind.Null)
             {
-                usage = usageRaw.ValueKind == JsonValueKind.Null
-                    ? new List<string>()
-                    : usageRaw.EnumerateArray().Select(x => x.GetString()).ToList();
+                usage = usageRaw.EnumerateArray().Select(x => x.GetString()).ToList();
             }
 
             return requestIdMatcher(requestId) && durationMatcher(duration) && usageMatcher(usage);
