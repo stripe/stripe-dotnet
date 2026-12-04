@@ -12,17 +12,18 @@ namespace StripeTests
     using Moq.Protected;
     using Newtonsoft.Json.Linq;
     using Stripe;
+    using Stripe.Infrastructure;
     using Xunit;
 
     public class SystemNetHttpClientTest : BaseStripeTest
     {
-        // Raw SecurityProtocolType values, since some members are obsolete on modern .NET and
-        // SystemDefault/Tls13 aren't in the net462 reference assemblies.
-        private const SecurityProtocolType SystemDefault = (SecurityProtocolType)0;
+        // These members are marked obsolete on modern .NET, so use their raw values.
         private const SecurityProtocolType Ssl3 = (SecurityProtocolType)48;
         private const SecurityProtocolType Tls10 = (SecurityProtocolType)192;
-        private const SecurityProtocolType Tls12 = (SecurityProtocolType)3072;
-        private const SecurityProtocolType Tls13 = (SecurityProtocolType)12288;
+
+        private const SecurityProtocolType SystemDefault = SecurityProtocols.SystemDefault;
+        private const SecurityProtocolType Tls12 = SecurityProtocolType.Tls12;
+        private const SecurityProtocolType Tls13 = SecurityProtocols.Tls13;
 
         public SystemNetHttpClientTest(MockHttpClientFixture mockHttpClientFixture)
             : base(mockHttpClientFixture)

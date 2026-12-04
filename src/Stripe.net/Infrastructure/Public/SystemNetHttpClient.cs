@@ -240,9 +240,7 @@ namespace Stripe
         /// </remarks>
         internal static SecurityProtocolType EnsureTls12Enabled(SecurityProtocolType current)
         {
-            // SecurityProtocolType.SystemDefault (0) isn't defined in the net462 reference
-            // assemblies, so compare against the raw value.
-            if (current == (SecurityProtocolType)0)
+            if (current == SecurityProtocols.SystemDefault)
             {
                 return current;
             }
