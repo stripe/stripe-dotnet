@@ -180,15 +180,18 @@ namespace StripeTests
         [Fact]
         public void SuccessMetricsIncludeOutcomeFields()
         {
+            var before = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             var metrics = this.SendAndGetMetrics(
                 maxNetworkRetries: 0,
                 (_) => JsonResponse(HttpStatusCode.OK, "{}", "req_ok"));
+            var after = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
             Assert.Equal("req_ok", metrics.GetProperty("request_id").GetString());
             Assert.Equal(200, metrics.GetProperty("http_status").GetInt32());
             Assert.False(metrics.TryGetProperty("error", out _));
             Assert.Equal(0, metrics.GetProperty("retry_count").GetInt32());
-            Assert.True(metrics.GetProperty("request_start_ms").GetInt64() > 0);
+            var startMs = metrics.GetProperty("request_start_ms").GetInt64();
+            Assert.InRange(startMs, before, after);
             Assert.True(metrics.GetProperty("request_duration_ms").GetInt64() >= 0);
             Assert.True(Guid.TryParse(metrics.GetProperty("request_metric_id").GetString(), out _));
         }
@@ -217,6 +220,7 @@ namespace StripeTests
             Assert.Equal("api_error", metrics.GetProperty("error").GetString());
             Assert.Equal(400, metrics.GetProperty("http_status").GetInt32());
             Assert.False(metrics.TryGetProperty("request_id", out _));
+            Assert.DoesNotContain("private", metrics.GetRawText());
         }
 
         [Fact]
@@ -242,6 +246,20 @@ namespace StripeTests
 
             Assert.Equal("invalid_response", metrics.GetProperty("error").GetString());
             Assert.Equal(502, metrics.GetProperty("http_status").GetInt32());
+            Assert.DoesNotContain("private", metrics.GetRawText());
+        }
+
+        [Theory]
+        [InlineData("{\"message\": \"no error key\"}")]
+        [InlineData("[]")]
+        public void JsonErrorBodyWithoutErrorObjectIsInvalidResponse(string body)
+        {
+            var metrics = this.SendAndGetMetrics(
+                maxNetworkRetries: 0,
+                (_) => JsonResponse(HttpStatusCode.InternalServerError, body, null));
+
+            Assert.Equal("invalid_response", metrics.GetProperty("error").GetString());
+            Assert.Equal(500, metrics.GetProperty("http_status").GetInt32());
         }
 
         [Fact]
@@ -269,6 +287,16 @@ namespace StripeTests
         }
 
         [Fact]
+        public void NullJsonSuccessBodyThrowsStripeException()
+        {
+            var (client, _) = BuildClient(
+                0,
+                (_) => JsonResponse(HttpStatusCode.OK, "null", "req_null"));
+
+            Assert.Throws<StripeException>(() => new BalanceService(client).Get());
+        }
+
+        [Fact]
         public void DurationIncludesReadingTheResponseBody()
         {
             var metrics = this.SendAndGetMetrics(
@@ -291,6 +319,7 @@ namespace StripeTests
             Assert.Equal("connection_error", metrics.GetProperty("error").GetString());
             Assert.False(metrics.TryGetProperty("http_status", out _));
             Assert.False(metrics.TryGetProperty("request_id", out _));
+            Assert.DoesNotContain("private", metrics.GetRawText());
             Assert.True(Guid.TryParse(metrics.GetProperty("request_metric_id").GetString(), out _));
         }
 
