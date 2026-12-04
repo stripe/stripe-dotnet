@@ -8,6 +8,7 @@ namespace Stripe
     using System.Net;
     using System.Net.Http;
     using System.Net.Http.Headers;
+    using System.Text;
     using System.Threading;
     using System.Threading.Tasks;
     using Newtonsoft.Json;
@@ -213,12 +214,39 @@ namespace Stripe
             var sent = await this.SendHttpRequest(request, cancellationToken).ConfigureAwait(false);
             var response = sent.Response;
 
-            this.RecordMetrics(sent, request, null, includeStatus: true);
+            var body = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
 
-            return new StripeStreamedResponse(
-                response.StatusCode,
-                response.Headers,
-                await response.Content.ReadAsStreamAsync().ConfigureAwait(false))
+            if (response.StatusCode == HttpStatusCode.OK || !this.EnableTelemetry)
+            {
+                this.RecordMetrics(sent, request, null, includeStatus: true);
+            }
+            else
+            {
+                // Error bodies are small and the caller reads them in full anyway, so buffering
+                // them lets us classify the error without changing what the caller sees.
+                string content;
+                try
+                {
+                    using (var reader = new StreamReader(body))
+                    {
+                        content = await reader.ReadToEndAsync().ConfigureAwait(false);
+                    }
+                }
+                catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
+                {
+                    this.RecordMetrics(
+                        sent,
+                        request,
+                        RequestTelemetry.Outcome.ClassifyException(exception),
+                        includeStatus: true);
+                    throw;
+                }
+
+                this.RecordMetrics(sent, request, null, includeStatus: true, responseBody: content);
+                body = new MemoryStream(Encoding.UTF8.GetBytes(content));
+            }
+
+            return new StripeStreamedResponse(response.StatusCode, response.Headers, body)
             {
                 NumRetries = sent.Retries,
             };

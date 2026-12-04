@@ -403,6 +403,26 @@ namespace StripeTests
         }
 
         [Fact]
+        public async Task StreamingErrorResponseIsClassified()
+        {
+            var (client, handler) = BuildClient(
+                0,
+                (_) => JsonResponse(
+                    HttpStatusCode.BadRequest,
+                    "{\"error\":{\"type\":\"invalid_request_error\"}}",
+                    "req_err"));
+
+            var exception = await Assert.ThrowsAsync<StripeException>(
+                () => client.RequestStreamingAsync(HttpMethod.Get, "/v1/balance", null, null));
+
+            Assert.Equal(HttpStatusCode.BadRequest, exception.HttpStatusCode);
+            var metrics = SendAndCaptureTelemetry(client, handler);
+            Assert.Equal(400, metrics.GetProperty("http_status").GetInt32());
+            Assert.Equal("req_err", metrics.GetProperty("request_id").GetString());
+            Assert.Equal("api_error", metrics.GetProperty("error").GetString());
+        }
+
+        [Fact]
         public void NoTelemetryRecordedOnFailureWhenDisabled()
         {
             var handler = new Mock<HttpClientHandler> { CallBase = true };
