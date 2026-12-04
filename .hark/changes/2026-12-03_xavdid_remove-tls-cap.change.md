@@ -1,5 +1,5 @@
 ---
-title: Don't cap TLS on old .NET Frameowrk versions
+title: Don't cap TLS on old .NET Framework versions
 pr_url: https://github.com/stripe/stripe-dotnet/pull/3508
 ---
 
@@ -14,4 +14,4 @@ Some examples:
 - resolves errors when calling "client.v1.flux_capacitor.create()" with a stripe_account param
 - adjusts imports, resulting in 23 percent faster build times -->
 
-- On .NET Framework versions 4.7+, we were incorrectly capping the TLS version at `Tls12`. Now it will use the system default if it uses `Tls13` or higher.
+- On .NET Framework 4.7+, preserve the system-default TLS setting instead of replacing it with `Tls12`. Explicit protocol selections still have TLS 1.2 added.
