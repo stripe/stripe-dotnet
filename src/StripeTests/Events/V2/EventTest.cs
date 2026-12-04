@@ -700,6 +700,80 @@ namespace StripeTests.V2
             AssertScopedToEventContext(requests, platformOwned);
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task FetchRelatedObjectUsesRequestApiKey(bool async)
+        {
+            var client = this.BuildClientWithDefaultAccountAndContext();
+            var options = new RequestOptions { ApiKey = "sk_test_event" };
+            var eventRequests = this.CaptureRequests(v2KnownEventPayload);
+
+            var retrieved = async
+                ? await client.V2.Core.Events.GetAsync("evt_234", requestOptions: options)
+                : client.V2.Core.Events.Get("evt_234", requestOptions: options);
+
+            options.ApiKey = "sk_test_later";
+            var stripeEvent = this.AssertAndCast<V1BillingMeterErrorReportTriggeredEvent>(retrieved);
+            var relatedRequests = this.CaptureRequests(meterPayload);
+            var meter = async ? await stripeEvent.FetchRelatedObjectAsync() : stripeEvent.FetchRelatedObject();
+
+            Assert.Equal("meter_123", meter.Id);
+            Assert.Equal("sk_test_event", Assert.Single(eventRequests).Headers.Authorization.Parameter);
+            Assert.Equal("sk_test_event", Assert.Single(relatedRequests).Headers.Authorization.Parameter);
+            AssertScopedToEventContext(relatedRequests, false);
+        }
+
+        [Theory]
+        [InlineData(null, "sk_test_123")]
+        [InlineData("", "sk_test_123")]
+        [InlineData("sk_test_event", "sk_test_event")]
+        [InlineData(" sk_test_event", " sk_test_event")]
+        public async Task FetchRelatedObjectFromListedEventsUsesEventKeyAndContext(string apiKey, string expectedKey)
+        {
+            var client = this.BuildClientWithDefaultAccountAndContext();
+            var options = new RequestOptions { ApiKey = apiKey };
+            var payload = $@"{{""data"":[{v2KnownEventPayload},{v2KnownPlatformEventPayload}]}}";
+            var eventRequests = this.CaptureRequests(payload);
+            var page = await client.V2.Core.Events.ListAsync(requestOptions: options);
+            Assert.Equal(expectedKey, Assert.Single(eventRequests).Headers.Authorization.Parameter);
+
+            for (var i = 0; i < page.Data.Count; i++)
+            {
+                var stripeEvent = this.AssertAndCast<V1BillingMeterErrorReportTriggeredEvent>(page.Data[i]);
+                var requests = this.CaptureRequests(meterPayload);
+                Assert.Equal("meter_123", (await stripeEvent.FetchRelatedObjectAsync()).Id);
+                Assert.Equal(expectedKey, Assert.Single(requests).Headers.Authorization.Parameter);
+                AssertScopedToEventContext(requests, i == 1);
+            }
+
+            Assert.Equal(2, page.Data.Count);
+        }
+
+        [Fact]
+        public async Task FetchRelatedObjectFromLaterEventPageUsesThatPagesKeyAndContext()
+        {
+            var client = this.BuildClientWithDefaultAccountAndContext();
+            var options = new RequestOptions { ApiKey = "sk_test_first" };
+            var initialRequests = this.CaptureRequests(
+                $@"{{""data"":[{v2KnownEventPayload}],""next_page_url"":""/v2/core/events?page=next""}}");
+
+            await using var events = client.V2.Core.Events.ListAutoPagingAsync(requestOptions: options).GetAsyncEnumerator();
+            Assert.True(await events.MoveNextAsync());
+            Assert.Equal("sk_test_first", Assert.Single(initialRequests).Headers.Authorization.Parameter);
+
+            options.ApiKey = "sk_test_next";
+            var pageRequests = this.CaptureRequests($@"{{""data"":[{v2KnownPlatformEventPayload}]}}");
+            Assert.True(await events.MoveNextAsync());
+            Assert.Equal("sk_test_next", Assert.Single(pageRequests).Headers.Authorization.Parameter);
+
+            var stripeEvent = this.AssertAndCast<V1BillingMeterErrorReportTriggeredEvent>(events.Current);
+            var relatedRequests = this.CaptureRequests(meterPayload);
+            Assert.Equal("meter_123", (await stripeEvent.FetchRelatedObjectAsync()).Id);
+            Assert.Equal("sk_test_next", Assert.Single(relatedRequests).Headers.Authorization.Parameter);
+            AssertScopedToEventContext(relatedRequests, true);
+        }
+
         [Fact]
         public void FetchObjectNoRelatedObject()
         {

@@ -63,6 +63,14 @@ namespace StripeTests
         }
 
         [Fact]
+        public void WithStripeContext_ReusesDefaultHttpClient()
+        {
+            var requestor = new LiveApiRequestor(new StripeClientOptions { ApiKey = "sk_test_123" });
+
+            Assert.Same(requestor.HttpClient, requestor.WithStripeContext(StripeContext.Parse("acct_123")).HttpClient);
+        }
+
+        [Fact]
         public async Task RequestAsync_OkResponse()
         {
             var response = new StripeResponse(HttpStatusCode.OK, null, "{\"id\": \"ch_123\"}");
