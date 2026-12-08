@@ -16,6 +16,14 @@ namespace Stripe.Radar
         public PaymentEvaluationSignalsBankInitiatedReturn BankInitiatedReturn { get; set; }
 
         /// <summary>
+        /// The likelihood that a bot, agent, or automated process is responsible for this
+        /// <c>PaymentEvaluation</c>.
+        /// </summary>
+        [JsonProperty("bot")]
+        [STJS.JsonPropertyName("bot")]
+        public PaymentEvaluationSignalsBot Bot { get; set; }
+
+        /// <summary>
         /// The likelihood that this <c>PaymentEvaluation</c> is part of a card testing attack.
         /// </summary>
         [JsonProperty("card_testing")]

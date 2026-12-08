@@ -9,6 +9,13 @@ namespace Stripe
     public class InvoiceItemParent : StripeEntity<InvoiceItemParent>
     {
         /// <summary>
+        /// Details about the contract that generated this invoice item.
+        /// </summary>
+        [JsonProperty("contract_details")]
+        [STJS.JsonPropertyName("contract_details")]
+        public InvoiceItemParentContractDetails ContractDetails { get; set; }
+
+        /// <summary>
         /// Details about the pricing plan subscription that generated this invoice item.
         /// </summary>
         [JsonProperty("pricing_plan_subscription_details")]
@@ -38,8 +45,9 @@ namespace Stripe
 
         /// <summary>
         /// The type of parent that generated this invoice item.
-        /// One of: <c>pricing_plan_subscription_details</c>, <c>rate_card_subscription_details</c>,
-        /// <c>schedule_details</c>, or <c>subscription_details</c>.
+        /// One of: <c>contract_details</c>, <c>pricing_plan_subscription_details</c>,
+        /// <c>rate_card_subscription_details</c>, <c>schedule_details</c>, or
+        /// <c>subscription_details</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

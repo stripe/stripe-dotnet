@@ -11,7 +11,7 @@ namespace Stripe.V2.Core
         /// <summary>
         /// Whether the company’s directors have been provided. Set this Boolean to true after
         /// creating all the company’s directors with the <a
-        /// href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+        /// href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
         /// </summary>
         [JsonProperty("directors")]
         [STJS.JsonPropertyName("directors")]
@@ -20,7 +20,7 @@ namespace Stripe.V2.Core
         /// <summary>
         /// Whether the company’s executives have been provided. Set this Boolean to true after
         /// creating all the company’s executives with the <a
-        /// href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+        /// href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
         /// </summary>
         [JsonProperty("executives")]
         [STJS.JsonPropertyName("executives")]
@@ -29,7 +29,7 @@ namespace Stripe.V2.Core
         /// <summary>
         /// Whether the company’s owners have been provided. Set this Boolean to true after creating
         /// all the company’s owners with the <a
-        /// href="https://docs.stripe.com/api/v2/core/accounts/createperson">Persons API</a>.
+        /// href="https://docs.stripe.com/api/v2/core/accounts/create-person">Persons API</a>.
         /// </summary>
         [JsonProperty("owners")]
         [STJS.JsonPropertyName("owners")]

@@ -17,5 +17,13 @@ namespace Stripe
         [JsonProperty("derived_balance_transactions")]
         [STJS.JsonPropertyName("derived_balance_transactions")]
         public List<string> DerivedBalanceTransactions { get; set; }
+
+        /// <summary>
+        /// Stripe transfers associated with this attempt, in no guaranteed order. On a
+        /// PaymentRecord, these references follow the latest attempt.
+        /// </summary>
+        [JsonProperty("derived_transfers")]
+        [STJS.JsonPropertyName("derived_transfers")]
+        public List<string> DerivedTransfers { get; set; }
     }
 }

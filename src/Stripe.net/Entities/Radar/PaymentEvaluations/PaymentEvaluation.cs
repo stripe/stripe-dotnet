@@ -31,6 +31,10 @@ namespace Stripe.Radar
         [STJS.JsonPropertyName("object")]
         public string Object { get; set; }
 
+        [JsonProperty("additional_details")]
+        [STJS.JsonPropertyName("additional_details")]
+        public PaymentEvaluationAdditionalDetails AdditionalDetails { get; set; }
+
         /// <summary>
         /// Client device metadata attached to this payment evaluation.
         /// </summary>
@@ -63,8 +67,8 @@ namespace Stripe.Radar
         public List<PaymentEvaluationEvent> Events { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -108,8 +112,8 @@ namespace Stripe.Radar
         /// The signals requested for this payment evaluation. Only returned when creating a payment
         /// evaluation. Includes the default signal list when <c>requested_signals</c> is omitted
         /// from the request.
-        /// One of: <c>bank_initiated_return</c>, <c>card_testing</c>, <c>early_fraud_warning</c>,
-        /// <c>fraudulent_dispute</c>, or <c>fraudulent_payment</c>.
+        /// One of: <c>bank_initiated_return</c>, <c>bot</c>, <c>card_testing</c>,
+        /// <c>early_fraud_warning</c>, <c>fraudulent_dispute</c>, or <c>fraudulent_payment</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

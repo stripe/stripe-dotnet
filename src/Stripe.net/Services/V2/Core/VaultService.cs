@@ -9,6 +9,7 @@ namespace Stripe.V2.Core
     {
         private V2.Core.Vault.GbBankAccountService gbBankAccounts;
         private V2.Core.Vault.NetworkTokenService networkTokens;
+        private V2.Core.Vault.OutboundRouteService outboundRoutes;
         private V2.Core.Vault.UsBankAccountService usBankAccounts;
 
         internal VaultService(ApiRequestor requestor)
@@ -25,6 +26,9 @@ namespace Stripe.V2.Core
             this.Requestor);
 
         public virtual V2.Core.Vault.NetworkTokenService NetworkTokens => this.networkTokens ??= new V2.Core.Vault.NetworkTokenService(
+            this.Requestor);
+
+        public virtual V2.Core.Vault.OutboundRouteService OutboundRoutes => this.outboundRoutes ??= new V2.Core.Vault.OutboundRouteService(
             this.Requestor);
 
         public virtual V2.Core.Vault.UsBankAccountService UsBankAccounts => this.usBankAccounts ??= new V2.Core.Vault.UsBankAccountService(

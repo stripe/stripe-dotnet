@@ -115,7 +115,7 @@ namespace Stripe
         public CustomerInvoiceSettingsOptions InvoiceSettings { get; set; }
 
         /// <summary>
-        /// Advertising attribution information for this customer. Only one attribution is
+        /// Advertising attribution information for this customer. Up to 10 attributions are
         /// supported.
         /// </summary>
         [JsonProperty("marketing_attributions")]

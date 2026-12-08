@@ -177,6 +177,8 @@ namespace Stripe
                 { "person", typeof(Person) },
                 { "plan", typeof(Plan) },
                 { "price", typeof(Price) },
+                { "pricing_experiment", typeof(PricingExperiment) },
+                { "pricing_experiment_assignment", typeof(PricingExperimentAssignment) },
                 { "privacy.redaction_job", typeof(Privacy.RedactionJob) },
                 {
                     "privacy.redaction_job_validation_error", typeof(
@@ -331,9 +333,14 @@ namespace Stripe
                 { "v2.core.account", typeof(V2.Core.Account) },
                 { "v2.core.account_evaluation", typeof(V2.Core.AccountEvaluation) },
                 { "v2.core.account_link", typeof(V2.Core.AccountLink) },
+                { "v2.core.account_merge", typeof(V2.Core.AccountMerge) },
                 { "v2.core.account_person", typeof(V2.Core.AccountPerson) },
                 { "v2.core.account_person_token", typeof(V2.Core.AccountPersonToken) },
                 { "v2.core.account_session", typeof(V2.Core.AccountSession) },
+                {
+                    "v2.core.account_tax_information_requirements_update_result", typeof(
+                    V2.Core.AccountTaxInformationRequirementsUpdateResult)
+                },
                 { "v2.core.account_token", typeof(V2.Core.AccountToken) },
                 { "v2.core.approval_request", typeof(V2.Core.ApprovalRequest) },
                 { "v2.core.batch_job", typeof(V2.Core.BatchJob) },
@@ -350,6 +357,7 @@ namespace Stripe
                 },
                 { "v2.core.vault.gb_bank_account", typeof(V2.Core.Vault.GbBankAccount) },
                 { "v2.core.vault.network_token", typeof(V2.Core.Vault.NetworkToken) },
+                { "v2.core.vault.outbound_route", typeof(V2.Core.Vault.OutboundRoute) },
                 { "v2.core.vault.us_bank_account", typeof(V2.Core.Vault.UsBankAccount) },
                 {
                     "v2.data.analytics.metric_query_result", typeof(
@@ -1523,6 +1531,27 @@ namespace Stripe
                     Events.V2CoreAccountLinkReturnedEvent)
                 },
                 {
+                    "v2.core.account_merge.created", typeof(
+                    Events.V2CoreAccountMergeCreatedEvent)
+                },
+                { "v2.core.account_merge.failed", typeof(Events.V2CoreAccountMergeFailedEvent) },
+                {
+                    "v2.core.account_merge.pending", typeof(
+                    Events.V2CoreAccountMergePendingEvent)
+                },
+                {
+                    "v2.core.account_merge.reverted", typeof(
+                    Events.V2CoreAccountMergeRevertedEvent)
+                },
+                {
+                    "v2.core.account_merge.succeeded", typeof(
+                    Events.V2CoreAccountMergeSucceededEvent)
+                },
+                {
+                    "v2.core.account_merge.updated", typeof(
+                    Events.V2CoreAccountMergeUpdatedEvent)
+                },
+                {
                     "v2.core.account_person.created", typeof(
                     Events.V2CoreAccountPersonCreatedEvent)
                 },
@@ -1751,6 +1780,18 @@ namespace Stripe
                 {
                     "v2.core.vault.network_token.suspended", typeof(
                     Events.V2CoreVaultNetworkTokenSuspendedEvent)
+                },
+                {
+                    "v2.core.vault.outbound_route.created", typeof(
+                    Events.V2CoreVaultOutboundRouteCreatedEvent)
+                },
+                {
+                    "v2.core.vault.outbound_route.deleted", typeof(
+                    Events.V2CoreVaultOutboundRouteDeletedEvent)
+                },
+                {
+                    "v2.core.vault.outbound_route.updated", typeof(
+                    Events.V2CoreVaultOutboundRouteUpdatedEvent)
                 },
                 { "v2.data.query_run.created", typeof(Events.V2DataQueryRunCreatedEvent) },
                 { "v2.data.query_run.failed", typeof(Events.V2DataQueryRunFailedEvent) },
@@ -3541,6 +3582,30 @@ namespace Stripe
                     Events.V2CoreAccountLinkReturnedEventNotification)
                 },
                 {
+                    "v2.core.account_merge.created", typeof(
+                    Events.V2CoreAccountMergeCreatedEventNotification)
+                },
+                {
+                    "v2.core.account_merge.failed", typeof(
+                    Events.V2CoreAccountMergeFailedEventNotification)
+                },
+                {
+                    "v2.core.account_merge.pending", typeof(
+                    Events.V2CoreAccountMergePendingEventNotification)
+                },
+                {
+                    "v2.core.account_merge.reverted", typeof(
+                    Events.V2CoreAccountMergeRevertedEventNotification)
+                },
+                {
+                    "v2.core.account_merge.succeeded", typeof(
+                    Events.V2CoreAccountMergeSucceededEventNotification)
+                },
+                {
+                    "v2.core.account_merge.updated", typeof(
+                    Events.V2CoreAccountMergeUpdatedEventNotification)
+                },
+                {
                     "v2.core.account_person.created", typeof(
                     Events.V2CoreAccountPersonCreatedEventNotification)
                 },
@@ -3787,6 +3852,18 @@ namespace Stripe
                 {
                     "v2.core.vault.network_token.suspended", typeof(
                     Events.V2CoreVaultNetworkTokenSuspendedEventNotification)
+                },
+                {
+                    "v2.core.vault.outbound_route.created", typeof(
+                    Events.V2CoreVaultOutboundRouteCreatedEventNotification)
+                },
+                {
+                    "v2.core.vault.outbound_route.deleted", typeof(
+                    Events.V2CoreVaultOutboundRouteDeletedEventNotification)
+                },
+                {
+                    "v2.core.vault.outbound_route.updated", typeof(
+                    Events.V2CoreVaultOutboundRouteUpdatedEventNotification)
                 },
                 {
                     "v2.data.query_run.created", typeof(

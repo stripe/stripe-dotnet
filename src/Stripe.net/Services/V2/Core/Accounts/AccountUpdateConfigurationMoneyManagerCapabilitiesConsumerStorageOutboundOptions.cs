@@ -9,6 +9,20 @@ namespace Stripe.V2.Core
     public class AccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundOptions : INestedOptions
     {
         /// <summary>
+        /// Can send consumer storage-type funds on Stripe in EUR.
+        /// </summary>
+        [JsonProperty("eur")]
+        [STJS.JsonPropertyName("eur")]
+        public AccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurOptions Eur { get; set; }
+
+        /// <summary>
+        /// Can send consumer storage-type funds on Stripe in GBP.
+        /// </summary>
+        [JsonProperty("gbp")]
+        [STJS.JsonPropertyName("gbp")]
+        public AccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpOptions Gbp { get; set; }
+
+        /// <summary>
         /// Can send consumer storage-type funds on Stripe in USD.
         /// </summary>
         [JsonProperty("usd")]
