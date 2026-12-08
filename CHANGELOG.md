@@ -5,6 +5,16 @@ Instead, edit a corresponding `.change.md` file and run `hark build`.
 
 # Changelog
 
+## <a id="53-2-1"></a>53.2.1 - 2026-12-07
+* Reject request paths with a "." or ".." segment, such as an ID of ".", instead of letting System.Uri send the request to a different endpoint
+* Annotate `BaseOptions.Expand` as nullable and document how to initialize it.
+* Stop sending the client's default `StripeAccount` and `StripeContext` when fetching a platform-owned event or its related object
+
+  For an `EventNotification` or `V2.Core.Event` with no `Context`, `FetchEvent` and `FetchRelatedObject` now send neither `Stripe-Account` nor `Stripe-Context`, matching the other Stripe SDKs.
+* Preserve per-request API keys when fetching related objects from retrieved and listed events
+* [#3508](https://github.com/stripe/stripe-dotnet/pull/3508) Don't cap TLS on old .NET Framework versions
+  - On .NET Framework 4.7+, preserve the system-default TLS setting instead of replacing it with `Tls12`. Explicit protocol selections still have TLS 1.2 added.
+
 ## <a id="53-2-0"></a>53.2.0 - 2026-11-18
 This release changes the pinned API version to `2026-11-18.endive`.
 

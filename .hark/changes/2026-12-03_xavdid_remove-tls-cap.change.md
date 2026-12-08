@@ -1,6 +1,7 @@
 ---
 title: Don't cap TLS on old .NET Framework versions
 pr_url: https://github.com/stripe/stripe-dotnet/pull/3508
+released_in_version: 53.2.1
 ---
 
 <!--
