@@ -12,7 +12,7 @@ namespace Stripe.FinancialConnections
 
         /// <summary>
         /// (ID of the Account)
-        /// The ID of the Stripe account that this account belongs to. Only available when
+        /// The ID of the Stripe account that is the account holder. Only available when
         /// <c>account_holder.type</c> is <c>account</c>.
         /// </summary>
         [JsonIgnore]
@@ -25,7 +25,7 @@ namespace Stripe.FinancialConnections
 
         /// <summary>
         /// (Expanded)
-        /// The ID of the Stripe account that this account belongs to. Only available when
+        /// The ID of the Stripe account that is the account holder. Only available when
         /// <c>account_holder.type</c> is <c>account</c>.
         ///
         /// For more information, see the <a href="https://stripe.com/docs/expand">expand documentation</a>.
@@ -49,8 +49,8 @@ namespace Stripe.FinancialConnections
 
         /// <summary>
         /// (ID of the Customer)
-        /// The ID for an Account representing a customer that this account belongs to. Only
-        /// available when <c>account_holder.type</c> is <c>customer</c>.
+        /// The ID for an Account representing a customer that is the account holder. Only available
+        /// when <c>account_holder.type</c> is <c>customer</c>.
         /// </summary>
         [JsonIgnore]
         [STJS.JsonIgnore]
@@ -62,8 +62,8 @@ namespace Stripe.FinancialConnections
 
         /// <summary>
         /// (Expanded)
-        /// The ID for an Account representing a customer that this account belongs to. Only
-        /// available when <c>account_holder.type</c> is <c>customer</c>.
+        /// The ID for an Account representing a customer that is the account holder. Only available
+        /// when <c>account_holder.type</c> is <c>customer</c>.
         ///
         /// For more information, see the <a href="https://stripe.com/docs/expand">expand documentation</a>.
         /// </summary>
@@ -87,7 +87,7 @@ namespace Stripe.FinancialConnections
         public string CustomerAccount { get; set; }
 
         /// <summary>
-        /// Type of account holder that this account belongs to.
+        /// Type of account holder.
         /// One of: <c>account</c>, or <c>customer</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

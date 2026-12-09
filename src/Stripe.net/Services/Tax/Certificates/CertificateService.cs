@@ -31,7 +31,12 @@ namespace Stripe.Tax
         /// <summary>
         /// <p>Creates a Tax Certificate associated with a tax exemption. Before creating the
         /// certificate, <a href="https://stripe.com/api/files/create">upload a file</a> with
-        /// purpose <c>tax_certificate</c>.</p>.
+        /// purpose <c>tax_certificate</c>. A tax exemption can have at most one certificate with
+        /// <c>deleted</c> set to <c>false</c>. Creating another certificate returns a
+        /// <c>tax_exemption_already_has_certificate</c> error. To replace a certificate, upload the
+        /// new file, delete the existing certificate, then create a new certificate. If creation
+        /// fails after deletion, the exemption has no certificate until a create succeeds. Removing
+        /// or replacing a certificate doesn’t change the exemption or its tax treatment.</p>.
         /// </summary>
         public virtual Certificate Create(CertificateCreateOptions options, RequestOptions requestOptions = null)
         {
@@ -41,7 +46,12 @@ namespace Stripe.Tax
         /// <summary>
         /// <p>Creates a Tax Certificate associated with a tax exemption. Before creating the
         /// certificate, <a href="https://stripe.com/api/files/create">upload a file</a> with
-        /// purpose <c>tax_certificate</c>.</p>.
+        /// purpose <c>tax_certificate</c>. A tax exemption can have at most one certificate with
+        /// <c>deleted</c> set to <c>false</c>. Creating another certificate returns a
+        /// <c>tax_exemption_already_has_certificate</c> error. To replace a certificate, upload the
+        /// new file, delete the existing certificate, then create a new certificate. If creation
+        /// fails after deletion, the exemption has no certificate until a create succeeds. Removing
+        /// or replacing a certificate doesn’t change the exemption or its tax treatment.</p>.
         /// </summary>
         public virtual Task<Certificate> CreateAsync(CertificateCreateOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -86,7 +96,7 @@ namespace Stripe.Tax
 
         /// <summary>
         /// <p>Lists a tax exemption’s certificates, ordered from newest to oldest. The list
-        /// excludes deleted certificates.</p>.
+        /// excludes deleted certificates. The paginated list contains zero or one certificate.</p>.
         /// </summary>
         public virtual StripeList<Certificate> List(CertificateListOptions options = null, RequestOptions requestOptions = null)
         {
@@ -95,7 +105,7 @@ namespace Stripe.Tax
 
         /// <summary>
         /// <p>Lists a tax exemption’s certificates, ordered from newest to oldest. The list
-        /// excludes deleted certificates.</p>.
+        /// excludes deleted certificates. The paginated list contains zero or one certificate.</p>.
         /// </summary>
         public virtual Task<StripeList<Certificate>> ListAsync(CertificateListOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -104,7 +114,7 @@ namespace Stripe.Tax
 
         /// <summary>
         /// <p>Lists a tax exemption’s certificates, ordered from newest to oldest. The list
-        /// excludes deleted certificates.</p>.
+        /// excludes deleted certificates. The paginated list contains zero or one certificate.</p>.
         /// </summary>
         public virtual IEnumerable<Certificate> ListAutoPaging(CertificateListOptions options = null, RequestOptions requestOptions = null)
         {
@@ -113,7 +123,7 @@ namespace Stripe.Tax
 
         /// <summary>
         /// <p>Lists a tax exemption’s certificates, ordered from newest to oldest. The list
-        /// excludes deleted certificates.</p>.
+        /// excludes deleted certificates. The paginated list contains zero or one certificate.</p>.
         /// </summary>
         public virtual IAsyncEnumerable<Certificate> ListAutoPagingAsync(CertificateListOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

@@ -109,8 +109,8 @@ namespace Stripe
         public ReviewLocation IpAddressLocation { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -166,6 +166,41 @@ namespace Stripe
         [STJS.JsonPropertyName("payment_intent")]
         [STJS.JsonConverter(typeof(STJExpandableFieldConverter<PaymentIntent>))]
         internal ExpandableField<PaymentIntent> InternalPaymentIntent { get; set; }
+        #endregion
+
+        #region Expandable PaymentRecord
+
+        /// <summary>
+        /// (ID of the PaymentRecord)
+        /// The PaymentRecord associated with the review, if any.
+        /// </summary>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
+        public string PaymentRecordId
+        {
+            get => this.InternalPaymentRecord?.Id;
+            set => this.InternalPaymentRecord = SetExpandableFieldId(value, this.InternalPaymentRecord);
+        }
+
+        /// <summary>
+        /// (Expanded)
+        /// The PaymentRecord associated with the review, if any.
+        ///
+        /// For more information, see the <a href="https://stripe.com/docs/expand">expand documentation</a>.
+        /// </summary>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
+        public PaymentRecord PaymentRecord
+        {
+            get => this.InternalPaymentRecord?.ExpandedObject;
+            set => this.InternalPaymentRecord = SetExpandableFieldObject(value, this.InternalPaymentRecord);
+        }
+
+        [JsonProperty("payment_record")]
+        [JsonConverter(typeof(ExpandableFieldConverter<PaymentRecord>))]
+        [STJS.JsonPropertyName("payment_record")]
+        [STJS.JsonConverter(typeof(STJExpandableFieldConverter<PaymentRecord>))]
+        internal ExpandableField<PaymentRecord> InternalPaymentRecord { get; set; }
         #endregion
 
         /// <summary>

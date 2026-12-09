@@ -36,7 +36,7 @@ namespace Stripe.TestHelpers
         public string TokenCurrency { get; set; }
 
         /// <summary>
-        /// A testmode transaction hash that determines the outcome of the simulated deposit.
+        /// A sandbox transaction hash that determines the outcome of the simulated deposit.
         /// </summary>
         [JsonProperty("transaction_hash")]
         [STJS.JsonPropertyName("transaction_hash")]

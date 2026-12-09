@@ -60,6 +60,13 @@ namespace Stripe.Identity
         public decimal ObservedPhoneTenureDays { get; set; }
 
         /// <summary>
+        /// Whether ownership of the phone number has been verified.
+        /// </summary>
+        [JsonProperty("ownership_verified")]
+        [STJS.JsonPropertyName("ownership_verified")]
+        public bool OwnershipVerified { get; set; }
+
+        /// <summary>
         /// Phone to be verified.
         /// </summary>
         [JsonProperty("phone")]

@@ -147,8 +147,8 @@ namespace Stripe
         public bool IsChargeRefundable { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -208,6 +208,43 @@ namespace Stripe
         [JsonProperty("payment_method_details")]
         [STJS.JsonPropertyName("payment_method_details")]
         public DisputePaymentMethodDetails PaymentMethodDetails { get; set; }
+
+        #region Expandable PaymentRecord
+
+        /// <summary>
+        /// (ID of the PaymentRecord)
+        /// The PaymentRecord corresponding to the charge that is disputed. This field is populated
+        /// only for payments with a corresponding PaymentRecord. Otherwise, it is null.
+        /// </summary>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
+        public string PaymentRecordId
+        {
+            get => this.InternalPaymentRecord?.Id;
+            set => this.InternalPaymentRecord = SetExpandableFieldId(value, this.InternalPaymentRecord);
+        }
+
+        /// <summary>
+        /// (Expanded)
+        /// The PaymentRecord corresponding to the charge that is disputed. This field is populated
+        /// only for payments with a corresponding PaymentRecord. Otherwise, it is null.
+        ///
+        /// For more information, see the <a href="https://stripe.com/docs/expand">expand documentation</a>.
+        /// </summary>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
+        public PaymentRecord PaymentRecord
+        {
+            get => this.InternalPaymentRecord?.ExpandedObject;
+            set => this.InternalPaymentRecord = SetExpandableFieldObject(value, this.InternalPaymentRecord);
+        }
+
+        [JsonProperty("payment_record")]
+        [JsonConverter(typeof(ExpandableFieldConverter<PaymentRecord>))]
+        [STJS.JsonPropertyName("payment_record")]
+        [STJS.JsonConverter(typeof(STJExpandableFieldConverter<PaymentRecord>))]
+        internal ExpandableField<PaymentRecord> InternalPaymentRecord { get; set; }
+        #endregion
 
         /// <summary>
         /// Reason given by cardholder for dispute. Possible values are <c>bank_cannot_process</c>,

@@ -366,6 +366,12 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountIncludingIdentityUpdatedEventNotification>> v2CoreAccountIncludingIdentityUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountIncludingRequirementsUpdatedEventNotification>> v2CoreAccountIncludingRequirementsUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountLinkReturnedEventNotification>> v2CoreAccountLinkReturned;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeCreatedEventNotification>> v2CoreAccountMergeCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeFailedEventNotification>> v2CoreAccountMergeFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergePendingEventNotification>> v2CoreAccountMergePending;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeRevertedEventNotification>> v2CoreAccountMergeReverted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeSucceededEventNotification>> v2CoreAccountMergeSucceeded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeUpdatedEventNotification>> v2CoreAccountMergeUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountPersonCreatedEventNotification>> v2CoreAccountPersonCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountPersonDeletedEventNotification>> v2CoreAccountPersonDeleted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountPersonUpdatedEventNotification>> v2CoreAccountPersonUpdated;
@@ -428,6 +434,9 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultNetworkTokenDeactivatedEventNotification>> v2CoreVaultNetworkTokenDeactivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultNetworkTokenDetailsUpdatedEventNotification>> v2CoreVaultNetworkTokenDetailsUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultNetworkTokenSuspendedEventNotification>> v2CoreVaultNetworkTokenSuspended;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultOutboundRouteCreatedEventNotification>> v2CoreVaultOutboundRouteCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultOutboundRouteDeletedEventNotification>> v2CoreVaultOutboundRouteDeleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultOutboundRouteUpdatedEventNotification>> v2CoreVaultOutboundRouteUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2DataQueryRunCreatedEventNotification>> v2DataQueryRunCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2DataQueryRunFailedEventNotification>> v2DataQueryRunFailed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2DataQueryRunSucceededEventNotification>> v2DataQueryRunSucceeded;
@@ -2679,6 +2688,42 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeCreatedEventNotification>> V2CoreAccountMergeCreated
+        {
+            add { this.AddEventHandler(ref this.v2CoreAccountMergeCreated, value, "v2.core.account_merge.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeFailedEventNotification>> V2CoreAccountMergeFailed
+        {
+            add { this.AddEventHandler(ref this.v2CoreAccountMergeFailed, value, "v2.core.account_merge.failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergePendingEventNotification>> V2CoreAccountMergePending
+        {
+            add { this.AddEventHandler(ref this.v2CoreAccountMergePending, value, "v2.core.account_merge.pending"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeRevertedEventNotification>> V2CoreAccountMergeReverted
+        {
+            add { this.AddEventHandler(ref this.v2CoreAccountMergeReverted, value, "v2.core.account_merge.reverted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeSucceededEventNotification>> V2CoreAccountMergeSucceeded
+        {
+            add { this.AddEventHandler(ref this.v2CoreAccountMergeSucceeded, value, "v2.core.account_merge.succeeded"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeUpdatedEventNotification>> V2CoreAccountMergeUpdated
+        {
+            add { this.AddEventHandler(ref this.v2CoreAccountMergeUpdated, value, "v2.core.account_merge.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountPersonCreatedEventNotification>> V2CoreAccountPersonCreated
         {
             add { this.AddEventHandler(ref this.v2CoreAccountPersonCreated, value, "v2.core.account_person.created"); }
@@ -3048,6 +3093,24 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultNetworkTokenSuspendedEventNotification>> V2CoreVaultNetworkTokenSuspended
         {
             add { this.AddEventHandler(ref this.v2CoreVaultNetworkTokenSuspended, value, "v2.core.vault.network_token.suspended"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultOutboundRouteCreatedEventNotification>> V2CoreVaultOutboundRouteCreated
+        {
+            add { this.AddEventHandler(ref this.v2CoreVaultOutboundRouteCreated, value, "v2.core.vault.outbound_route.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultOutboundRouteDeletedEventNotification>> V2CoreVaultOutboundRouteDeleted
+        {
+            add { this.AddEventHandler(ref this.v2CoreVaultOutboundRouteDeleted, value, "v2.core.vault.outbound_route.deleted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultOutboundRouteUpdatedEventNotification>> V2CoreVaultOutboundRouteUpdated
+        {
+            add { this.AddEventHandler(ref this.v2CoreVaultOutboundRouteUpdated, value, "v2.core.vault.outbound_route.updated"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -5573,6 +5636,30 @@ namespace Stripe
                 {
                     this.v2CoreAccountLinkReturned.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountLinkReturnedEventNotification>((Stripe.Events.V2CoreAccountLinkReturnedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V2CoreAccountMergeCreatedEventNotification)
+                {
+                    this.v2CoreAccountMergeCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeCreatedEventNotification>((Stripe.Events.V2CoreAccountMergeCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2CoreAccountMergeFailedEventNotification)
+                {
+                    this.v2CoreAccountMergeFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeFailedEventNotification>((Stripe.Events.V2CoreAccountMergeFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2CoreAccountMergePendingEventNotification)
+                {
+                    this.v2CoreAccountMergePending.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergePendingEventNotification>((Stripe.Events.V2CoreAccountMergePendingEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2CoreAccountMergeRevertedEventNotification)
+                {
+                    this.v2CoreAccountMergeReverted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeRevertedEventNotification>((Stripe.Events.V2CoreAccountMergeRevertedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2CoreAccountMergeSucceededEventNotification)
+                {
+                    this.v2CoreAccountMergeSucceeded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeSucceededEventNotification>((Stripe.Events.V2CoreAccountMergeSucceededEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2CoreAccountMergeUpdatedEventNotification)
+                {
+                    this.v2CoreAccountMergeUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountMergeUpdatedEventNotification>((Stripe.Events.V2CoreAccountMergeUpdatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V2CoreAccountPersonCreatedEventNotification)
                 {
                     this.v2CoreAccountPersonCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountPersonCreatedEventNotification>((Stripe.Events.V2CoreAccountPersonCreatedEventNotification)eventNotification, client));
@@ -5820,6 +5907,18 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V2CoreVaultNetworkTokenSuspendedEventNotification)
                 {
                     this.v2CoreVaultNetworkTokenSuspended.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultNetworkTokenSuspendedEventNotification>((Stripe.Events.V2CoreVaultNetworkTokenSuspendedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2CoreVaultOutboundRouteCreatedEventNotification)
+                {
+                    this.v2CoreVaultOutboundRouteCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultOutboundRouteCreatedEventNotification>((Stripe.Events.V2CoreVaultOutboundRouteCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2CoreVaultOutboundRouteDeletedEventNotification)
+                {
+                    this.v2CoreVaultOutboundRouteDeleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultOutboundRouteDeletedEventNotification>((Stripe.Events.V2CoreVaultOutboundRouteDeletedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2CoreVaultOutboundRouteUpdatedEventNotification)
+                {
+                    this.v2CoreVaultOutboundRouteUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreVaultOutboundRouteUpdatedEventNotification>((Stripe.Events.V2CoreVaultOutboundRouteUpdatedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V2DataQueryRunCreatedEventNotification)
                 {

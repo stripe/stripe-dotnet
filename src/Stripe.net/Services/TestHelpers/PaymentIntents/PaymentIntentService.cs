@@ -24,7 +24,7 @@ namespace Stripe.TestHelpers
         }
 
         /// <summary>
-        /// <p>Simulate an incoming crypto deposit for a testmode PaymentIntent with
+        /// <p>Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with
         /// <c>payment_method_options[crypto][mode]=deposit</c>. The <c>transaction_hash</c>
         /// parameter determines whether the simulated deposit succeeds or fails. Learn more about
         /// <a
@@ -37,7 +37,7 @@ namespace Stripe.TestHelpers
         }
 
         /// <summary>
-        /// <p>Simulate an incoming crypto deposit for a testmode PaymentIntent with
+        /// <p>Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with
         /// <c>payment_method_options[crypto][mode]=deposit</c>. The <c>transaction_hash</c>
         /// parameter determines whether the simulated deposit succeeds or fails. Learn more about
         /// <a

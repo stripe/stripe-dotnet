@@ -86,7 +86,7 @@ namespace Stripe.Radar
         public string PointOfSaleConditionRawCode { get; set; }
 
         /// <summary>
-        /// User's specified unique ID for this authorization attempt (e.g., RRN or internal
+        /// Unique ID you provide for this authorization attempt (for example, an RRN or an internal
         /// reference).
         /// </summary>
         [JsonProperty("reference")]

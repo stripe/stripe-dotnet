@@ -55,6 +55,14 @@ namespace Stripe.Capital
         public DateTime ChargedOffAt { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
+        /// Two-letter ISO 3166-1 alpha-2 country code of the connected account when the financing
+        /// offer was created.
+        /// </summary>
+        [JsonProperty("country")]
+        [STJS.JsonPropertyName("country")]
+        public string Country { get; set; }
+
+        /// <summary>
         /// Time at which the offer was created. Given in seconds since unix epoch.
         /// </summary>
         [JsonProperty("created")]
@@ -102,8 +110,8 @@ namespace Stripe.Capital
         public string FinancingType { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

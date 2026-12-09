@@ -89,7 +89,7 @@ namespace Stripe
         /// <p>With <a href="https://stripe.com/connect">Connect</a>, you can delete accounts you
         /// manage.</p>.
         ///
-        /// <p>Test-mode accounts can be deleted at any time.</p>.
+        /// <p>Sandbox accounts can be deleted at any time.</p>.
         ///
         /// <p>Live-mode accounts that have access to the standard dashboard and Stripe is
         /// responsible for negative account balances cannot be deleted, which includes Standard
@@ -109,7 +109,7 @@ namespace Stripe
         /// <p>With <a href="https://stripe.com/connect">Connect</a>, you can delete accounts you
         /// manage.</p>.
         ///
-        /// <p>Test-mode accounts can be deleted at any time.</p>.
+        /// <p>Sandbox accounts can be deleted at any time.</p>.
         ///
         /// <p>Live-mode accounts that have access to the standard dashboard and Stripe is
         /// responsible for negative account balances cannot be deleted, which includes Standard

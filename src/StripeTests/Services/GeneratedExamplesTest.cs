@@ -20772,6 +20772,127 @@ namespace StripeTests
         }
 
         [Fact]
+        public void TestV2CoreAccountPost6()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/update_tax_information_requirements",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.AccountTaxInformationRequirementsUpdateResult accountTaxInformationRequirementsUpdateResult = service
+                .UpdateTaxInformationRequirements("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/update_tax_information_requirements");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountPost6Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/update_tax_information_requirements",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.AccountTaxInformationRequirementsUpdateResult accountTaxInformationRequirementsUpdateResult = await service
+                .UpdateTaxInformationRequirementsAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/update_tax_information_requirements");
+        }
+
+        [Fact]
+        public void TestV2CoreAccountsMergePost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/account_id_123/merges",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}");
+            var options = new Stripe.V2.Core.Accounts.MergeCreateOptions
+            {
+                Source = new Stripe.V2.Core.Accounts.MergeCreateSourceOptions
+                {
+                    Customer = "customer",
+                    Type = "customer",
+                },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts.Merges;
+            Stripe.V2.Core.AccountMerge accountMerge = service.Create(
+                "account_id_123",
+                options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/account_id_123/merges");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountsMergePostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/account_id_123/merges",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}");
+            var options = new Stripe.V2.Core.Accounts.MergeCreateOptions
+            {
+                Source = new Stripe.V2.Core.Accounts.MergeCreateSourceOptions
+                {
+                    Customer = "customer",
+                    Type = "customer",
+                },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts.Merges;
+            Stripe.V2.Core.AccountMerge accountMerge = await service
+                .CreateAsync("account_id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/account_id_123/merges");
+        }
+
+        [Fact]
+        public void TestV2CoreAccountsMergeGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/core/accounts/account_id_123/merges/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts.Merges;
+            Stripe.V2.Core.AccountMerge accountMerge = service.Get(
+                "account_id_123",
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/core/accounts/account_id_123/merges/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountsMergeGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/core/accounts/account_id_123/merges/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts.Merges;
+            Stripe.V2.Core.AccountMerge accountMerge = await service.GetAsync(
+                "account_id_123",
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/core/accounts/account_id_123/merges/id_123");
+        }
+
+        [Fact]
         public void TestV2CoreAccountsPersonGet()
         {
             this.StubRequest(
@@ -23208,6 +23329,231 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Post,
                 "/v2/core/vault/network_tokens/id_123/generate_cryptogram");
+        }
+
+        [Fact]
+        public void TestV2CoreVaultOutboundRouteGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.StripeList<Stripe.V2.Core.Vault.OutboundRoute> outboundRoutes = service
+                .List();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes");
+        }
+
+        [Fact]
+        public async Task TestV2CoreVaultOutboundRouteGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.StripeList<Stripe.V2.Core.Vault.OutboundRoute> outboundRoutes = await service
+                .ListAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes");
+        }
+
+        [Fact]
+        public void TestV2CoreVaultOutboundRouteGetAutoPaging()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            var outboundRoute = service.ListAutoPaging().First();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes");
+        }
+
+        [Fact]
+        public async Task TestV2CoreVaultOutboundRouteGetAutoPagingAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            var outboundRoute = await service.ListAutoPagingAsync()
+                .FirstAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes");
+        }
+
+        [Fact]
+        public void TestV2CoreVaultOutboundRoutePost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/vault/outbound_routes",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+            var options = new Stripe.V2.Core.Vault.OutboundRouteCreateOptions
+            {
+                ContentType = "FORM_URLENCODED",
+                Host = "host",
+                Name = "name",
+                Operation = new Stripe.V2.Core.Vault.OutboundRouteCreateOperationOptions
+                {
+                    Type = "POST",
+                },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.Core.Vault.OutboundRoute outboundRoute = service.Create(
+                options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/vault/outbound_routes");
+        }
+
+        [Fact]
+        public async Task TestV2CoreVaultOutboundRoutePostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/vault/outbound_routes",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+            var options = new Stripe.V2.Core.Vault.OutboundRouteCreateOptions
+            {
+                ContentType = "FORM_URLENCODED",
+                Host = "host",
+                Name = "name",
+                Operation = new Stripe.V2.Core.Vault.OutboundRouteCreateOperationOptions
+                {
+                    Type = "POST",
+                },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.Core.Vault.OutboundRoute outboundRoute = await service
+                .CreateAsync(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/vault/outbound_routes");
+        }
+
+        [Fact]
+        public void TestV2CoreVaultOutboundRouteDelete()
+        {
+            this.StubRequest(
+                HttpMethod.Delete,
+                "/v2/core/vault/outbound_routes/id_123",
+                (HttpStatusCode)200,
+                "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.DeletedObject deleted = service.Delete("id_123");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/core/vault/outbound_routes/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2CoreVaultOutboundRouteDeleteAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Delete,
+                "/v2/core/vault/outbound_routes/id_123",
+                (HttpStatusCode)200,
+                "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.DeletedObject deleted = await service.DeleteAsync(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/core/vault/outbound_routes/id_123");
+        }
+
+        [Fact]
+        public void TestV2CoreVaultOutboundRouteGet2()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.Core.Vault.OutboundRoute outboundRoute = service.Get(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2CoreVaultOutboundRouteGet2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.Core.Vault.OutboundRoute outboundRoute = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/core/vault/outbound_routes/id_123");
+        }
+
+        [Fact]
+        public void TestV2CoreVaultOutboundRoutePost2()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/vault/outbound_routes/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+            var options = new Stripe.V2.Core.Vault.OutboundRouteUpdateOptions();
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.Core.Vault.OutboundRoute outboundRoute = service.Update(
+                "id_123",
+                options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/vault/outbound_routes/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2CoreVaultOutboundRoutePost2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/vault/outbound_routes/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+            var options = new Stripe.V2.Core.Vault.OutboundRouteUpdateOptions();
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Vault.OutboundRoutes;
+            Stripe.V2.Core.Vault.OutboundRoute outboundRoute = await service
+                .UpdateAsync("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/vault/outbound_routes/id_123");
         }
 
         [Fact]

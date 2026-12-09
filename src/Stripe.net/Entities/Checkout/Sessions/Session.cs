@@ -409,8 +409,8 @@ namespace Stripe.Checkout
         public StripeList<LineItem> LineItems { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -692,6 +692,13 @@ namespace Stripe.Checkout
         [JsonProperty("presentment_details")]
         [STJS.JsonPropertyName("presentment_details")]
         public SessionPresentmentDetails PresentmentDetails { get; set; }
+
+        /// <summary>
+        /// The ID of the pricing experiment assignment used to create this Checkout Session.
+        /// </summary>
+        [JsonProperty("pricing_experiment_assignment")]
+        [STJS.JsonPropertyName("pricing_experiment_assignment")]
+        public string PricingExperimentAssignment { get; set; }
 
         /// <summary>
         /// The ID of the original expired Checkout Session that triggered the recovery flow.

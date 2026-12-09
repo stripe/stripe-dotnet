@@ -10,6 +10,7 @@ namespace Stripe.V2.Core
 
     public class AccountService : Service
     {
+        private V2.Core.Accounts.MergeService merges;
         private V2.Core.Accounts.PersonService persons;
         private V2.Core.Accounts.PersonTokenService personTokens;
 
@@ -22,6 +23,9 @@ namespace Stripe.V2.Core
             : base(client)
         {
         }
+
+        public virtual V2.Core.Accounts.MergeService Merges => this.merges ??= new V2.Core.Accounts.MergeService(
+            this.Requestor);
 
         public virtual V2.Core.Accounts.PersonService Persons => this.persons ??= new V2.Core.Accounts.PersonService(
             this.Requestor);
@@ -169,6 +173,24 @@ namespace Stripe.V2.Core
         public virtual Task<Account> UpdateAsync(string id, AccountUpdateOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
             return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Post, $"/v2/core/accounts/{WebUtility.UrlEncode(id)}", options, requestOptions, cancellationToken);
+        }
+
+        /// <summary>
+        /// Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+        /// Requesting collection is not supported for Accounts with a merchant configuration.
+        /// </summary>
+        public virtual AccountTaxInformationRequirementsUpdateResult UpdateTaxInformationRequirements(string id, AccountUpdateTaxInformationRequirementsOptions options = null, RequestOptions requestOptions = null)
+        {
+            return this.Request<AccountTaxInformationRequirementsUpdateResult>(BaseAddress.Api, HttpMethod.Post, $"/v2/core/accounts/{WebUtility.UrlEncode(id)}/update_tax_information_requirements", options, requestOptions);
+        }
+
+        /// <summary>
+        /// Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+        /// Requesting collection is not supported for Accounts with a merchant configuration.
+        /// </summary>
+        public virtual Task<AccountTaxInformationRequirementsUpdateResult> UpdateTaxInformationRequirementsAsync(string id, AccountUpdateTaxInformationRequirementsOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
+        {
+            return this.RequestAsync<AccountTaxInformationRequirementsUpdateResult>(BaseAddress.Api, HttpMethod.Post, $"/v2/core/accounts/{WebUtility.UrlEncode(id)}/update_tax_information_requirements", options, requestOptions, cancellationToken);
         }
     }
 }

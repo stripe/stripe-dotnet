@@ -19,8 +19,8 @@ namespace Stripe.V2.MoneyManagement
         /// <summary>
         /// The currency of the bank account to provision. Some currencies require preview or
         /// rollout access, as configured for your account.
-        /// One of: <c>brl</c>, <c>cad</c>, <c>cop</c>, <c>eur</c>, <c>gbp</c>, <c>mxn</c>,
-        /// <c>ngn</c>, <c>pln</c>, or <c>usd</c>.
+        /// One of: <c>brl</c>, <c>cad</c>, <c>chf</c>, <c>cop</c>, <c>eur</c>, <c>gbp</c>,
+        /// <c>mxn</c>, <c>ngn</c>, <c>pln</c>, or <c>usd</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

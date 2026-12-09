@@ -10,6 +10,13 @@ namespace Stripe.SharedPayment
     public class IssuedTokenCreateOptions : BaseOptions
     {
         /// <summary>
+        /// The ID of an Issuing card (<c>ic_...</c>) associated with this SharedPaymentToken.
+        /// </summary>
+        [JsonProperty("issuing_card")]
+        [STJS.JsonPropertyName("issuing_card")]
+        public string IssuingCard { get; set; }
+
+        /// <summary>
         /// The PaymentMethod that is going to be shared by the SharedPaymentIssuedToken.
         /// </summary>
         [JsonProperty("payment_method")]

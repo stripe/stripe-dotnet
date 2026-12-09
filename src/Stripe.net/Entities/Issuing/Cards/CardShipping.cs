@@ -30,7 +30,8 @@ namespace Stripe.Issuing
 
         /// <summary>
         /// The delivery company that shipped a card.
-        /// One of: <c>correos</c>, <c>dhl</c>, <c>fedex</c>, <c>royal_mail</c>, or <c>usps</c>.
+        /// One of: <c>australia_post</c>, <c>correos</c>, <c>dhl</c>, <c>fedex</c>,
+        /// <c>royal_mail</c>, or <c>usps</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -63,6 +64,14 @@ namespace Stripe.Issuing
         [STJS.JsonPropertyName("eta")]
         [STJS.JsonConverter(typeof(STJUnixDateTimeConverter))]
         public DateTime? Eta { get; set; }
+
+        /// <summary>
+        /// The most recent tracking event the carrier reported for the current shipment. Tracking
+        /// events are observations reported by the carrier and do not change <c>status</c>.
+        /// </summary>
+        [JsonProperty("latest_tracking_event")]
+        [STJS.JsonPropertyName("latest_tracking_event")]
+        public CardShippingLatestTrackingEvent LatestTrackingEvent { get; set; }
 
         /// <summary>
         /// Recipient name.

@@ -9,6 +9,10 @@ namespace Stripe.Radar
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
     public class CustomerEvaluationSignalsAccountSharing : StripeEntity<CustomerEvaluationSignalsAccountSharing>
     {
+        [JsonProperty("additional_details")]
+        [STJS.JsonPropertyName("additional_details")]
+        public CustomerEvaluationSignalsAccountSharingAdditionalDetails AdditionalDetails { get; set; }
+
         /// <summary>
         /// Time at which the signal was evaluated. Measured in seconds since the Unix epoch.
         /// </summary>

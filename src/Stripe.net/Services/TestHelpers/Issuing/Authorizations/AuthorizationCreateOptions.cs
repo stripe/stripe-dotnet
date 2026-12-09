@@ -27,6 +27,14 @@ namespace Stripe.TestHelpers.Issuing
         public AuthorizationAmountDetailsOptions AmountDetails { get; set; }
 
         /// <summary>
+        /// Details about ATM activity to simulate. Only allowed when <c>merchant_data.category</c>
+        /// is <c>automated_cash_disburse</c>.
+        /// </summary>
+        [JsonProperty("atm_data")]
+        [STJS.JsonPropertyName("atm_data")]
+        public AuthorizationAtmDataOptions AtmData { get; set; }
+
+        /// <summary>
         /// How the card details were provided. Defaults to online.
         /// One of: <c>chip</c>, <c>contactless</c>, <c>keyed_in</c>, <c>online</c>, or
         /// <c>swipe</c>.

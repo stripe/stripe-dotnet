@@ -1150,7 +1150,7 @@ namespace Stripe
 
         /// <summary>
         /// If this is a <c>shopeepay</c> PaymentMethod, this sub-hash contains details about the
-        /// ShopeePay payment method options.
+        /// ShopeePay / SPayLater payment method options.
         /// </summary>
         [JsonProperty("shopeepay", NullValueHandling = NullValueHandling.Ignore)]
         [STJS.JsonPropertyName("shopeepay")]
