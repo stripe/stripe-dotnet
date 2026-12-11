@@ -10648,18 +10648,16 @@ namespace StripeTests
         [Fact]
         public void TestTaxSettingsGet()
         {
-            var options = new Stripe.Tax.SettingsGetOptions();
             var service = new Stripe.Tax.SettingsService(this.StripeClient);
-            Stripe.Tax.Settings settings = service.Get(options);
+            Stripe.Tax.Settings settings = service.Get();
             this.AssertRequest(HttpMethod.Get, "/v1/tax/settings");
         }
 
         [Fact]
         public async Task TestTaxSettingsGetAsync()
         {
-            var options = new Stripe.Tax.SettingsGetOptions();
             var service = new Stripe.Tax.SettingsService(this.StripeClient);
-            Stripe.Tax.Settings settings = await service.GetAsync(options);
+            Stripe.Tax.Settings settings = await service.GetAsync();
             this.AssertRequest(HttpMethod.Get, "/v1/tax/settings");
         }
 
