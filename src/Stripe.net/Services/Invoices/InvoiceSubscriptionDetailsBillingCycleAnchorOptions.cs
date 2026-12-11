@@ -10,8 +10,11 @@ namespace Stripe
     public class InvoiceSubscriptionDetailsBillingCycleAnchorOptions : INestedOptions
     {
         /// <summary>
-        /// A timestamp to use as the subscription's billing cycle anchor. Only valid when
-        /// <c>type</c> is <c>timestamp</c>.
+        /// A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a
+        /// new subscription, the timestamp must be in the future. For an existing subscription, the
+        /// timestamp must be within one price interval of the current time. If the existing
+        /// subscription has multiple items, Stripe considers the smallest interval among the
+        /// recurring prices in the preview. Only valid when <c>type</c> is <c>timestamp</c>.
         /// </summary>
         [JsonProperty("timestamp")]
         [JsonConverter(typeof(UnixDateTimeConverter))]

@@ -18,6 +18,17 @@ namespace Stripe.V2.Iam
         public ActivityLogDetailsUserAccessDashboardClient DashboardClient { get; set; }
 
         /// <summary>
+        /// Reason for denied user access. Only set for user_access_denied actions.
+        /// One of: <c>invalid_credentials</c>, <c>invalid_two_step_authentication_code</c>, or
+        /// <c>rate_limited</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
+        /// </summary>
+        [JsonProperty("denial_reason")]
+        [STJS.JsonPropertyName("denial_reason")]
+        public string DenialReason { get; set; }
+
+        /// <summary>
         /// Timestamp when the user access expires.
         /// </summary>
         [JsonProperty("expires_at")]
@@ -47,7 +58,7 @@ namespace Stripe.V2.Iam
 
         /// <summary>
         /// Surface where the user access action started.
-        /// One of: <c>dashboard</c>, or <c>express</c>.
+        /// One of: <c>dashboard</c>, <c>embedded</c>, or <c>express</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

@@ -11,7 +11,7 @@ namespace Stripe.V2.Core
     {
         /// <summary>
         /// The list of up to 4 default custom fields to be displayed on invoices for this customer.
-        /// When updating, pass an empty string to remove previously-defined fields.
+        /// When updating, pass an empty array to remove previously-defined fields.
         /// </summary>
         [JsonProperty("custom_fields")]
         [STJS.JsonPropertyName("custom_fields")]

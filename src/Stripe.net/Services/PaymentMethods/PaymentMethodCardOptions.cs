@@ -30,6 +30,23 @@ namespace Stripe
         public long? ExpYear { get; set; }
 
         /// <summary>
+        /// The last 4 digits of the underlying card. Required if <c>number</c> is not provided,
+        /// since Stripe can't derive the last 4 digits from a network token alone.
+        /// </summary>
+        [JsonProperty("last4")]
+        [STJS.JsonPropertyName("last4")]
+        public string Last4 { get; set; }
+
+        /// <summary>
+        /// Contains the network token credentials for this card. If provided without <c>number</c>,
+        /// this card is network token-only. If provided alongside <c>number</c>, Stripe can use the
+        /// underlying card number, including as a fallback.
+        /// </summary>
+        [JsonProperty("network_token")]
+        [STJS.JsonPropertyName("network_token")]
+        public PaymentMethodCardNetworkTokenOptions NetworkToken { get; set; }
+
+        /// <summary>
         /// Contains information about card networks used to process the payment.
         /// </summary>
         [JsonProperty("networks")]

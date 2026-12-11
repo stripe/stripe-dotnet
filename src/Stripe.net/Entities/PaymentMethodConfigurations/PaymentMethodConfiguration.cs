@@ -207,8 +207,8 @@ namespace Stripe
         public PaymentMethodConfigurationLink Link { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -343,6 +343,10 @@ namespace Stripe
         [JsonProperty("us_bank_account")]
         [STJS.JsonPropertyName("us_bank_account")]
         public PaymentMethodConfigurationUsBankAccount UsBankAccount { get; set; }
+
+        [JsonProperty("vipps")]
+        [STJS.JsonPropertyName("vipps")]
+        public PaymentMethodConfigurationVipps Vipps { get; set; }
 
         [JsonProperty("wechat_pay")]
         [STJS.JsonPropertyName("wechat_pay")]

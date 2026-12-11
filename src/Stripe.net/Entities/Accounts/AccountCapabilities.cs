@@ -710,8 +710,8 @@ namespace Stripe
         public string SequraPayments { get; set; }
 
         /// <summary>
-        /// The status of the ShopeePay capability of the account, or whether the account can
-        /// directly process ShopeePay payments.
+        /// The status of the ShopeePay / SPayLater capability of the account, or whether the
+        /// account can directly process payments with this payment method.
         /// One of: <c>active</c>, <c>inactive</c>, or <c>pending</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

@@ -21,12 +21,5 @@ namespace Stripe.V2.Signals
         [JsonProperty("defaults")]
         [STJS.JsonPropertyName("defaults")]
         public AccountActivityAccountDetailsDataDefaults Defaults { get; set; }
-
-        /// <summary>
-        /// Identity data.
-        /// </summary>
-        [JsonProperty("identity")]
-        [STJS.JsonPropertyName("identity")]
-        public AccountActivityAccountDetailsDataIdentity Identity { get; set; }
     }
 }

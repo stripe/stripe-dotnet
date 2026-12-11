@@ -314,6 +314,10 @@ namespace Stripe
         [STJS.JsonPropertyName("us_bank_account")]
         public PaymentAttemptRecordPaymentMethodDetailsUsBankAccount UsBankAccount { get; set; }
 
+        [JsonProperty("vipps")]
+        [STJS.JsonPropertyName("vipps")]
+        public PaymentAttemptRecordPaymentMethodDetailsVipps Vipps { get; set; }
+
         [JsonProperty("wechat")]
         [STJS.JsonPropertyName("wechat")]
         public PaymentAttemptRecordPaymentMethodDetailsWechat Wechat { get; set; }

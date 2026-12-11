@@ -8,6 +8,7 @@ namespace Stripe.V2
     public class MoneyManagementService : Service
     {
         private V2.MoneyManagement.AdjustmentService adjustments;
+        private V2.MoneyManagement.CurrencyConversionService currencyConversions;
         private V2.MoneyManagement.FinancialAccountService financialAccounts;
         private V2.MoneyManagement.FinancialAddressService financialAddresses;
         private V2.MoneyManagement.InboundTransferService inboundTransfers;
@@ -21,6 +22,7 @@ namespace Stripe.V2
         private V2.MoneyManagement.ReceivedCreditService receivedCredits;
         private V2.MoneyManagement.ReceivedDebitService receivedDebits;
         private V2.MoneyManagement.RecipientVerificationService recipientVerifications;
+        private V2.MoneyManagement.SpendingMandateService spendingMandates;
         private V2.MoneyManagement.TestHelpersService testHelpers;
         private V2.MoneyManagement.TransactionService transactions;
         private V2.MoneyManagement.TransactionEntryService transactionEntries;
@@ -36,6 +38,9 @@ namespace Stripe.V2
         }
 
         public virtual V2.MoneyManagement.AdjustmentService Adjustments => this.adjustments ??= new V2.MoneyManagement.AdjustmentService(
+            this.Requestor);
+
+        public virtual V2.MoneyManagement.CurrencyConversionService CurrencyConversions => this.currencyConversions ??= new V2.MoneyManagement.CurrencyConversionService(
             this.Requestor);
 
         public virtual V2.MoneyManagement.FinancialAccountService FinancialAccounts => this.financialAccounts ??= new V2.MoneyManagement.FinancialAccountService(
@@ -75,6 +80,9 @@ namespace Stripe.V2
             this.Requestor);
 
         public virtual V2.MoneyManagement.RecipientVerificationService RecipientVerifications => this.recipientVerifications ??= new V2.MoneyManagement.RecipientVerificationService(
+            this.Requestor);
+
+        public virtual V2.MoneyManagement.SpendingMandateService SpendingMandates => this.spendingMandates ??= new V2.MoneyManagement.SpendingMandateService(
             this.Requestor);
 
         public virtual V2.MoneyManagement.TestHelpersService TestHelpers => this.testHelpers ??= new V2.MoneyManagement.TestHelpersService(

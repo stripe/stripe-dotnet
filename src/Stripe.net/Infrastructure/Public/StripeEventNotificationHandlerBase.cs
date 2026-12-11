@@ -26,19 +26,34 @@ namespace Stripe
         // private-event-handlers: The beginning of the section generated from our OpenAPI spec
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountApplicationAuthorizedEventNotification>> v1AccountApplicationAuthorized;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountApplicationDeauthorizedEventNotification>> v1AccountApplicationDeauthorized;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountBusinessTypeChangedEventNotification>> v1AccountBusinessTypeChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountDetailsSubmittedEventNotification>> v1AccountDetailsSubmitted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountCreatedEventNotification>> v1AccountExternalAccountCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountDefaultForCurrencyChangedEventNotification>> v1AccountExternalAccountDefaultForCurrencyChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountDeletedEventNotification>> v1AccountExternalAccountDeleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountErroredEventNotification>> v1AccountExternalAccountErrored;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountPayoutMethodAddedEventNotification>> v1AccountExternalAccountPayoutMethodAdded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountPayoutMethodRemovedEventNotification>> v1AccountExternalAccountPayoutMethodRemoved;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification>> v1AccountExternalAccountTokenizedAccountNumberDeactivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountUpdatedEventNotification>> v1AccountExternalAccountUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountVerificationFailedEventNotification>> v1AccountExternalAccountVerificationFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountRequirementsChangedEventNotification>> v1AccountRequirementsChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountTosAcceptanceChangedEventNotification>> v1AccountTosAcceptanceChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountUpdatedEventNotification>> v1AccountUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeCreatedEventNotification>> v1ApplicationFeeCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeRefundUpdatedEventNotification>> v1ApplicationFeeRefundUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeRefundedEventNotification>> v1ApplicationFeeRefunded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallCreatedEventNotification>> v1AppsInstallCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallDeletedEventNotification>> v1AppsInstallDeleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallUpdatedEventNotification>> v1AppsInstallUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BalanceAvailableEventNotification>> v1BalanceAvailable;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BalanceSettingsUpdatedEventNotification>> v1BalanceSettingsUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingAlertTriggeredEventNotification>> v1BillingAlertTriggered;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditBalanceTransactionCreatedEventNotification>> v1BillingCreditBalanceTransactionCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantCreatedEventNotification>> v1BillingCreditGrantCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantExpiresAtChangedEventNotification>> v1BillingCreditGrantExpiresAtChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantUpdatedEventNotification>> v1BillingCreditGrantUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantVoidedEventNotification>> v1BillingCreditGrantVoided;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingMeterCreatedEventNotification>> v1BillingMeterCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingMeterDeactivatedEventNotification>> v1BillingMeterDeactivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingMeterErrorReportTriggeredEventNotification>> v1BillingMeterErrorReportTriggered;
@@ -46,19 +61,46 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingMeterReactivatedEventNotification>> v1BillingMeterReactivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingMeterUpdatedEventNotification>> v1BillingMeterUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationCreatedEventNotification>> v1BillingPortalConfigurationCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationDeactivatedEventNotification>> v1BillingPortalConfigurationDeactivated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationFeaturesChangedEventNotification>> v1BillingPortalConfigurationFeaturesChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationReactivatedEventNotification>> v1BillingPortalConfigurationReactivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationUpdatedEventNotification>> v1BillingPortalConfigurationUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalSessionCreatedEventNotification>> v1BillingPortalSessionCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityActiveEventNotification>> v1CapabilityActive;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityInactiveEventNotification>> v1CapabilityInactive;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityRequirementsChangedEventNotification>> v1CapabilityRequirementsChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityUnrequestedEventNotification>> v1CapabilityUnrequested;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityUpdatedEventNotification>> v1CapabilityUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CashBalanceFundsAvailableEventNotification>> v1CashBalanceFundsAvailable;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeBalanceTransactionCreatedEventNotification>> v1ChargeBalanceTransactionCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeCapturedEventNotification>> v1ChargeCaptured;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeAppealNeedsResponseEventNotification>> v1ChargeDisputeAppealNeedsResponse;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeAppealUnderReviewEventNotification>> v1ChargeDisputeAppealUnderReview;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeClosedEventNotification>> v1ChargeDisputeClosed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeCreatedEventNotification>> v1ChargeDisputeCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeEnhancedEligibilityChangedEventNotification>> v1ChargeDisputeEnhancedEligibilityChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeEvidenceDueByChangedEventNotification>> v1ChargeDisputeEvidenceDueByChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeFundsReinstatedEventNotification>> v1ChargeDisputeFundsReinstated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeFundsWithdrawnEventNotification>> v1ChargeDisputeFundsWithdrawn;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeLostEventNotification>> v1ChargeDisputeLost;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeNeedsResponseEventNotification>> v1ChargeDisputeNeedsResponse;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputePreventedEventNotification>> v1ChargeDisputePrevented;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeSmartDisputesAvailableEventNotification>> v1ChargeDisputeSmartDisputesAvailable;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification>> v1ChargeDisputeSmartDisputesRequiresEvidence;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeSmartDisputesUnavailableEventNotification>> v1ChargeDisputeSmartDisputesUnavailable;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeUnderReviewEventNotification>> v1ChargeDisputeUnderReview;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeUpdatedEventNotification>> v1ChargeDisputeUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWarningClosedEventNotification>> v1ChargeDisputeWarningClosed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWarningNeedsResponseEventNotification>> v1ChargeDisputeWarningNeedsResponse;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWarningUnderReviewEventNotification>> v1ChargeDisputeWarningUnderReview;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWonEventNotification>> v1ChargeDisputeWon;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputedEventNotification>> v1ChargeDisputed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeExpiredEventNotification>> v1ChargeExpired;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeFailedEventNotification>> v1ChargeFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeFraudDetailsUpdatedEventNotification>> v1ChargeFraudDetailsUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargePendingEventNotification>> v1ChargePending;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeReauthorizationFailedEventNotification>> v1ChargeReauthorizationFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeReauthorizationSucceededEventNotification>> v1ChargeReauthorizationSucceeded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeRefundUpdatedEventNotification>> v1ChargeRefundUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeRefundedEventNotification>> v1ChargeRefunded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeSucceededEventNotification>> v1ChargeSucceeded;
@@ -66,6 +108,7 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CheckoutSessionAsyncPaymentFailedEventNotification>> v1CheckoutSessionAsyncPaymentFailed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CheckoutSessionAsyncPaymentSucceededEventNotification>> v1CheckoutSessionAsyncPaymentSucceeded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CheckoutSessionCompletedEventNotification>> v1CheckoutSessionCompleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CheckoutSessionCreatedEventNotification>> v1CheckoutSessionCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CheckoutSessionExpiredEventNotification>> v1CheckoutSessionExpired;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ClimateOrderCanceledEventNotification>> v1ClimateOrderCanceled;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ClimateOrderCreatedEventNotification>> v1ClimateOrderCreated;
@@ -80,12 +123,24 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CreditNoteCreatedEventNotification>> v1CreditNoteCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CreditNoteUpdatedEventNotification>> v1CreditNoteUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CreditNoteVoidedEventNotification>> v1CreditNoteVoided;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerAddressChangedEventNotification>> v1CustomerAddressChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerCreatedEventNotification>> v1CustomerCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDefaultSourceChangedEventNotification>> v1CustomerDefaultSourceChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDeletedEventNotification>> v1CustomerDeleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDelinquentEventNotification>> v1CustomerDelinquent;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDiscountCreatedEventNotification>> v1CustomerDiscountCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDiscountDeletedEventNotification>> v1CustomerDiscountDeleted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDiscountSourceChangedEventNotification>> v1CustomerDiscountSourceChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDiscountUpdatedEventNotification>> v1CustomerDiscountUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerInvoiceSettingsChangedEventNotification>> v1CustomerInvoiceSettingsChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerNoLongerDelinquentEventNotification>> v1CustomerNoLongerDelinquent;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerNoLongerTaxExemptEventNotification>> v1CustomerNoLongerTaxExempt;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceErroredEventNotification>> v1CustomerSourceErrored;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceExpirationChangedEventNotification>> v1CustomerSourceExpirationChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification>> v1CustomerSourceTokenizedAccountNumberDeactivated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceValidatedEventNotification>> v1CustomerSourceValidated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceVerificationFailedEventNotification>> v1CustomerSourceVerificationFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceVerifiedEventNotification>> v1CustomerSourceVerified;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionActiveEventNotification>> v1CustomerSubscriptionActive;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionCancelAtChangedEventNotification>> v1CustomerSubscriptionCancelAtChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionCreatedEventNotification>> v1CustomerSubscriptionCreated;
@@ -103,13 +158,19 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionPendingUpdateAppliedEventNotification>> v1CustomerSubscriptionPendingUpdateApplied;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionPendingUpdateExpiredEventNotification>> v1CustomerSubscriptionPendingUpdateExpired;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionResumedEventNotification>> v1CustomerSubscriptionResumed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionTrialEndChangedEventNotification>> v1CustomerSubscriptionTrialEndChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionTrialWillEndEventNotification>> v1CustomerSubscriptionTrialWillEnd;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionTrialingEventNotification>> v1CustomerSubscriptionTrialing;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionUnpaidEventNotification>> v1CustomerSubscriptionUnpaid;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionUpdatedEventNotification>> v1CustomerSubscriptionUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxExemptEventNotification>> v1CustomerTaxExempt;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxExemptReverseEventNotification>> v1CustomerTaxExemptReverse;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdCreatedEventNotification>> v1CustomerTaxIdCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdDeletedEventNotification>> v1CustomerTaxIdDeleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdUnavailableEventNotification>> v1CustomerTaxIdUnavailable;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdUnverifiedEventNotification>> v1CustomerTaxIdUnverified;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdUpdatedEventNotification>> v1CustomerTaxIdUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdVerifiedEventNotification>> v1CustomerTaxIdVerified;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerUpdatedEventNotification>> v1CustomerUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerCashBalanceTransactionCreatedEventNotification>> v1CustomerCashBalanceTransactionCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification>> v1EntitlementsActiveEntitlementSummaryEntitlementAdded;
@@ -175,29 +236,74 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1InvoiceitemDeletedEventNotification>> v1InvoiceitemDeleted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1InvoiceitemDiscountAddedEventNotification>> v1InvoiceitemDiscountAdded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1InvoiceitemDiscountRemovedEventNotification>> v1InvoiceitemDiscountRemoved;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationClosedEventNotification>> v1IssuingAuthorizationClosed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationCreatedEventNotification>> v1IssuingAuthorizationCreated;
-        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationRequestEventNotification>> v1IssuingAuthorizationRequest;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationExpiredEventNotification>> v1IssuingAuthorizationExpired;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationReversedEventNotification>> v1IssuingAuthorizationReversed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationUpdatedEventNotification>> v1IssuingAuthorizationUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardActivatedEventNotification>> v1IssuingCardActivated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCanceledEventNotification>> v1IssuingCardCanceled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardDeliveredEventNotification>> v1IssuingCardCardDelivered;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardDeliveryFailedEventNotification>> v1IssuingCardCardDeliveryFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardReturnedEventNotification>> v1IssuingCardCardReturned;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardShippedEventNotification>> v1IssuingCardCardShipped;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCreatedEventNotification>> v1IssuingCardCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardDeactivatedEventNotification>> v1IssuingCardDeactivated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOfflinePinActiveEventNotification>> v1IssuingCardOfflinePinActive;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOfflinePinBlockedEventNotification>> v1IssuingCardOfflinePinBlocked;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOfflinePinUpdatingEventNotification>> v1IssuingCardOfflinePinUpdating;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOnlinePinActiveEventNotification>> v1IssuingCardOnlinePinActive;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOnlinePinBlockedEventNotification>> v1IssuingCardOnlinePinBlocked;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardReplacedEventNotification>> v1IssuingCardReplaced;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardUpdatedEventNotification>> v1IssuingCardUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderActivatedEventNotification>> v1IssuingCardholderActivated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderBillingAddressChangedEventNotification>> v1IssuingCardholderBillingAddressChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderBlockedEventNotification>> v1IssuingCardholderBlocked;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderCreatedEventNotification>> v1IssuingCardholderCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderDeactivatedEventNotification>> v1IssuingCardholderDeactivated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderRequirementsChangedEventNotification>> v1IssuingCardholderRequirementsChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderSpendingControlsChangedEventNotification>> v1IssuingCardholderSpendingControlsChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderUpdatedEventNotification>> v1IssuingCardholderUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeClosedEventNotification>> v1IssuingDisputeClosed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeCreatedEventNotification>> v1IssuingDisputeCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeExpiredEventNotification>> v1IssuingDisputeExpired;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeFundsReinstatedEventNotification>> v1IssuingDisputeFundsReinstated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeFundsRescindedEventNotification>> v1IssuingDisputeFundsRescinded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeLostEventNotification>> v1IssuingDisputeLost;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeSubmittedEventNotification>> v1IssuingDisputeSubmitted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeUpdatedEventNotification>> v1IssuingDisputeUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeWonEventNotification>> v1IssuingDisputeWon;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignActivatedEventNotification>> v1IssuingPersonalizationDesignActivated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignCreatedEventNotification>> v1IssuingPersonalizationDesignCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignDeactivatedEventNotification>> v1IssuingPersonalizationDesignDeactivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignRejectedEventNotification>> v1IssuingPersonalizationDesignRejected;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignUpdatedEventNotification>> v1IssuingPersonalizationDesignUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenActivatedEventNotification>> v1IssuingTokenActivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenCreatedEventNotification>> v1IssuingTokenCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenDeletedEventNotification>> v1IssuingTokenDeleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenMigratedEventNotification>> v1IssuingTokenMigrated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenSuspendedEventNotification>> v1IssuingTokenSuspended;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenUpdatedEventNotification>> v1IssuingTokenUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionCreatedEventNotification>> v1IssuingTransactionCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionDisputeLinkedEventNotification>> v1IssuingTransactionDisputeLinked;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification>> v1IssuingTransactionPurchaseDetailsReceiptUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionUpdatedEventNotification>> v1IssuingTransactionUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1MandateActiveEventNotification>> v1MandateActive;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1MandateInactiveEventNotification>> v1MandateInactive;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1MandatePendingEventNotification>> v1MandatePending;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1MandateUpdatedEventNotification>> v1MandateUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification>> v1PaymentAttemptRecordEntryAnomalousGuaranteed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryAuthenticatedEventNotification>> v1PaymentAttemptRecordEntryAuthenticated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryAuthorizedEventNotification>> v1PaymentAttemptRecordEntryAuthorized;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryCanceledEventNotification>> v1PaymentAttemptRecordEntryCanceled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification>> v1PaymentAttemptRecordEntryCaptureInitiated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryCaptureSettledEventNotification>> v1PaymentAttemptRecordEntryCaptureSettled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryFailedEventNotification>> v1PaymentAttemptRecordEntryFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryGuaranteedEventNotification>> v1PaymentAttemptRecordEntryGuaranteed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryInitiatedEventNotification>> v1PaymentAttemptRecordEntryInitiated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryRefundFailedEventNotification>> v1PaymentAttemptRecordEntryRefundFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryRefundInitiatedEventNotification>> v1PaymentAttemptRecordEntryRefundInitiated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryRefundedEventNotification>> v1PaymentAttemptRecordEntryRefunded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentAmountCapturableUpdatedEventNotification>> v1PaymentIntentAmountCapturableUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentCanceledEventNotification>> v1PaymentIntentCanceled;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentCreatedEventNotification>> v1PaymentIntentCreated;
@@ -205,21 +311,32 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentPaymentFailedEventNotification>> v1PaymentIntentPaymentFailed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentProcessingEventNotification>> v1PaymentIntentProcessing;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentRequiresActionEventNotification>> v1PaymentIntentRequiresAction;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentRequiresCaptureEventNotification>> v1PaymentIntentRequiresCapture;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentRequiresReauthorizationEventNotification>> v1PaymentIntentRequiresReauthorization;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentSucceededEventNotification>> v1PaymentIntentSucceeded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkActivatedEventNotification>> v1PaymentLinkActivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkCreatedEventNotification>> v1PaymentLinkCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkDeactivatedEventNotification>> v1PaymentLinkDeactivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkUpdatedEventNotification>> v1PaymentLinkUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodAllowRedisplayChangedEventNotification>> v1PaymentMethodAllowRedisplayChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodAttachedEventNotification>> v1PaymentMethodAttached;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodAutomaticallyUpdatedEventNotification>> v1PaymentMethodAutomaticallyUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodCreatedEventNotification>> v1PaymentMethodCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodDetachedEventNotification>> v1PaymentMethodDetached;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodUpdatedEventNotification>> v1PaymentMethodUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PayoutCanceledEventNotification>> v1PayoutCanceled;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PayoutCreatedEventNotification>> v1PayoutCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PayoutFailedEventNotification>> v1PayoutFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PayoutInTransitEventNotification>> v1PayoutInTransit;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PayoutPaidEventNotification>> v1PayoutPaid;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PayoutReconciliationCompletedEventNotification>> v1PayoutReconciliationCompleted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PayoutUpdatedEventNotification>> v1PayoutUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonAddressChangedEventNotification>> v1PersonAddressChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonCreatedEventNotification>> v1PersonCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonDeletedEventNotification>> v1PersonDeleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonIdNumberChangedEventNotification>> v1PersonIdNumberChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonRelationshipChangedEventNotification>> v1PersonRelationshipChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonRequirementsChangedEventNotification>> v1PersonRequirementsChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonUpdatedEventNotification>> v1PersonUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PlanCreatedEventNotification>> v1PlanCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PlanDeletedEventNotification>> v1PlanDeleted;
@@ -245,23 +362,43 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1QuoteCanceledEventNotification>> v1QuoteCanceled;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1QuoteCreatedEventNotification>> v1QuoteCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1QuoteFinalizedEventNotification>> v1QuoteFinalized;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RadarEarlyFraudWarningActionableChangedEventNotification>> v1RadarEarlyFraudWarningActionableChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RadarEarlyFraudWarningCreatedEventNotification>> v1RadarEarlyFraudWarningCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RadarEarlyFraudWarningUpdatedEventNotification>> v1RadarEarlyFraudWarningUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundCanceledEventNotification>> v1RefundCanceled;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundCreatedEventNotification>> v1RefundCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundFailedEventNotification>> v1RefundFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundPendingEventNotification>> v1RefundPending;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundRequiresActionEventNotification>> v1RefundRequiresAction;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundSucceededEventNotification>> v1RefundSucceeded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundUpdatedEventNotification>> v1RefundUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReportingReportTypeDataAvailableEventNotification>> v1ReportingReportTypeDataAvailable;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReserveHoldReleaseScheduleChangedEventNotification>> v1ReserveHoldReleaseScheduleChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReservePlanPercentChangedEventNotification>> v1ReservePlanPercentChanged;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReviewApprovedEventNotification>> v1ReviewApproved;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReviewClosedEventNotification>> v1ReviewClosed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReviewOpenedEventNotification>> v1ReviewOpened;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentCanceledEventNotification>> v1SetupIntentCanceled;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentCreatedEventNotification>> v1SetupIntentCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentProcessingEventNotification>> v1SetupIntentProcessing;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentRequiresActionEventNotification>> v1SetupIntentRequiresAction;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentRequiresConfirmationEventNotification>> v1SetupIntentRequiresConfirmation;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentRequiresPaymentMethodEventNotification>> v1SetupIntentRequiresPaymentMethod;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentSetupFailedEventNotification>> v1SetupIntentSetupFailed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentSucceededEventNotification>> v1SetupIntentSucceeded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SigmaScheduledQueryRunCreatedEventNotification>> v1SigmaScheduledQueryRunCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceCanceledEventNotification>> v1SourceCanceled;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceChargeableEventNotification>> v1SourceChargeable;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceConsumedEventNotification>> v1SourceConsumed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceFailedEventNotification>> v1SourceFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceMandateNotificationPendingEventNotification>> v1SourceMandateNotificationPending;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceMandateNotificationSubmittedEventNotification>> v1SourceMandateNotificationSubmitted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceMandateRevokedEventNotification>> v1SourceMandateRevoked;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourcePendingEventNotification>> v1SourcePending;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceRefundAttributesRequiredEventNotification>> v1SourceRefundAttributesRequired;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceTransactionFailedEventNotification>> v1SourceTransactionFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceTransactionPendingEventNotification>> v1SourceTransactionPending;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceTransactionSucceededEventNotification>> v1SourceTransactionSucceeded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionScheduleAbortedEventNotification>> v1SubscriptionScheduleAborted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionScheduleCanceledEventNotification>> v1SubscriptionScheduleCanceled;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionScheduleCompletedEventNotification>> v1SubscriptionScheduleCompleted;
@@ -271,11 +408,16 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEventNotification>> v1SubscriptionSchedulePhaseDefaultTaxRatesChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseEndDateChangedEventNotification>> v1SubscriptionSchedulePhaseEndDateChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseRemovedEventNotification>> v1SubscriptionSchedulePhaseRemoved;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseStartedEventNotification>> v1SubscriptionSchedulePhaseStarted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseTrialEndChangedEventNotification>> v1SubscriptionSchedulePhaseTrialEndChanged;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionScheduleReleasedEventNotification>> v1SubscriptionScheduleReleased;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionScheduleUpdatedEventNotification>> v1SubscriptionScheduleUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxSettingsActiveEventNotification>> v1TaxSettingsActive;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxSettingsPendingEventNotification>> v1TaxSettingsPending;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxSettingsUpdatedEventNotification>> v1TaxSettingsUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateActivatedEventNotification>> v1TaxRateActivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateCreatedEventNotification>> v1TaxRateCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateDeactivatedEventNotification>> v1TaxRateDeactivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateUpdatedEventNotification>> v1TaxRateUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TerminalReaderActionFailedEventNotification>> v1TerminalReaderActionFailed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TerminalReaderActionSucceededEventNotification>> v1TerminalReaderActionSucceeded;
@@ -293,12 +435,39 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TransferCreatedEventNotification>> v1TransferCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TransferReversedEventNotification>> v1TransferReversed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TransferUpdatedEventNotification>> v1TransferUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TreasuryReceivedDebitFailedEventNotification>> v1TreasuryReceivedDebitFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TreasuryReceivedDebitSucceededEventNotification>> v1TreasuryReceivedDebitSucceeded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractActivatedEventNotification>> v2BillingContractActivated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCanceledEventNotification>> v2BillingContractCanceled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationScheduledEventNotification>> v2BillingContractCancellationScheduled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification>> v2BillingContractCancellationUnscheduled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionBlockedEventNotification>> v2BillingContractCollectionBlocked;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionCurrentEventNotification>> v2BillingContractCollectionCurrent;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionPastDueEventNotification>> v2BillingContractCollectionPastDue;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionUnpaidEventNotification>> v2BillingContractCollectionUnpaid;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCreatedEventNotification>> v2BillingContractCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractEndedEventNotification>> v2BillingContractEnded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractUpdatedEventNotification>> v2BillingContractUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermCreatedEventNotification>> v2BillingContractTermCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermDeletedEventNotification>> v2BillingContractTermDeleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermPricingOverrideEndedEventNotification>> v2BillingContractTermPricingOverrideEnded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermPricingOverrideStartedEventNotification>> v2BillingContractTermPricingOverrideStarted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermRecurringPriceEndedEventNotification>> v2BillingContractTermRecurringPriceEnded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermRecurringPriceStartedEventNotification>> v2BillingContractTermRecurringPriceStarted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification>> v2BillingContractTermScheduledFeeServicePeriodEnded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification>> v2BillingContractTermScheduledFeeServicePeriodStarted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification>> v2BillingContractTermTimeCommitmentEnded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification>> v2BillingContractTermTimeCommitmentRenewed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification>> v2BillingContractTermTimeCommitmentStarted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermUpdatedEventNotification>> v2BillingContractTermUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CommerceProductCatalogImportsFailedEventNotification>> v2CommerceProductCatalogImportsFailed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CommerceProductCatalogImportsProcessingEventNotification>> v2CommerceProductCatalogImportsProcessing;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CommerceProductCatalogImportsSucceededEventNotification>> v2CommerceProductCatalogImportsSucceeded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification>> v2CommerceProductCatalogImportsSucceededWithErrors;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountClosedEventNotification>> v2CoreAccountClosed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountConnectedEventNotification>> v2CoreAccountConnected;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountCreatedEventNotification>> v2CoreAccountCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountDisconnectedEventNotification>> v2CoreAccountDisconnected;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountUpdatedEventNotification>> v2CoreAccountUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification>> v2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountIncludingConfigurationCustomerUpdatedEventNotification>> v2CoreAccountIncludingConfigurationCustomerUpdated;
@@ -400,12 +569,23 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementReceivedDebitUpdatedEventNotification>> v2MoneyManagementReceivedDebitUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementRecipientVerificationCreatedEventNotification>> v2MoneyManagementRecipientVerificationCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementRecipientVerificationUpdatedEventNotification>> v2MoneyManagementRecipientVerificationUpdated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementSpendingMandateCanceledEventNotification>> v2MoneyManagementSpendingMandateCanceled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementSpendingMandateCreatedEventNotification>> v2MoneyManagementSpendingMandateCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementSpendingMandateUpdatedEventNotification>> v2MoneyManagementSpendingMandateUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementTransactionCreatedEventNotification>> v2MoneyManagementTransactionCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementTransactionUpdatedEventNotification>> v2MoneyManagementTransactionUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2OrchestratedCommerceAgreementConfirmedEventNotification>> v2OrchestratedCommerceAgreementConfirmed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2OrchestratedCommerceAgreementCreatedEventNotification>> v2OrchestratedCommerceAgreementCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2OrchestratedCommerceAgreementPartiallyConfirmedEventNotification>> v2OrchestratedCommerceAgreementPartiallyConfirmed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2OrchestratedCommerceAgreementTerminatedEventNotification>> v2OrchestratedCommerceAgreementTerminated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentAttemptFailedEventNotification>> v2PaymentsOffSessionPaymentAttemptFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentAttemptStartedEventNotification>> v2PaymentsOffSessionPaymentAttemptStarted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentCanceledEventNotification>> v2PaymentsOffSessionPaymentCanceled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentCreatedEventNotification>> v2PaymentsOffSessionPaymentCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentFailedEventNotification>> v2PaymentsOffSessionPaymentFailed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentPausedEventNotification>> v2PaymentsOffSessionPaymentPaused;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentResumedEventNotification>> v2PaymentsOffSessionPaymentResumed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentSucceededEventNotification>> v2PaymentsOffSessionPaymentSucceeded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2SignalsAccountEvaluationCompleteEventNotification>> v2SignalsAccountEvaluationComplete;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2SignalsAccountSignalFraudulentMerchantReadyEventNotification>> v2SignalsAccountSignalFraudulentMerchantReady;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification>> v2SignalsAccountSignalFraudulentWebsiteReady;
@@ -454,9 +634,27 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountBusinessTypeChangedEventNotification>> V1AccountBusinessTypeChanged
+        {
+            add { this.AddEventHandler(ref this.v1AccountBusinessTypeChanged, value, "v1.account.business_type_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountDetailsSubmittedEventNotification>> V1AccountDetailsSubmitted
+        {
+            add { this.AddEventHandler(ref this.v1AccountDetailsSubmitted, value, "v1.account.details_submitted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountCreatedEventNotification>> V1AccountExternalAccountCreated
         {
             add { this.AddEventHandler(ref this.v1AccountExternalAccountCreated, value, "v1.account.external_account.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountDefaultForCurrencyChangedEventNotification>> V1AccountExternalAccountDefaultForCurrencyChanged
+        {
+            add { this.AddEventHandler(ref this.v1AccountExternalAccountDefaultForCurrencyChanged, value, "v1.account.external_account.default_for_currency_changed"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -466,9 +664,51 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountErroredEventNotification>> V1AccountExternalAccountErrored
+        {
+            add { this.AddEventHandler(ref this.v1AccountExternalAccountErrored, value, "v1.account.external_account.errored"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountPayoutMethodAddedEventNotification>> V1AccountExternalAccountPayoutMethodAdded
+        {
+            add { this.AddEventHandler(ref this.v1AccountExternalAccountPayoutMethodAdded, value, "v1.account.external_account.payout_method_added"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountPayoutMethodRemovedEventNotification>> V1AccountExternalAccountPayoutMethodRemoved
+        {
+            add { this.AddEventHandler(ref this.v1AccountExternalAccountPayoutMethodRemoved, value, "v1.account.external_account.payout_method_removed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification>> V1AccountExternalAccountTokenizedAccountNumberDeactivated
+        {
+            add { this.AddEventHandler(ref this.v1AccountExternalAccountTokenizedAccountNumberDeactivated, value, "v1.account.external_account.tokenized_account_number_deactivated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountUpdatedEventNotification>> V1AccountExternalAccountUpdated
         {
             add { this.AddEventHandler(ref this.v1AccountExternalAccountUpdated, value, "v1.account.external_account.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountVerificationFailedEventNotification>> V1AccountExternalAccountVerificationFailed
+        {
+            add { this.AddEventHandler(ref this.v1AccountExternalAccountVerificationFailed, value, "v1.account.external_account.verification_failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountRequirementsChangedEventNotification>> V1AccountRequirementsChanged
+        {
+            add { this.AddEventHandler(ref this.v1AccountRequirementsChanged, value, "v1.account.requirements_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AccountTosAcceptanceChangedEventNotification>> V1AccountTosAcceptanceChanged
+        {
+            add { this.AddEventHandler(ref this.v1AccountTosAcceptanceChanged, value, "v1.account.tos_acceptance_changed"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -493,6 +733,24 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeRefundedEventNotification>> V1ApplicationFeeRefunded
         {
             add { this.AddEventHandler(ref this.v1ApplicationFeeRefunded, value, "v1.application_fee.refunded"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallCreatedEventNotification>> V1AppsInstallCreated
+        {
+            add { this.AddEventHandler(ref this.v1AppsInstallCreated, value, "v1.apps.install.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallDeletedEventNotification>> V1AppsInstallDeleted
+        {
+            add { this.AddEventHandler(ref this.v1AppsInstallDeleted, value, "v1.apps.install.deleted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallUpdatedEventNotification>> V1AppsInstallUpdated
+        {
+            add { this.AddEventHandler(ref this.v1AppsInstallUpdated, value, "v1.apps.install.updated"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -526,9 +784,21 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantExpiresAtChangedEventNotification>> V1BillingCreditGrantExpiresAtChanged
+        {
+            add { this.AddEventHandler(ref this.v1BillingCreditGrantExpiresAtChanged, value, "v1.billing.credit_grant.expires_at_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantUpdatedEventNotification>> V1BillingCreditGrantUpdated
         {
             add { this.AddEventHandler(ref this.v1BillingCreditGrantUpdated, value, "v1.billing.credit_grant.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantVoidedEventNotification>> V1BillingCreditGrantVoided
+        {
+            add { this.AddEventHandler(ref this.v1BillingCreditGrantVoided, value, "v1.billing.credit_grant.voided"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -574,6 +844,24 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationDeactivatedEventNotification>> V1BillingPortalConfigurationDeactivated
+        {
+            add { this.AddEventHandler(ref this.v1BillingPortalConfigurationDeactivated, value, "v1.billing_portal.configuration.deactivated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationFeaturesChangedEventNotification>> V1BillingPortalConfigurationFeaturesChanged
+        {
+            add { this.AddEventHandler(ref this.v1BillingPortalConfigurationFeaturesChanged, value, "v1.billing_portal.configuration.features_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationReactivatedEventNotification>> V1BillingPortalConfigurationReactivated
+        {
+            add { this.AddEventHandler(ref this.v1BillingPortalConfigurationReactivated, value, "v1.billing_portal.configuration.reactivated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationUpdatedEventNotification>> V1BillingPortalConfigurationUpdated
         {
             add { this.AddEventHandler(ref this.v1BillingPortalConfigurationUpdated, value, "v1.billing_portal.configuration.updated"); }
@@ -583,6 +871,30 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalSessionCreatedEventNotification>> V1BillingPortalSessionCreated
         {
             add { this.AddEventHandler(ref this.v1BillingPortalSessionCreated, value, "v1.billing_portal.session.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityActiveEventNotification>> V1CapabilityActive
+        {
+            add { this.AddEventHandler(ref this.v1CapabilityActive, value, "v1.capability.active"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityInactiveEventNotification>> V1CapabilityInactive
+        {
+            add { this.AddEventHandler(ref this.v1CapabilityInactive, value, "v1.capability.inactive"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityRequirementsChangedEventNotification>> V1CapabilityRequirementsChanged
+        {
+            add { this.AddEventHandler(ref this.v1CapabilityRequirementsChanged, value, "v1.capability.requirements_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityUnrequestedEventNotification>> V1CapabilityUnrequested
+        {
+            add { this.AddEventHandler(ref this.v1CapabilityUnrequested, value, "v1.capability.unrequested"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -598,9 +910,27 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeBalanceTransactionCreatedEventNotification>> V1ChargeBalanceTransactionCreated
+        {
+            add { this.AddEventHandler(ref this.v1ChargeBalanceTransactionCreated, value, "v1.charge.balance_transaction_created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeCapturedEventNotification>> V1ChargeCaptured
         {
             add { this.AddEventHandler(ref this.v1ChargeCaptured, value, "v1.charge.captured"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeAppealNeedsResponseEventNotification>> V1ChargeDisputeAppealNeedsResponse
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeAppealNeedsResponse, value, "v1.charge.dispute.appeal_needs_response"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeAppealUnderReviewEventNotification>> V1ChargeDisputeAppealUnderReview
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeAppealUnderReview, value, "v1.charge.dispute.appeal_under_review"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -616,6 +946,18 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeEnhancedEligibilityChangedEventNotification>> V1ChargeDisputeEnhancedEligibilityChanged
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeEnhancedEligibilityChanged, value, "v1.charge.dispute.enhanced_eligibility_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeEvidenceDueByChangedEventNotification>> V1ChargeDisputeEvidenceDueByChanged
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeEvidenceDueByChanged, value, "v1.charge.dispute.evidence_due_by_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeFundsReinstatedEventNotification>> V1ChargeDisputeFundsReinstated
         {
             add { this.AddEventHandler(ref this.v1ChargeDisputeFundsReinstated, value, "v1.charge.dispute.funds_reinstated"); }
@@ -628,9 +970,81 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeLostEventNotification>> V1ChargeDisputeLost
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeLost, value, "v1.charge.dispute.lost"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeNeedsResponseEventNotification>> V1ChargeDisputeNeedsResponse
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeNeedsResponse, value, "v1.charge.dispute.needs_response"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputePreventedEventNotification>> V1ChargeDisputePrevented
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputePrevented, value, "v1.charge.dispute.prevented"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeSmartDisputesAvailableEventNotification>> V1ChargeDisputeSmartDisputesAvailable
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeSmartDisputesAvailable, value, "v1.charge.dispute.smart_disputes_available"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification>> V1ChargeDisputeSmartDisputesRequiresEvidence
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeSmartDisputesRequiresEvidence, value, "v1.charge.dispute.smart_disputes_requires_evidence"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeSmartDisputesUnavailableEventNotification>> V1ChargeDisputeSmartDisputesUnavailable
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeSmartDisputesUnavailable, value, "v1.charge.dispute.smart_disputes_unavailable"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeUnderReviewEventNotification>> V1ChargeDisputeUnderReview
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeUnderReview, value, "v1.charge.dispute.under_review"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeUpdatedEventNotification>> V1ChargeDisputeUpdated
         {
             add { this.AddEventHandler(ref this.v1ChargeDisputeUpdated, value, "v1.charge.dispute.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWarningClosedEventNotification>> V1ChargeDisputeWarningClosed
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeWarningClosed, value, "v1.charge.dispute.warning_closed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWarningNeedsResponseEventNotification>> V1ChargeDisputeWarningNeedsResponse
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeWarningNeedsResponse, value, "v1.charge.dispute.warning_needs_response"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWarningUnderReviewEventNotification>> V1ChargeDisputeWarningUnderReview
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeWarningUnderReview, value, "v1.charge.dispute.warning_under_review"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWonEventNotification>> V1ChargeDisputeWon
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputeWon, value, "v1.charge.dispute.won"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputedEventNotification>> V1ChargeDisputed
+        {
+            add { this.AddEventHandler(ref this.v1ChargeDisputed, value, "v1.charge.disputed"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -646,9 +1060,27 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeFraudDetailsUpdatedEventNotification>> V1ChargeFraudDetailsUpdated
+        {
+            add { this.AddEventHandler(ref this.v1ChargeFraudDetailsUpdated, value, "v1.charge.fraud_details_updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargePendingEventNotification>> V1ChargePending
         {
             add { this.AddEventHandler(ref this.v1ChargePending, value, "v1.charge.pending"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeReauthorizationFailedEventNotification>> V1ChargeReauthorizationFailed
+        {
+            add { this.AddEventHandler(ref this.v1ChargeReauthorizationFailed, value, "v1.charge.reauthorization_failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ChargeReauthorizationSucceededEventNotification>> V1ChargeReauthorizationSucceeded
+        {
+            add { this.AddEventHandler(ref this.v1ChargeReauthorizationSucceeded, value, "v1.charge.reauthorization_succeeded"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -691,6 +1123,12 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CheckoutSessionCompletedEventNotification>> V1CheckoutSessionCompleted
         {
             add { this.AddEventHandler(ref this.v1CheckoutSessionCompleted, value, "v1.checkout.session.completed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CheckoutSessionCreatedEventNotification>> V1CheckoutSessionCreated
+        {
+            add { this.AddEventHandler(ref this.v1CheckoutSessionCreated, value, "v1.checkout.session.created"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -778,15 +1216,33 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerAddressChangedEventNotification>> V1CustomerAddressChanged
+        {
+            add { this.AddEventHandler(ref this.v1CustomerAddressChanged, value, "v1.customer.address_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerCreatedEventNotification>> V1CustomerCreated
         {
             add { this.AddEventHandler(ref this.v1CustomerCreated, value, "v1.customer.created"); }
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDefaultSourceChangedEventNotification>> V1CustomerDefaultSourceChanged
+        {
+            add { this.AddEventHandler(ref this.v1CustomerDefaultSourceChanged, value, "v1.customer.default_source_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDeletedEventNotification>> V1CustomerDeleted
         {
             add { this.AddEventHandler(ref this.v1CustomerDeleted, value, "v1.customer.deleted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDelinquentEventNotification>> V1CustomerDelinquent
+        {
+            add { this.AddEventHandler(ref this.v1CustomerDelinquent, value, "v1.customer.delinquent"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -811,6 +1267,60 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDiscountUpdatedEventNotification>> V1CustomerDiscountUpdated
         {
             add { this.AddEventHandler(ref this.v1CustomerDiscountUpdated, value, "v1.customer.discount.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerInvoiceSettingsChangedEventNotification>> V1CustomerInvoiceSettingsChanged
+        {
+            add { this.AddEventHandler(ref this.v1CustomerInvoiceSettingsChanged, value, "v1.customer.invoice_settings_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerNoLongerDelinquentEventNotification>> V1CustomerNoLongerDelinquent
+        {
+            add { this.AddEventHandler(ref this.v1CustomerNoLongerDelinquent, value, "v1.customer.no_longer_delinquent"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerNoLongerTaxExemptEventNotification>> V1CustomerNoLongerTaxExempt
+        {
+            add { this.AddEventHandler(ref this.v1CustomerNoLongerTaxExempt, value, "v1.customer.no_longer_tax_exempt"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceErroredEventNotification>> V1CustomerSourceErrored
+        {
+            add { this.AddEventHandler(ref this.v1CustomerSourceErrored, value, "v1.customer.source.errored"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceExpirationChangedEventNotification>> V1CustomerSourceExpirationChanged
+        {
+            add { this.AddEventHandler(ref this.v1CustomerSourceExpirationChanged, value, "v1.customer.source.expiration_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification>> V1CustomerSourceTokenizedAccountNumberDeactivated
+        {
+            add { this.AddEventHandler(ref this.v1CustomerSourceTokenizedAccountNumberDeactivated, value, "v1.customer.source.tokenized_account_number_deactivated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceValidatedEventNotification>> V1CustomerSourceValidated
+        {
+            add { this.AddEventHandler(ref this.v1CustomerSourceValidated, value, "v1.customer.source.validated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceVerificationFailedEventNotification>> V1CustomerSourceVerificationFailed
+        {
+            add { this.AddEventHandler(ref this.v1CustomerSourceVerificationFailed, value, "v1.customer.source.verification_failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceVerifiedEventNotification>> V1CustomerSourceVerified
+        {
+            add { this.AddEventHandler(ref this.v1CustomerSourceVerified, value, "v1.customer.source.verified"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -916,6 +1426,12 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionTrialEndChangedEventNotification>> V1CustomerSubscriptionTrialEndChanged
+        {
+            add { this.AddEventHandler(ref this.v1CustomerSubscriptionTrialEndChanged, value, "v1.customer.subscription.trial_end_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionTrialWillEndEventNotification>> V1CustomerSubscriptionTrialWillEnd
         {
             add { this.AddEventHandler(ref this.v1CustomerSubscriptionTrialWillEnd, value, "v1.customer.subscription.trial_will_end"); }
@@ -940,6 +1456,18 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxExemptEventNotification>> V1CustomerTaxExempt
+        {
+            add { this.AddEventHandler(ref this.v1CustomerTaxExempt, value, "v1.customer.tax_exempt"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxExemptReverseEventNotification>> V1CustomerTaxExemptReverse
+        {
+            add { this.AddEventHandler(ref this.v1CustomerTaxExemptReverse, value, "v1.customer.tax_exempt_reverse"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdCreatedEventNotification>> V1CustomerTaxIdCreated
         {
             add { this.AddEventHandler(ref this.v1CustomerTaxIdCreated, value, "v1.customer.tax_id.created"); }
@@ -952,9 +1480,27 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdUnavailableEventNotification>> V1CustomerTaxIdUnavailable
+        {
+            add { this.AddEventHandler(ref this.v1CustomerTaxIdUnavailable, value, "v1.customer.tax_id.unavailable"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdUnverifiedEventNotification>> V1CustomerTaxIdUnverified
+        {
+            add { this.AddEventHandler(ref this.v1CustomerTaxIdUnverified, value, "v1.customer.tax_id.unverified"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdUpdatedEventNotification>> V1CustomerTaxIdUpdated
         {
             add { this.AddEventHandler(ref this.v1CustomerTaxIdUpdated, value, "v1.customer.tax_id.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdVerifiedEventNotification>> V1CustomerTaxIdVerified
+        {
+            add { this.AddEventHandler(ref this.v1CustomerTaxIdVerified, value, "v1.customer.tax_id.verified"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1348,15 +1894,27 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationClosedEventNotification>> V1IssuingAuthorizationClosed
+        {
+            add { this.AddEventHandler(ref this.v1IssuingAuthorizationClosed, value, "v1.issuing_authorization.closed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationCreatedEventNotification>> V1IssuingAuthorizationCreated
         {
             add { this.AddEventHandler(ref this.v1IssuingAuthorizationCreated, value, "v1.issuing_authorization.created"); }
             remove { this.RemoveEventHandler(); }
         }
 
-        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationRequestEventNotification>> V1IssuingAuthorizationRequest
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationExpiredEventNotification>> V1IssuingAuthorizationExpired
         {
-            add { this.AddEventHandler(ref this.v1IssuingAuthorizationRequest, value, "v1.issuing_authorization.request"); }
+            add { this.AddEventHandler(ref this.v1IssuingAuthorizationExpired, value, "v1.issuing_authorization.expired"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationReversedEventNotification>> V1IssuingAuthorizationReversed
+        {
+            add { this.AddEventHandler(ref this.v1IssuingAuthorizationReversed, value, "v1.issuing_authorization.reversed"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1366,9 +1924,87 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardActivatedEventNotification>> V1IssuingCardActivated
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardActivated, value, "v1.issuing_card.activated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCanceledEventNotification>> V1IssuingCardCanceled
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardCanceled, value, "v1.issuing_card.canceled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardDeliveredEventNotification>> V1IssuingCardCardDelivered
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardCardDelivered, value, "v1.issuing_card.card_delivered"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardDeliveryFailedEventNotification>> V1IssuingCardCardDeliveryFailed
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardCardDeliveryFailed, value, "v1.issuing_card.card_delivery_failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardReturnedEventNotification>> V1IssuingCardCardReturned
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardCardReturned, value, "v1.issuing_card.card_returned"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardShippedEventNotification>> V1IssuingCardCardShipped
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardCardShipped, value, "v1.issuing_card.card_shipped"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCreatedEventNotification>> V1IssuingCardCreated
         {
             add { this.AddEventHandler(ref this.v1IssuingCardCreated, value, "v1.issuing_card.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardDeactivatedEventNotification>> V1IssuingCardDeactivated
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardDeactivated, value, "v1.issuing_card.deactivated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOfflinePinActiveEventNotification>> V1IssuingCardOfflinePinActive
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardOfflinePinActive, value, "v1.issuing_card.offline_pin_active"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOfflinePinBlockedEventNotification>> V1IssuingCardOfflinePinBlocked
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardOfflinePinBlocked, value, "v1.issuing_card.offline_pin_blocked"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOfflinePinUpdatingEventNotification>> V1IssuingCardOfflinePinUpdating
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardOfflinePinUpdating, value, "v1.issuing_card.offline_pin_updating"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOnlinePinActiveEventNotification>> V1IssuingCardOnlinePinActive
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardOnlinePinActive, value, "v1.issuing_card.online_pin_active"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOnlinePinBlockedEventNotification>> V1IssuingCardOnlinePinBlocked
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardOnlinePinBlocked, value, "v1.issuing_card.online_pin_blocked"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardReplacedEventNotification>> V1IssuingCardReplaced
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardReplaced, value, "v1.issuing_card.replaced"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1378,9 +2014,45 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderActivatedEventNotification>> V1IssuingCardholderActivated
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardholderActivated, value, "v1.issuing_cardholder.activated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderBillingAddressChangedEventNotification>> V1IssuingCardholderBillingAddressChanged
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardholderBillingAddressChanged, value, "v1.issuing_cardholder.billing_address_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderBlockedEventNotification>> V1IssuingCardholderBlocked
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardholderBlocked, value, "v1.issuing_cardholder.blocked"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderCreatedEventNotification>> V1IssuingCardholderCreated
         {
             add { this.AddEventHandler(ref this.v1IssuingCardholderCreated, value, "v1.issuing_cardholder.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderDeactivatedEventNotification>> V1IssuingCardholderDeactivated
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardholderDeactivated, value, "v1.issuing_cardholder.deactivated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderRequirementsChangedEventNotification>> V1IssuingCardholderRequirementsChanged
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardholderRequirementsChanged, value, "v1.issuing_cardholder.requirements_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderSpendingControlsChangedEventNotification>> V1IssuingCardholderSpendingControlsChanged
+        {
+            add { this.AddEventHandler(ref this.v1IssuingCardholderSpendingControlsChanged, value, "v1.issuing_cardholder.spending_controls_changed"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1402,6 +2074,12 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeExpiredEventNotification>> V1IssuingDisputeExpired
+        {
+            add { this.AddEventHandler(ref this.v1IssuingDisputeExpired, value, "v1.issuing_dispute.expired"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeFundsReinstatedEventNotification>> V1IssuingDisputeFundsReinstated
         {
             add { this.AddEventHandler(ref this.v1IssuingDisputeFundsReinstated, value, "v1.issuing_dispute.funds_reinstated"); }
@@ -1411,6 +2089,12 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeFundsRescindedEventNotification>> V1IssuingDisputeFundsRescinded
         {
             add { this.AddEventHandler(ref this.v1IssuingDisputeFundsRescinded, value, "v1.issuing_dispute.funds_rescinded"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeLostEventNotification>> V1IssuingDisputeLost
+        {
+            add { this.AddEventHandler(ref this.v1IssuingDisputeLost, value, "v1.issuing_dispute.lost"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1426,9 +2110,21 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeWonEventNotification>> V1IssuingDisputeWon
+        {
+            add { this.AddEventHandler(ref this.v1IssuingDisputeWon, value, "v1.issuing_dispute.won"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignActivatedEventNotification>> V1IssuingPersonalizationDesignActivated
         {
             add { this.AddEventHandler(ref this.v1IssuingPersonalizationDesignActivated, value, "v1.issuing_personalization_design.activated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignCreatedEventNotification>> V1IssuingPersonalizationDesignCreated
+        {
+            add { this.AddEventHandler(ref this.v1IssuingPersonalizationDesignCreated, value, "v1.issuing_personalization_design.created"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1450,9 +2146,33 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenActivatedEventNotification>> V1IssuingTokenActivated
+        {
+            add { this.AddEventHandler(ref this.v1IssuingTokenActivated, value, "v1.issuing_token.activated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenCreatedEventNotification>> V1IssuingTokenCreated
         {
             add { this.AddEventHandler(ref this.v1IssuingTokenCreated, value, "v1.issuing_token.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenDeletedEventNotification>> V1IssuingTokenDeleted
+        {
+            add { this.AddEventHandler(ref this.v1IssuingTokenDeleted, value, "v1.issuing_token.deleted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenMigratedEventNotification>> V1IssuingTokenMigrated
+        {
+            add { this.AddEventHandler(ref this.v1IssuingTokenMigrated, value, "v1.issuing_token.migrated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenSuspendedEventNotification>> V1IssuingTokenSuspended
+        {
+            add { this.AddEventHandler(ref this.v1IssuingTokenSuspended, value, "v1.issuing_token.suspended"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1468,6 +2188,12 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionDisputeLinkedEventNotification>> V1IssuingTransactionDisputeLinked
+        {
+            add { this.AddEventHandler(ref this.v1IssuingTransactionDisputeLinked, value, "v1.issuing_transaction.dispute_linked"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification>> V1IssuingTransactionPurchaseDetailsReceiptUpdated
         {
             add { this.AddEventHandler(ref this.v1IssuingTransactionPurchaseDetailsReceiptUpdated, value, "v1.issuing_transaction.purchase_details_receipt_updated"); }
@@ -1480,9 +2206,99 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1MandateActiveEventNotification>> V1MandateActive
+        {
+            add { this.AddEventHandler(ref this.v1MandateActive, value, "v1.mandate.active"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1MandateInactiveEventNotification>> V1MandateInactive
+        {
+            add { this.AddEventHandler(ref this.v1MandateInactive, value, "v1.mandate.inactive"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1MandatePendingEventNotification>> V1MandatePending
+        {
+            add { this.AddEventHandler(ref this.v1MandatePending, value, "v1.mandate.pending"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1MandateUpdatedEventNotification>> V1MandateUpdated
         {
             add { this.AddEventHandler(ref this.v1MandateUpdated, value, "v1.mandate.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification>> V1PaymentAttemptRecordEntryAnomalousGuaranteed
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryAnomalousGuaranteed, value, "v1.payment_attempt_record_entry.anomalous_guaranteed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryAuthenticatedEventNotification>> V1PaymentAttemptRecordEntryAuthenticated
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryAuthenticated, value, "v1.payment_attempt_record_entry.authenticated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryAuthorizedEventNotification>> V1PaymentAttemptRecordEntryAuthorized
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryAuthorized, value, "v1.payment_attempt_record_entry.authorized"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryCanceledEventNotification>> V1PaymentAttemptRecordEntryCanceled
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryCanceled, value, "v1.payment_attempt_record_entry.canceled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification>> V1PaymentAttemptRecordEntryCaptureInitiated
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryCaptureInitiated, value, "v1.payment_attempt_record_entry.capture_initiated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryCaptureSettledEventNotification>> V1PaymentAttemptRecordEntryCaptureSettled
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryCaptureSettled, value, "v1.payment_attempt_record_entry.capture_settled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryFailedEventNotification>> V1PaymentAttemptRecordEntryFailed
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryFailed, value, "v1.payment_attempt_record_entry.failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryGuaranteedEventNotification>> V1PaymentAttemptRecordEntryGuaranteed
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryGuaranteed, value, "v1.payment_attempt_record_entry.guaranteed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryInitiatedEventNotification>> V1PaymentAttemptRecordEntryInitiated
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryInitiated, value, "v1.payment_attempt_record_entry.initiated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryRefundFailedEventNotification>> V1PaymentAttemptRecordEntryRefundFailed
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryRefundFailed, value, "v1.payment_attempt_record_entry.refund_failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryRefundInitiatedEventNotification>> V1PaymentAttemptRecordEntryRefundInitiated
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryRefundInitiated, value, "v1.payment_attempt_record_entry.refund_initiated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryRefundedEventNotification>> V1PaymentAttemptRecordEntryRefunded
+        {
+            add { this.AddEventHandler(ref this.v1PaymentAttemptRecordEntryRefunded, value, "v1.payment_attempt_record_entry.refunded"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1528,9 +2344,27 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentRequiresCaptureEventNotification>> V1PaymentIntentRequiresCapture
+        {
+            add { this.AddEventHandler(ref this.v1PaymentIntentRequiresCapture, value, "v1.payment_intent.requires_capture"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentRequiresReauthorizationEventNotification>> V1PaymentIntentRequiresReauthorization
+        {
+            add { this.AddEventHandler(ref this.v1PaymentIntentRequiresReauthorization, value, "v1.payment_intent.requires_reauthorization"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentSucceededEventNotification>> V1PaymentIntentSucceeded
         {
             add { this.AddEventHandler(ref this.v1PaymentIntentSucceeded, value, "v1.payment_intent.succeeded"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkActivatedEventNotification>> V1PaymentLinkActivated
+        {
+            add { this.AddEventHandler(ref this.v1PaymentLinkActivated, value, "v1.payment_link.activated"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1540,9 +2374,21 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkDeactivatedEventNotification>> V1PaymentLinkDeactivated
+        {
+            add { this.AddEventHandler(ref this.v1PaymentLinkDeactivated, value, "v1.payment_link.deactivated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkUpdatedEventNotification>> V1PaymentLinkUpdated
         {
             add { this.AddEventHandler(ref this.v1PaymentLinkUpdated, value, "v1.payment_link.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodAllowRedisplayChangedEventNotification>> V1PaymentMethodAllowRedisplayChanged
+        {
+            add { this.AddEventHandler(ref this.v1PaymentMethodAllowRedisplayChanged, value, "v1.payment_method.allow_redisplay_changed"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1555,6 +2401,12 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodAutomaticallyUpdatedEventNotification>> V1PaymentMethodAutomaticallyUpdated
         {
             add { this.AddEventHandler(ref this.v1PaymentMethodAutomaticallyUpdated, value, "v1.payment_method.automatically_updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodCreatedEventNotification>> V1PaymentMethodCreated
+        {
+            add { this.AddEventHandler(ref this.v1PaymentMethodCreated, value, "v1.payment_method.created"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1588,6 +2440,12 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PayoutInTransitEventNotification>> V1PayoutInTransit
+        {
+            add { this.AddEventHandler(ref this.v1PayoutInTransit, value, "v1.payout.in_transit"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PayoutPaidEventNotification>> V1PayoutPaid
         {
             add { this.AddEventHandler(ref this.v1PayoutPaid, value, "v1.payout.paid"); }
@@ -1606,6 +2464,12 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonAddressChangedEventNotification>> V1PersonAddressChanged
+        {
+            add { this.AddEventHandler(ref this.v1PersonAddressChanged, value, "v1.person.address_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonCreatedEventNotification>> V1PersonCreated
         {
             add { this.AddEventHandler(ref this.v1PersonCreated, value, "v1.person.created"); }
@@ -1615,6 +2479,24 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonDeletedEventNotification>> V1PersonDeleted
         {
             add { this.AddEventHandler(ref this.v1PersonDeleted, value, "v1.person.deleted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonIdNumberChangedEventNotification>> V1PersonIdNumberChanged
+        {
+            add { this.AddEventHandler(ref this.v1PersonIdNumberChanged, value, "v1.person.id_number_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonRelationshipChangedEventNotification>> V1PersonRelationshipChanged
+        {
+            add { this.AddEventHandler(ref this.v1PersonRelationshipChanged, value, "v1.person.relationship_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1PersonRequirementsChangedEventNotification>> V1PersonRequirementsChanged
+        {
+            add { this.AddEventHandler(ref this.v1PersonRequirementsChanged, value, "v1.person.requirements_changed"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1768,6 +2650,12 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RadarEarlyFraudWarningActionableChangedEventNotification>> V1RadarEarlyFraudWarningActionableChanged
+        {
+            add { this.AddEventHandler(ref this.v1RadarEarlyFraudWarningActionableChanged, value, "v1.radar.early_fraud_warning.actionable_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RadarEarlyFraudWarningCreatedEventNotification>> V1RadarEarlyFraudWarningCreated
         {
             add { this.AddEventHandler(ref this.v1RadarEarlyFraudWarningCreated, value, "v1.radar.early_fraud_warning.created"); }
@@ -1777,6 +2665,12 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RadarEarlyFraudWarningUpdatedEventNotification>> V1RadarEarlyFraudWarningUpdated
         {
             add { this.AddEventHandler(ref this.v1RadarEarlyFraudWarningUpdated, value, "v1.radar.early_fraud_warning.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundCanceledEventNotification>> V1RefundCanceled
+        {
+            add { this.AddEventHandler(ref this.v1RefundCanceled, value, "v1.refund.canceled"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1792,9 +2686,51 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundPendingEventNotification>> V1RefundPending
+        {
+            add { this.AddEventHandler(ref this.v1RefundPending, value, "v1.refund.pending"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundRequiresActionEventNotification>> V1RefundRequiresAction
+        {
+            add { this.AddEventHandler(ref this.v1RefundRequiresAction, value, "v1.refund.requires_action"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundSucceededEventNotification>> V1RefundSucceeded
+        {
+            add { this.AddEventHandler(ref this.v1RefundSucceeded, value, "v1.refund.succeeded"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1RefundUpdatedEventNotification>> V1RefundUpdated
         {
             add { this.AddEventHandler(ref this.v1RefundUpdated, value, "v1.refund.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReportingReportTypeDataAvailableEventNotification>> V1ReportingReportTypeDataAvailable
+        {
+            add { this.AddEventHandler(ref this.v1ReportingReportTypeDataAvailable, value, "v1.reporting.report_type.data_available"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReserveHoldReleaseScheduleChangedEventNotification>> V1ReserveHoldReleaseScheduleChanged
+        {
+            add { this.AddEventHandler(ref this.v1ReserveHoldReleaseScheduleChanged, value, "v1.reserve.hold.release_schedule_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReservePlanPercentChangedEventNotification>> V1ReservePlanPercentChanged
+        {
+            add { this.AddEventHandler(ref this.v1ReservePlanPercentChanged, value, "v1.reserve.plan.percent_changed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ReviewApprovedEventNotification>> V1ReviewApproved
+        {
+            add { this.AddEventHandler(ref this.v1ReviewApproved, value, "v1.review.approved"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1822,9 +2758,27 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentProcessingEventNotification>> V1SetupIntentProcessing
+        {
+            add { this.AddEventHandler(ref this.v1SetupIntentProcessing, value, "v1.setup_intent.processing"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentRequiresActionEventNotification>> V1SetupIntentRequiresAction
         {
             add { this.AddEventHandler(ref this.v1SetupIntentRequiresAction, value, "v1.setup_intent.requires_action"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentRequiresConfirmationEventNotification>> V1SetupIntentRequiresConfirmation
+        {
+            add { this.AddEventHandler(ref this.v1SetupIntentRequiresConfirmation, value, "v1.setup_intent.requires_confirmation"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentRequiresPaymentMethodEventNotification>> V1SetupIntentRequiresPaymentMethod
+        {
+            add { this.AddEventHandler(ref this.v1SetupIntentRequiresPaymentMethod, value, "v1.setup_intent.requires_payment_method"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1858,15 +2812,63 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceConsumedEventNotification>> V1SourceConsumed
+        {
+            add { this.AddEventHandler(ref this.v1SourceConsumed, value, "v1.source.consumed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceFailedEventNotification>> V1SourceFailed
         {
             add { this.AddEventHandler(ref this.v1SourceFailed, value, "v1.source.failed"); }
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceMandateNotificationPendingEventNotification>> V1SourceMandateNotificationPending
+        {
+            add { this.AddEventHandler(ref this.v1SourceMandateNotificationPending, value, "v1.source.mandate_notification.pending"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceMandateNotificationSubmittedEventNotification>> V1SourceMandateNotificationSubmitted
+        {
+            add { this.AddEventHandler(ref this.v1SourceMandateNotificationSubmitted, value, "v1.source.mandate_notification.submitted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceMandateRevokedEventNotification>> V1SourceMandateRevoked
+        {
+            add { this.AddEventHandler(ref this.v1SourceMandateRevoked, value, "v1.source.mandate_revoked"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourcePendingEventNotification>> V1SourcePending
+        {
+            add { this.AddEventHandler(ref this.v1SourcePending, value, "v1.source.pending"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceRefundAttributesRequiredEventNotification>> V1SourceRefundAttributesRequired
         {
             add { this.AddEventHandler(ref this.v1SourceRefundAttributesRequired, value, "v1.source.refund_attributes_required"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceTransactionFailedEventNotification>> V1SourceTransactionFailed
+        {
+            add { this.AddEventHandler(ref this.v1SourceTransactionFailed, value, "v1.source.transaction.failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceTransactionPendingEventNotification>> V1SourceTransactionPending
+        {
+            add { this.AddEventHandler(ref this.v1SourceTransactionPending, value, "v1.source.transaction.pending"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SourceTransactionSucceededEventNotification>> V1SourceTransactionSucceeded
+        {
+            add { this.AddEventHandler(ref this.v1SourceTransactionSucceeded, value, "v1.source.transaction.succeeded"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1924,6 +2926,12 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseStartedEventNotification>> V1SubscriptionSchedulePhaseStarted
+        {
+            add { this.AddEventHandler(ref this.v1SubscriptionSchedulePhaseStarted, value, "v1.subscription_schedule.phase_started"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseTrialEndChangedEventNotification>> V1SubscriptionSchedulePhaseTrialEndChanged
         {
             add { this.AddEventHandler(ref this.v1SubscriptionSchedulePhaseTrialEndChanged, value, "v1.subscription_schedule.phase_trial_end_changed"); }
@@ -1942,15 +2950,39 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxSettingsActiveEventNotification>> V1TaxSettingsActive
+        {
+            add { this.AddEventHandler(ref this.v1TaxSettingsActive, value, "v1.tax.settings.active"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxSettingsPendingEventNotification>> V1TaxSettingsPending
+        {
+            add { this.AddEventHandler(ref this.v1TaxSettingsPending, value, "v1.tax.settings.pending"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxSettingsUpdatedEventNotification>> V1TaxSettingsUpdated
         {
             add { this.AddEventHandler(ref this.v1TaxSettingsUpdated, value, "v1.tax.settings.updated"); }
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateActivatedEventNotification>> V1TaxRateActivated
+        {
+            add { this.AddEventHandler(ref this.v1TaxRateActivated, value, "v1.tax_rate.activated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateCreatedEventNotification>> V1TaxRateCreated
         {
             add { this.AddEventHandler(ref this.v1TaxRateCreated, value, "v1.tax_rate.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateDeactivatedEventNotification>> V1TaxRateDeactivated
+        {
+            add { this.AddEventHandler(ref this.v1TaxRateDeactivated, value, "v1.tax_rate.deactivated"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -2056,6 +3088,156 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TreasuryReceivedDebitFailedEventNotification>> V1TreasuryReceivedDebitFailed
+        {
+            add { this.AddEventHandler(ref this.v1TreasuryReceivedDebitFailed, value, "v1.treasury.received_debit.failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TreasuryReceivedDebitSucceededEventNotification>> V1TreasuryReceivedDebitSucceeded
+        {
+            add { this.AddEventHandler(ref this.v1TreasuryReceivedDebitSucceeded, value, "v1.treasury.received_debit.succeeded"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractActivatedEventNotification>> V2BillingContractActivated
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractActivated, value, "v2.billing.contract.activated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCanceledEventNotification>> V2BillingContractCanceled
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCanceled, value, "v2.billing.contract.canceled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationScheduledEventNotification>> V2BillingContractCancellationScheduled
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCancellationScheduled, value, "v2.billing.contract.cancellation_scheduled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification>> V2BillingContractCancellationUnscheduled
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCancellationUnscheduled, value, "v2.billing.contract.cancellation_unscheduled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionBlockedEventNotification>> V2BillingContractCollectionBlocked
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCollectionBlocked, value, "v2.billing.contract.collection_blocked"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionCurrentEventNotification>> V2BillingContractCollectionCurrent
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCollectionCurrent, value, "v2.billing.contract.collection_current"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionPastDueEventNotification>> V2BillingContractCollectionPastDue
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCollectionPastDue, value, "v2.billing.contract.collection_past_due"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionUnpaidEventNotification>> V2BillingContractCollectionUnpaid
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCollectionUnpaid, value, "v2.billing.contract.collection_unpaid"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCreatedEventNotification>> V2BillingContractCreated
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCreated, value, "v2.billing.contract.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractEndedEventNotification>> V2BillingContractEnded
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractEnded, value, "v2.billing.contract.ended"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractUpdatedEventNotification>> V2BillingContractUpdated
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractUpdated, value, "v2.billing.contract.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermCreatedEventNotification>> V2BillingContractTermCreated
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermCreated, value, "v2.billing.contract_term.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermDeletedEventNotification>> V2BillingContractTermDeleted
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermDeleted, value, "v2.billing.contract_term.deleted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermPricingOverrideEndedEventNotification>> V2BillingContractTermPricingOverrideEnded
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermPricingOverrideEnded, value, "v2.billing.contract_term.pricing_override_ended"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermPricingOverrideStartedEventNotification>> V2BillingContractTermPricingOverrideStarted
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermPricingOverrideStarted, value, "v2.billing.contract_term.pricing_override_started"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermRecurringPriceEndedEventNotification>> V2BillingContractTermRecurringPriceEnded
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermRecurringPriceEnded, value, "v2.billing.contract_term.recurring_price_ended"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermRecurringPriceStartedEventNotification>> V2BillingContractTermRecurringPriceStarted
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermRecurringPriceStarted, value, "v2.billing.contract_term.recurring_price_started"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification>> V2BillingContractTermScheduledFeeServicePeriodEnded
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermScheduledFeeServicePeriodEnded, value, "v2.billing.contract_term.scheduled_fee_service_period_ended"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification>> V2BillingContractTermScheduledFeeServicePeriodStarted
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermScheduledFeeServicePeriodStarted, value, "v2.billing.contract_term.scheduled_fee_service_period_started"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification>> V2BillingContractTermTimeCommitmentEnded
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermTimeCommitmentEnded, value, "v2.billing.contract_term.time_commitment_ended"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification>> V2BillingContractTermTimeCommitmentRenewed
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermTimeCommitmentRenewed, value, "v2.billing.contract_term.time_commitment_renewed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification>> V2BillingContractTermTimeCommitmentStarted
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermTimeCommitmentStarted, value, "v2.billing.contract_term.time_commitment_started"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermUpdatedEventNotification>> V2BillingContractTermUpdated
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermUpdated, value, "v2.billing.contract_term.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CommerceProductCatalogImportsFailedEventNotification>> V2CommerceProductCatalogImportsFailed
         {
             add { this.AddEventHandler(ref this.v2CommerceProductCatalogImportsFailed, value, "v2.commerce.product_catalog.imports.failed"); }
@@ -2086,9 +3268,21 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountConnectedEventNotification>> V2CoreAccountConnected
+        {
+            add { this.AddEventHandler(ref this.v2CoreAccountConnected, value, "v2.core.account.connected"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountCreatedEventNotification>> V2CoreAccountCreated
         {
             add { this.AddEventHandler(ref this.v2CoreAccountCreated, value, "v2.core.account.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountDisconnectedEventNotification>> V2CoreAccountDisconnected
+        {
+            add { this.AddEventHandler(ref this.v2CoreAccountDisconnected, value, "v2.core.account.disconnected"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -2698,6 +3892,24 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementSpendingMandateCanceledEventNotification>> V2MoneyManagementSpendingMandateCanceled
+        {
+            add { this.AddEventHandler(ref this.v2MoneyManagementSpendingMandateCanceled, value, "v2.money_management.spending_mandate.canceled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementSpendingMandateCreatedEventNotification>> V2MoneyManagementSpendingMandateCreated
+        {
+            add { this.AddEventHandler(ref this.v2MoneyManagementSpendingMandateCreated, value, "v2.money_management.spending_mandate.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementSpendingMandateUpdatedEventNotification>> V2MoneyManagementSpendingMandateUpdated
+        {
+            add { this.AddEventHandler(ref this.v2MoneyManagementSpendingMandateUpdated, value, "v2.money_management.spending_mandate.updated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementTransactionCreatedEventNotification>> V2MoneyManagementTransactionCreated
         {
             add { this.AddEventHandler(ref this.v2MoneyManagementTransactionCreated, value, "v2.money_management.transaction.created"); }
@@ -2731,6 +3943,54 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2OrchestratedCommerceAgreementTerminatedEventNotification>> V2OrchestratedCommerceAgreementTerminated
         {
             add { this.AddEventHandler(ref this.v2OrchestratedCommerceAgreementTerminated, value, "v2.orchestrated_commerce.agreement.terminated"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentAttemptFailedEventNotification>> V2PaymentsOffSessionPaymentAttemptFailed
+        {
+            add { this.AddEventHandler(ref this.v2PaymentsOffSessionPaymentAttemptFailed, value, "v2.payments.off_session_payment.attempt_failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentAttemptStartedEventNotification>> V2PaymentsOffSessionPaymentAttemptStarted
+        {
+            add { this.AddEventHandler(ref this.v2PaymentsOffSessionPaymentAttemptStarted, value, "v2.payments.off_session_payment.attempt_started"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentCanceledEventNotification>> V2PaymentsOffSessionPaymentCanceled
+        {
+            add { this.AddEventHandler(ref this.v2PaymentsOffSessionPaymentCanceled, value, "v2.payments.off_session_payment.canceled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentCreatedEventNotification>> V2PaymentsOffSessionPaymentCreated
+        {
+            add { this.AddEventHandler(ref this.v2PaymentsOffSessionPaymentCreated, value, "v2.payments.off_session_payment.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentFailedEventNotification>> V2PaymentsOffSessionPaymentFailed
+        {
+            add { this.AddEventHandler(ref this.v2PaymentsOffSessionPaymentFailed, value, "v2.payments.off_session_payment.failed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentPausedEventNotification>> V2PaymentsOffSessionPaymentPaused
+        {
+            add { this.AddEventHandler(ref this.v2PaymentsOffSessionPaymentPaused, value, "v2.payments.off_session_payment.paused"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentResumedEventNotification>> V2PaymentsOffSessionPaymentResumed
+        {
+            add { this.AddEventHandler(ref this.v2PaymentsOffSessionPaymentResumed, value, "v2.payments.off_session_payment.resumed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentSucceededEventNotification>> V2PaymentsOffSessionPaymentSucceeded
+        {
+            add { this.AddEventHandler(ref this.v2PaymentsOffSessionPaymentSucceeded, value, "v2.payments.off_session_payment.succeeded"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -2918,17 +4178,57 @@ namespace Stripe
                 {
                     this.v1AccountApplicationDeauthorized.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountApplicationDeauthorizedEventNotification>((Stripe.Events.V1AccountApplicationDeauthorizedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1AccountBusinessTypeChangedEventNotification)
+                {
+                    this.v1AccountBusinessTypeChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountBusinessTypeChangedEventNotification>((Stripe.Events.V1AccountBusinessTypeChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AccountDetailsSubmittedEventNotification)
+                {
+                    this.v1AccountDetailsSubmitted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountDetailsSubmittedEventNotification>((Stripe.Events.V1AccountDetailsSubmittedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1AccountExternalAccountCreatedEventNotification)
                 {
                     this.v1AccountExternalAccountCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountCreatedEventNotification>((Stripe.Events.V1AccountExternalAccountCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AccountExternalAccountDefaultForCurrencyChangedEventNotification)
+                {
+                    this.v1AccountExternalAccountDefaultForCurrencyChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountDefaultForCurrencyChangedEventNotification>((Stripe.Events.V1AccountExternalAccountDefaultForCurrencyChangedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1AccountExternalAccountDeletedEventNotification)
                 {
                     this.v1AccountExternalAccountDeleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountDeletedEventNotification>((Stripe.Events.V1AccountExternalAccountDeletedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1AccountExternalAccountErroredEventNotification)
+                {
+                    this.v1AccountExternalAccountErrored.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountErroredEventNotification>((Stripe.Events.V1AccountExternalAccountErroredEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AccountExternalAccountPayoutMethodAddedEventNotification)
+                {
+                    this.v1AccountExternalAccountPayoutMethodAdded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountPayoutMethodAddedEventNotification>((Stripe.Events.V1AccountExternalAccountPayoutMethodAddedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AccountExternalAccountPayoutMethodRemovedEventNotification)
+                {
+                    this.v1AccountExternalAccountPayoutMethodRemoved.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountPayoutMethodRemovedEventNotification>((Stripe.Events.V1AccountExternalAccountPayoutMethodRemovedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification)
+                {
+                    this.v1AccountExternalAccountTokenizedAccountNumberDeactivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification>((Stripe.Events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1AccountExternalAccountUpdatedEventNotification)
                 {
                     this.v1AccountExternalAccountUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountUpdatedEventNotification>((Stripe.Events.V1AccountExternalAccountUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AccountExternalAccountVerificationFailedEventNotification)
+                {
+                    this.v1AccountExternalAccountVerificationFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountExternalAccountVerificationFailedEventNotification>((Stripe.Events.V1AccountExternalAccountVerificationFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AccountRequirementsChangedEventNotification)
+                {
+                    this.v1AccountRequirementsChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountRequirementsChangedEventNotification>((Stripe.Events.V1AccountRequirementsChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AccountTosAcceptanceChangedEventNotification)
+                {
+                    this.v1AccountTosAcceptanceChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AccountTosAcceptanceChangedEventNotification>((Stripe.Events.V1AccountTosAcceptanceChangedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1AccountUpdatedEventNotification)
                 {
@@ -2945,6 +4245,18 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V1ApplicationFeeRefundedEventNotification)
                 {
                     this.v1ApplicationFeeRefunded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeRefundedEventNotification>((Stripe.Events.V1ApplicationFeeRefundedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AppsInstallCreatedEventNotification)
+                {
+                    this.v1AppsInstallCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallCreatedEventNotification>((Stripe.Events.V1AppsInstallCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AppsInstallDeletedEventNotification)
+                {
+                    this.v1AppsInstallDeleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallDeletedEventNotification>((Stripe.Events.V1AppsInstallDeletedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AppsInstallUpdatedEventNotification)
+                {
+                    this.v1AppsInstallUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallUpdatedEventNotification>((Stripe.Events.V1AppsInstallUpdatedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1BalanceAvailableEventNotification)
                 {
@@ -2966,9 +4278,17 @@ namespace Stripe
                 {
                     this.v1BillingCreditGrantCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantCreatedEventNotification>((Stripe.Events.V1BillingCreditGrantCreatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1BillingCreditGrantExpiresAtChangedEventNotification)
+                {
+                    this.v1BillingCreditGrantExpiresAtChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantExpiresAtChangedEventNotification>((Stripe.Events.V1BillingCreditGrantExpiresAtChangedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1BillingCreditGrantUpdatedEventNotification)
                 {
                     this.v1BillingCreditGrantUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantUpdatedEventNotification>((Stripe.Events.V1BillingCreditGrantUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1BillingCreditGrantVoidedEventNotification)
+                {
+                    this.v1BillingCreditGrantVoided.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingCreditGrantVoidedEventNotification>((Stripe.Events.V1BillingCreditGrantVoidedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1BillingMeterCreatedEventNotification)
                 {
@@ -2998,6 +4318,18 @@ namespace Stripe
                 {
                     this.v1BillingPortalConfigurationCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationCreatedEventNotification>((Stripe.Events.V1BillingPortalConfigurationCreatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1BillingPortalConfigurationDeactivatedEventNotification)
+                {
+                    this.v1BillingPortalConfigurationDeactivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationDeactivatedEventNotification>((Stripe.Events.V1BillingPortalConfigurationDeactivatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1BillingPortalConfigurationFeaturesChangedEventNotification)
+                {
+                    this.v1BillingPortalConfigurationFeaturesChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationFeaturesChangedEventNotification>((Stripe.Events.V1BillingPortalConfigurationFeaturesChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1BillingPortalConfigurationReactivatedEventNotification)
+                {
+                    this.v1BillingPortalConfigurationReactivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationReactivatedEventNotification>((Stripe.Events.V1BillingPortalConfigurationReactivatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1BillingPortalConfigurationUpdatedEventNotification)
                 {
                     this.v1BillingPortalConfigurationUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalConfigurationUpdatedEventNotification>((Stripe.Events.V1BillingPortalConfigurationUpdatedEventNotification)eventNotification, client));
@@ -3005,6 +4337,22 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V1BillingPortalSessionCreatedEventNotification)
                 {
                     this.v1BillingPortalSessionCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BillingPortalSessionCreatedEventNotification>((Stripe.Events.V1BillingPortalSessionCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CapabilityActiveEventNotification)
+                {
+                    this.v1CapabilityActive.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityActiveEventNotification>((Stripe.Events.V1CapabilityActiveEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CapabilityInactiveEventNotification)
+                {
+                    this.v1CapabilityInactive.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityInactiveEventNotification>((Stripe.Events.V1CapabilityInactiveEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CapabilityRequirementsChangedEventNotification)
+                {
+                    this.v1CapabilityRequirementsChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityRequirementsChangedEventNotification>((Stripe.Events.V1CapabilityRequirementsChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CapabilityUnrequestedEventNotification)
+                {
+                    this.v1CapabilityUnrequested.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CapabilityUnrequestedEventNotification>((Stripe.Events.V1CapabilityUnrequestedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1CapabilityUpdatedEventNotification)
                 {
@@ -3014,9 +4362,21 @@ namespace Stripe
                 {
                     this.v1CashBalanceFundsAvailable.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CashBalanceFundsAvailableEventNotification>((Stripe.Events.V1CashBalanceFundsAvailableEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1ChargeBalanceTransactionCreatedEventNotification)
+                {
+                    this.v1ChargeBalanceTransactionCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeBalanceTransactionCreatedEventNotification>((Stripe.Events.V1ChargeBalanceTransactionCreatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1ChargeCapturedEventNotification)
                 {
                     this.v1ChargeCaptured.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeCapturedEventNotification>((Stripe.Events.V1ChargeCapturedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeAppealNeedsResponseEventNotification)
+                {
+                    this.v1ChargeDisputeAppealNeedsResponse.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeAppealNeedsResponseEventNotification>((Stripe.Events.V1ChargeDisputeAppealNeedsResponseEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeAppealUnderReviewEventNotification)
+                {
+                    this.v1ChargeDisputeAppealUnderReview.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeAppealUnderReviewEventNotification>((Stripe.Events.V1ChargeDisputeAppealUnderReviewEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1ChargeDisputeClosedEventNotification)
                 {
@@ -3026,6 +4386,14 @@ namespace Stripe
                 {
                     this.v1ChargeDisputeCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeCreatedEventNotification>((Stripe.Events.V1ChargeDisputeCreatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeEnhancedEligibilityChangedEventNotification)
+                {
+                    this.v1ChargeDisputeEnhancedEligibilityChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeEnhancedEligibilityChangedEventNotification>((Stripe.Events.V1ChargeDisputeEnhancedEligibilityChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeEvidenceDueByChangedEventNotification)
+                {
+                    this.v1ChargeDisputeEvidenceDueByChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeEvidenceDueByChangedEventNotification>((Stripe.Events.V1ChargeDisputeEvidenceDueByChangedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1ChargeDisputeFundsReinstatedEventNotification)
                 {
                     this.v1ChargeDisputeFundsReinstated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeFundsReinstatedEventNotification>((Stripe.Events.V1ChargeDisputeFundsReinstatedEventNotification)eventNotification, client));
@@ -3034,9 +4402,57 @@ namespace Stripe
                 {
                     this.v1ChargeDisputeFundsWithdrawn.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeFundsWithdrawnEventNotification>((Stripe.Events.V1ChargeDisputeFundsWithdrawnEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeLostEventNotification)
+                {
+                    this.v1ChargeDisputeLost.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeLostEventNotification>((Stripe.Events.V1ChargeDisputeLostEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeNeedsResponseEventNotification)
+                {
+                    this.v1ChargeDisputeNeedsResponse.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeNeedsResponseEventNotification>((Stripe.Events.V1ChargeDisputeNeedsResponseEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputePreventedEventNotification)
+                {
+                    this.v1ChargeDisputePrevented.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputePreventedEventNotification>((Stripe.Events.V1ChargeDisputePreventedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeSmartDisputesAvailableEventNotification)
+                {
+                    this.v1ChargeDisputeSmartDisputesAvailable.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeSmartDisputesAvailableEventNotification>((Stripe.Events.V1ChargeDisputeSmartDisputesAvailableEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification)
+                {
+                    this.v1ChargeDisputeSmartDisputesRequiresEvidence.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification>((Stripe.Events.V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeSmartDisputesUnavailableEventNotification)
+                {
+                    this.v1ChargeDisputeSmartDisputesUnavailable.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeSmartDisputesUnavailableEventNotification>((Stripe.Events.V1ChargeDisputeSmartDisputesUnavailableEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeUnderReviewEventNotification)
+                {
+                    this.v1ChargeDisputeUnderReview.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeUnderReviewEventNotification>((Stripe.Events.V1ChargeDisputeUnderReviewEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1ChargeDisputeUpdatedEventNotification)
                 {
                     this.v1ChargeDisputeUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeUpdatedEventNotification>((Stripe.Events.V1ChargeDisputeUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeWarningClosedEventNotification)
+                {
+                    this.v1ChargeDisputeWarningClosed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWarningClosedEventNotification>((Stripe.Events.V1ChargeDisputeWarningClosedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeWarningNeedsResponseEventNotification)
+                {
+                    this.v1ChargeDisputeWarningNeedsResponse.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWarningNeedsResponseEventNotification>((Stripe.Events.V1ChargeDisputeWarningNeedsResponseEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeWarningUnderReviewEventNotification)
+                {
+                    this.v1ChargeDisputeWarningUnderReview.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWarningUnderReviewEventNotification>((Stripe.Events.V1ChargeDisputeWarningUnderReviewEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputeWonEventNotification)
+                {
+                    this.v1ChargeDisputeWon.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputeWonEventNotification>((Stripe.Events.V1ChargeDisputeWonEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeDisputedEventNotification)
+                {
+                    this.v1ChargeDisputed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeDisputedEventNotification>((Stripe.Events.V1ChargeDisputedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1ChargeExpiredEventNotification)
                 {
@@ -3046,9 +4462,21 @@ namespace Stripe
                 {
                     this.v1ChargeFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeFailedEventNotification>((Stripe.Events.V1ChargeFailedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1ChargeFraudDetailsUpdatedEventNotification)
+                {
+                    this.v1ChargeFraudDetailsUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeFraudDetailsUpdatedEventNotification>((Stripe.Events.V1ChargeFraudDetailsUpdatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1ChargePendingEventNotification)
                 {
                     this.v1ChargePending.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargePendingEventNotification>((Stripe.Events.V1ChargePendingEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeReauthorizationFailedEventNotification)
+                {
+                    this.v1ChargeReauthorizationFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeReauthorizationFailedEventNotification>((Stripe.Events.V1ChargeReauthorizationFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ChargeReauthorizationSucceededEventNotification)
+                {
+                    this.v1ChargeReauthorizationSucceeded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ChargeReauthorizationSucceededEventNotification>((Stripe.Events.V1ChargeReauthorizationSucceededEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1ChargeRefundUpdatedEventNotification)
                 {
@@ -3077,6 +4505,10 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V1CheckoutSessionCompletedEventNotification)
                 {
                     this.v1CheckoutSessionCompleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CheckoutSessionCompletedEventNotification>((Stripe.Events.V1CheckoutSessionCompletedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CheckoutSessionCreatedEventNotification)
+                {
+                    this.v1CheckoutSessionCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CheckoutSessionCreatedEventNotification>((Stripe.Events.V1CheckoutSessionCreatedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1CheckoutSessionExpiredEventNotification)
                 {
@@ -3134,13 +4566,25 @@ namespace Stripe
                 {
                     this.v1CreditNoteVoided.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CreditNoteVoidedEventNotification>((Stripe.Events.V1CreditNoteVoidedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1CustomerAddressChangedEventNotification)
+                {
+                    this.v1CustomerAddressChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerAddressChangedEventNotification>((Stripe.Events.V1CustomerAddressChangedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1CustomerCreatedEventNotification)
                 {
                     this.v1CustomerCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerCreatedEventNotification>((Stripe.Events.V1CustomerCreatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1CustomerDefaultSourceChangedEventNotification)
+                {
+                    this.v1CustomerDefaultSourceChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDefaultSourceChangedEventNotification>((Stripe.Events.V1CustomerDefaultSourceChangedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1CustomerDeletedEventNotification)
                 {
                     this.v1CustomerDeleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDeletedEventNotification>((Stripe.Events.V1CustomerDeletedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerDelinquentEventNotification)
+                {
+                    this.v1CustomerDelinquent.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDelinquentEventNotification>((Stripe.Events.V1CustomerDelinquentEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1CustomerDiscountCreatedEventNotification)
                 {
@@ -3157,6 +4601,42 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V1CustomerDiscountUpdatedEventNotification)
                 {
                     this.v1CustomerDiscountUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerDiscountUpdatedEventNotification>((Stripe.Events.V1CustomerDiscountUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerInvoiceSettingsChangedEventNotification)
+                {
+                    this.v1CustomerInvoiceSettingsChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerInvoiceSettingsChangedEventNotification>((Stripe.Events.V1CustomerInvoiceSettingsChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerNoLongerDelinquentEventNotification)
+                {
+                    this.v1CustomerNoLongerDelinquent.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerNoLongerDelinquentEventNotification>((Stripe.Events.V1CustomerNoLongerDelinquentEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerNoLongerTaxExemptEventNotification)
+                {
+                    this.v1CustomerNoLongerTaxExempt.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerNoLongerTaxExemptEventNotification>((Stripe.Events.V1CustomerNoLongerTaxExemptEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerSourceErroredEventNotification)
+                {
+                    this.v1CustomerSourceErrored.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceErroredEventNotification>((Stripe.Events.V1CustomerSourceErroredEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerSourceExpirationChangedEventNotification)
+                {
+                    this.v1CustomerSourceExpirationChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceExpirationChangedEventNotification>((Stripe.Events.V1CustomerSourceExpirationChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification)
+                {
+                    this.v1CustomerSourceTokenizedAccountNumberDeactivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification>((Stripe.Events.V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerSourceValidatedEventNotification)
+                {
+                    this.v1CustomerSourceValidated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceValidatedEventNotification>((Stripe.Events.V1CustomerSourceValidatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerSourceVerificationFailedEventNotification)
+                {
+                    this.v1CustomerSourceVerificationFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceVerificationFailedEventNotification>((Stripe.Events.V1CustomerSourceVerificationFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerSourceVerifiedEventNotification)
+                {
+                    this.v1CustomerSourceVerified.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSourceVerifiedEventNotification>((Stripe.Events.V1CustomerSourceVerifiedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1CustomerSubscriptionActiveEventNotification)
                 {
@@ -3226,6 +4706,10 @@ namespace Stripe
                 {
                     this.v1CustomerSubscriptionResumed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionResumedEventNotification>((Stripe.Events.V1CustomerSubscriptionResumedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1CustomerSubscriptionTrialEndChangedEventNotification)
+                {
+                    this.v1CustomerSubscriptionTrialEndChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionTrialEndChangedEventNotification>((Stripe.Events.V1CustomerSubscriptionTrialEndChangedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1CustomerSubscriptionTrialWillEndEventNotification)
                 {
                     this.v1CustomerSubscriptionTrialWillEnd.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionTrialWillEndEventNotification>((Stripe.Events.V1CustomerSubscriptionTrialWillEndEventNotification)eventNotification, client));
@@ -3242,6 +4726,14 @@ namespace Stripe
                 {
                     this.v1CustomerSubscriptionUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerSubscriptionUpdatedEventNotification>((Stripe.Events.V1CustomerSubscriptionUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1CustomerTaxExemptEventNotification)
+                {
+                    this.v1CustomerTaxExempt.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxExemptEventNotification>((Stripe.Events.V1CustomerTaxExemptEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerTaxExemptReverseEventNotification)
+                {
+                    this.v1CustomerTaxExemptReverse.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxExemptReverseEventNotification>((Stripe.Events.V1CustomerTaxExemptReverseEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1CustomerTaxIdCreatedEventNotification)
                 {
                     this.v1CustomerTaxIdCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdCreatedEventNotification>((Stripe.Events.V1CustomerTaxIdCreatedEventNotification)eventNotification, client));
@@ -3250,9 +4742,21 @@ namespace Stripe
                 {
                     this.v1CustomerTaxIdDeleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdDeletedEventNotification>((Stripe.Events.V1CustomerTaxIdDeletedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1CustomerTaxIdUnavailableEventNotification)
+                {
+                    this.v1CustomerTaxIdUnavailable.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdUnavailableEventNotification>((Stripe.Events.V1CustomerTaxIdUnavailableEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerTaxIdUnverifiedEventNotification)
+                {
+                    this.v1CustomerTaxIdUnverified.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdUnverifiedEventNotification>((Stripe.Events.V1CustomerTaxIdUnverifiedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1CustomerTaxIdUpdatedEventNotification)
                 {
                     this.v1CustomerTaxIdUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdUpdatedEventNotification>((Stripe.Events.V1CustomerTaxIdUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1CustomerTaxIdVerifiedEventNotification)
+                {
+                    this.v1CustomerTaxIdVerified.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1CustomerTaxIdVerifiedEventNotification>((Stripe.Events.V1CustomerTaxIdVerifiedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1CustomerUpdatedEventNotification)
                 {
@@ -3514,29 +5018,113 @@ namespace Stripe
                 {
                     this.v1InvoiceitemDiscountRemoved.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1InvoiceitemDiscountRemovedEventNotification>((Stripe.Events.V1InvoiceitemDiscountRemovedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1IssuingAuthorizationClosedEventNotification)
+                {
+                    this.v1IssuingAuthorizationClosed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationClosedEventNotification>((Stripe.Events.V1IssuingAuthorizationClosedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1IssuingAuthorizationCreatedEventNotification)
                 {
                     this.v1IssuingAuthorizationCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationCreatedEventNotification>((Stripe.Events.V1IssuingAuthorizationCreatedEventNotification)eventNotification, client));
                 }
-                else if (eventNotification is Stripe.Events.V1IssuingAuthorizationRequestEventNotification)
+                else if (eventNotification is Stripe.Events.V1IssuingAuthorizationExpiredEventNotification)
                 {
-                    this.v1IssuingAuthorizationRequest.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationRequestEventNotification>((Stripe.Events.V1IssuingAuthorizationRequestEventNotification)eventNotification, client));
+                    this.v1IssuingAuthorizationExpired.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationExpiredEventNotification>((Stripe.Events.V1IssuingAuthorizationExpiredEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingAuthorizationReversedEventNotification)
+                {
+                    this.v1IssuingAuthorizationReversed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationReversedEventNotification>((Stripe.Events.V1IssuingAuthorizationReversedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1IssuingAuthorizationUpdatedEventNotification)
                 {
                     this.v1IssuingAuthorizationUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationUpdatedEventNotification>((Stripe.Events.V1IssuingAuthorizationUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1IssuingCardActivatedEventNotification)
+                {
+                    this.v1IssuingCardActivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardActivatedEventNotification>((Stripe.Events.V1IssuingCardActivatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardCanceledEventNotification)
+                {
+                    this.v1IssuingCardCanceled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCanceledEventNotification>((Stripe.Events.V1IssuingCardCanceledEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardCardDeliveredEventNotification)
+                {
+                    this.v1IssuingCardCardDelivered.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardDeliveredEventNotification>((Stripe.Events.V1IssuingCardCardDeliveredEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardCardDeliveryFailedEventNotification)
+                {
+                    this.v1IssuingCardCardDeliveryFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardDeliveryFailedEventNotification>((Stripe.Events.V1IssuingCardCardDeliveryFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardCardReturnedEventNotification)
+                {
+                    this.v1IssuingCardCardReturned.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardReturnedEventNotification>((Stripe.Events.V1IssuingCardCardReturnedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardCardShippedEventNotification)
+                {
+                    this.v1IssuingCardCardShipped.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCardShippedEventNotification>((Stripe.Events.V1IssuingCardCardShippedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1IssuingCardCreatedEventNotification)
                 {
                     this.v1IssuingCardCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardCreatedEventNotification>((Stripe.Events.V1IssuingCardCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardDeactivatedEventNotification)
+                {
+                    this.v1IssuingCardDeactivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardDeactivatedEventNotification>((Stripe.Events.V1IssuingCardDeactivatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardOfflinePinActiveEventNotification)
+                {
+                    this.v1IssuingCardOfflinePinActive.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOfflinePinActiveEventNotification>((Stripe.Events.V1IssuingCardOfflinePinActiveEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardOfflinePinBlockedEventNotification)
+                {
+                    this.v1IssuingCardOfflinePinBlocked.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOfflinePinBlockedEventNotification>((Stripe.Events.V1IssuingCardOfflinePinBlockedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardOfflinePinUpdatingEventNotification)
+                {
+                    this.v1IssuingCardOfflinePinUpdating.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOfflinePinUpdatingEventNotification>((Stripe.Events.V1IssuingCardOfflinePinUpdatingEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardOnlinePinActiveEventNotification)
+                {
+                    this.v1IssuingCardOnlinePinActive.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOnlinePinActiveEventNotification>((Stripe.Events.V1IssuingCardOnlinePinActiveEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardOnlinePinBlockedEventNotification)
+                {
+                    this.v1IssuingCardOnlinePinBlocked.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardOnlinePinBlockedEventNotification>((Stripe.Events.V1IssuingCardOnlinePinBlockedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardReplacedEventNotification)
+                {
+                    this.v1IssuingCardReplaced.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardReplacedEventNotification>((Stripe.Events.V1IssuingCardReplacedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1IssuingCardUpdatedEventNotification)
                 {
                     this.v1IssuingCardUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardUpdatedEventNotification>((Stripe.Events.V1IssuingCardUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1IssuingCardholderActivatedEventNotification)
+                {
+                    this.v1IssuingCardholderActivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderActivatedEventNotification>((Stripe.Events.V1IssuingCardholderActivatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardholderBillingAddressChangedEventNotification)
+                {
+                    this.v1IssuingCardholderBillingAddressChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderBillingAddressChangedEventNotification>((Stripe.Events.V1IssuingCardholderBillingAddressChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardholderBlockedEventNotification)
+                {
+                    this.v1IssuingCardholderBlocked.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderBlockedEventNotification>((Stripe.Events.V1IssuingCardholderBlockedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1IssuingCardholderCreatedEventNotification)
                 {
                     this.v1IssuingCardholderCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderCreatedEventNotification>((Stripe.Events.V1IssuingCardholderCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardholderDeactivatedEventNotification)
+                {
+                    this.v1IssuingCardholderDeactivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderDeactivatedEventNotification>((Stripe.Events.V1IssuingCardholderDeactivatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardholderRequirementsChangedEventNotification)
+                {
+                    this.v1IssuingCardholderRequirementsChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderRequirementsChangedEventNotification>((Stripe.Events.V1IssuingCardholderRequirementsChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingCardholderSpendingControlsChangedEventNotification)
+                {
+                    this.v1IssuingCardholderSpendingControlsChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardholderSpendingControlsChangedEventNotification>((Stripe.Events.V1IssuingCardholderSpendingControlsChangedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1IssuingCardholderUpdatedEventNotification)
                 {
@@ -3550,6 +5138,10 @@ namespace Stripe
                 {
                     this.v1IssuingDisputeCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeCreatedEventNotification>((Stripe.Events.V1IssuingDisputeCreatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1IssuingDisputeExpiredEventNotification)
+                {
+                    this.v1IssuingDisputeExpired.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeExpiredEventNotification>((Stripe.Events.V1IssuingDisputeExpiredEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1IssuingDisputeFundsReinstatedEventNotification)
                 {
                     this.v1IssuingDisputeFundsReinstated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeFundsReinstatedEventNotification>((Stripe.Events.V1IssuingDisputeFundsReinstatedEventNotification)eventNotification, client));
@@ -3557,6 +5149,10 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V1IssuingDisputeFundsRescindedEventNotification)
                 {
                     this.v1IssuingDisputeFundsRescinded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeFundsRescindedEventNotification>((Stripe.Events.V1IssuingDisputeFundsRescindedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingDisputeLostEventNotification)
+                {
+                    this.v1IssuingDisputeLost.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeLostEventNotification>((Stripe.Events.V1IssuingDisputeLostEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1IssuingDisputeSubmittedEventNotification)
                 {
@@ -3566,9 +5162,17 @@ namespace Stripe
                 {
                     this.v1IssuingDisputeUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeUpdatedEventNotification>((Stripe.Events.V1IssuingDisputeUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1IssuingDisputeWonEventNotification)
+                {
+                    this.v1IssuingDisputeWon.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingDisputeWonEventNotification>((Stripe.Events.V1IssuingDisputeWonEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1IssuingPersonalizationDesignActivatedEventNotification)
                 {
                     this.v1IssuingPersonalizationDesignActivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignActivatedEventNotification>((Stripe.Events.V1IssuingPersonalizationDesignActivatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingPersonalizationDesignCreatedEventNotification)
+                {
+                    this.v1IssuingPersonalizationDesignCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignCreatedEventNotification>((Stripe.Events.V1IssuingPersonalizationDesignCreatedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1IssuingPersonalizationDesignDeactivatedEventNotification)
                 {
@@ -3582,9 +5186,25 @@ namespace Stripe
                 {
                     this.v1IssuingPersonalizationDesignUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingPersonalizationDesignUpdatedEventNotification>((Stripe.Events.V1IssuingPersonalizationDesignUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1IssuingTokenActivatedEventNotification)
+                {
+                    this.v1IssuingTokenActivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenActivatedEventNotification>((Stripe.Events.V1IssuingTokenActivatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1IssuingTokenCreatedEventNotification)
                 {
                     this.v1IssuingTokenCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenCreatedEventNotification>((Stripe.Events.V1IssuingTokenCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingTokenDeletedEventNotification)
+                {
+                    this.v1IssuingTokenDeleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenDeletedEventNotification>((Stripe.Events.V1IssuingTokenDeletedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingTokenMigratedEventNotification)
+                {
+                    this.v1IssuingTokenMigrated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenMigratedEventNotification>((Stripe.Events.V1IssuingTokenMigratedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1IssuingTokenSuspendedEventNotification)
+                {
+                    this.v1IssuingTokenSuspended.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTokenSuspendedEventNotification>((Stripe.Events.V1IssuingTokenSuspendedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1IssuingTokenUpdatedEventNotification)
                 {
@@ -3594,6 +5214,10 @@ namespace Stripe
                 {
                     this.v1IssuingTransactionCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionCreatedEventNotification>((Stripe.Events.V1IssuingTransactionCreatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1IssuingTransactionDisputeLinkedEventNotification)
+                {
+                    this.v1IssuingTransactionDisputeLinked.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionDisputeLinkedEventNotification>((Stripe.Events.V1IssuingTransactionDisputeLinkedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification)
                 {
                     this.v1IssuingTransactionPurchaseDetailsReceiptUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification>((Stripe.Events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification)eventNotification, client));
@@ -3602,9 +5226,69 @@ namespace Stripe
                 {
                     this.v1IssuingTransactionUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingTransactionUpdatedEventNotification>((Stripe.Events.V1IssuingTransactionUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1MandateActiveEventNotification)
+                {
+                    this.v1MandateActive.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1MandateActiveEventNotification>((Stripe.Events.V1MandateActiveEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1MandateInactiveEventNotification)
+                {
+                    this.v1MandateInactive.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1MandateInactiveEventNotification>((Stripe.Events.V1MandateInactiveEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1MandatePendingEventNotification)
+                {
+                    this.v1MandatePending.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1MandatePendingEventNotification>((Stripe.Events.V1MandatePendingEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1MandateUpdatedEventNotification)
                 {
                     this.v1MandateUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1MandateUpdatedEventNotification>((Stripe.Events.V1MandateUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryAnomalousGuaranteed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryAuthenticatedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryAuthenticated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryAuthenticatedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryAuthenticatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryAuthorizedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryAuthorized.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryAuthorizedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryAuthorizedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryCanceledEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryCanceled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryCanceledEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryCanceledEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryCaptureInitiated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryCaptureSettledEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryCaptureSettled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryCaptureSettledEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryCaptureSettledEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryFailedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryFailedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryGuaranteedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryGuaranteed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryGuaranteedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryGuaranteedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryInitiatedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryInitiated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryInitiatedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryInitiatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryRefundFailedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryRefundFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryRefundFailedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryRefundFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryRefundInitiatedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryRefundInitiated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryRefundInitiatedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryRefundInitiatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentAttemptRecordEntryRefundedEventNotification)
+                {
+                    this.v1PaymentAttemptRecordEntryRefunded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentAttemptRecordEntryRefundedEventNotification>((Stripe.Events.V1PaymentAttemptRecordEntryRefundedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1PaymentIntentAmountCapturableUpdatedEventNotification)
                 {
@@ -3634,17 +5318,37 @@ namespace Stripe
                 {
                     this.v1PaymentIntentRequiresAction.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentRequiresActionEventNotification>((Stripe.Events.V1PaymentIntentRequiresActionEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1PaymentIntentRequiresCaptureEventNotification)
+                {
+                    this.v1PaymentIntentRequiresCapture.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentRequiresCaptureEventNotification>((Stripe.Events.V1PaymentIntentRequiresCaptureEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentIntentRequiresReauthorizationEventNotification)
+                {
+                    this.v1PaymentIntentRequiresReauthorization.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentRequiresReauthorizationEventNotification>((Stripe.Events.V1PaymentIntentRequiresReauthorizationEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1PaymentIntentSucceededEventNotification)
                 {
                     this.v1PaymentIntentSucceeded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentIntentSucceededEventNotification>((Stripe.Events.V1PaymentIntentSucceededEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentLinkActivatedEventNotification)
+                {
+                    this.v1PaymentLinkActivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkActivatedEventNotification>((Stripe.Events.V1PaymentLinkActivatedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1PaymentLinkCreatedEventNotification)
                 {
                     this.v1PaymentLinkCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkCreatedEventNotification>((Stripe.Events.V1PaymentLinkCreatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1PaymentLinkDeactivatedEventNotification)
+                {
+                    this.v1PaymentLinkDeactivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkDeactivatedEventNotification>((Stripe.Events.V1PaymentLinkDeactivatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1PaymentLinkUpdatedEventNotification)
                 {
                     this.v1PaymentLinkUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentLinkUpdatedEventNotification>((Stripe.Events.V1PaymentLinkUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentMethodAllowRedisplayChangedEventNotification)
+                {
+                    this.v1PaymentMethodAllowRedisplayChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodAllowRedisplayChangedEventNotification>((Stripe.Events.V1PaymentMethodAllowRedisplayChangedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1PaymentMethodAttachedEventNotification)
                 {
@@ -3653,6 +5357,10 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V1PaymentMethodAutomaticallyUpdatedEventNotification)
                 {
                     this.v1PaymentMethodAutomaticallyUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodAutomaticallyUpdatedEventNotification>((Stripe.Events.V1PaymentMethodAutomaticallyUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PaymentMethodCreatedEventNotification)
+                {
+                    this.v1PaymentMethodCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PaymentMethodCreatedEventNotification>((Stripe.Events.V1PaymentMethodCreatedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1PaymentMethodDetachedEventNotification)
                 {
@@ -3674,6 +5382,10 @@ namespace Stripe
                 {
                     this.v1PayoutFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PayoutFailedEventNotification>((Stripe.Events.V1PayoutFailedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1PayoutInTransitEventNotification)
+                {
+                    this.v1PayoutInTransit.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PayoutInTransitEventNotification>((Stripe.Events.V1PayoutInTransitEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1PayoutPaidEventNotification)
                 {
                     this.v1PayoutPaid.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PayoutPaidEventNotification>((Stripe.Events.V1PayoutPaidEventNotification)eventNotification, client));
@@ -3686,6 +5398,10 @@ namespace Stripe
                 {
                     this.v1PayoutUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PayoutUpdatedEventNotification>((Stripe.Events.V1PayoutUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1PersonAddressChangedEventNotification)
+                {
+                    this.v1PersonAddressChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PersonAddressChangedEventNotification>((Stripe.Events.V1PersonAddressChangedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1PersonCreatedEventNotification)
                 {
                     this.v1PersonCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PersonCreatedEventNotification>((Stripe.Events.V1PersonCreatedEventNotification)eventNotification, client));
@@ -3693,6 +5409,18 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V1PersonDeletedEventNotification)
                 {
                     this.v1PersonDeleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PersonDeletedEventNotification>((Stripe.Events.V1PersonDeletedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PersonIdNumberChangedEventNotification)
+                {
+                    this.v1PersonIdNumberChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PersonIdNumberChangedEventNotification>((Stripe.Events.V1PersonIdNumberChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PersonRelationshipChangedEventNotification)
+                {
+                    this.v1PersonRelationshipChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PersonRelationshipChangedEventNotification>((Stripe.Events.V1PersonRelationshipChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1PersonRequirementsChangedEventNotification)
+                {
+                    this.v1PersonRequirementsChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1PersonRequirementsChangedEventNotification>((Stripe.Events.V1PersonRequirementsChangedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1PersonUpdatedEventNotification)
                 {
@@ -3794,6 +5522,10 @@ namespace Stripe
                 {
                     this.v1QuoteFinalized.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1QuoteFinalizedEventNotification>((Stripe.Events.V1QuoteFinalizedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1RadarEarlyFraudWarningActionableChangedEventNotification)
+                {
+                    this.v1RadarEarlyFraudWarningActionableChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1RadarEarlyFraudWarningActionableChangedEventNotification>((Stripe.Events.V1RadarEarlyFraudWarningActionableChangedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1RadarEarlyFraudWarningCreatedEventNotification)
                 {
                     this.v1RadarEarlyFraudWarningCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1RadarEarlyFraudWarningCreatedEventNotification>((Stripe.Events.V1RadarEarlyFraudWarningCreatedEventNotification)eventNotification, client));
@@ -3801,6 +5533,10 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V1RadarEarlyFraudWarningUpdatedEventNotification)
                 {
                     this.v1RadarEarlyFraudWarningUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1RadarEarlyFraudWarningUpdatedEventNotification>((Stripe.Events.V1RadarEarlyFraudWarningUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1RefundCanceledEventNotification)
+                {
+                    this.v1RefundCanceled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1RefundCanceledEventNotification>((Stripe.Events.V1RefundCanceledEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1RefundCreatedEventNotification)
                 {
@@ -3810,9 +5546,37 @@ namespace Stripe
                 {
                     this.v1RefundFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1RefundFailedEventNotification>((Stripe.Events.V1RefundFailedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1RefundPendingEventNotification)
+                {
+                    this.v1RefundPending.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1RefundPendingEventNotification>((Stripe.Events.V1RefundPendingEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1RefundRequiresActionEventNotification)
+                {
+                    this.v1RefundRequiresAction.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1RefundRequiresActionEventNotification>((Stripe.Events.V1RefundRequiresActionEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1RefundSucceededEventNotification)
+                {
+                    this.v1RefundSucceeded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1RefundSucceededEventNotification>((Stripe.Events.V1RefundSucceededEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1RefundUpdatedEventNotification)
                 {
                     this.v1RefundUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1RefundUpdatedEventNotification>((Stripe.Events.V1RefundUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ReportingReportTypeDataAvailableEventNotification)
+                {
+                    this.v1ReportingReportTypeDataAvailable.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ReportingReportTypeDataAvailableEventNotification>((Stripe.Events.V1ReportingReportTypeDataAvailableEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ReserveHoldReleaseScheduleChangedEventNotification)
+                {
+                    this.v1ReserveHoldReleaseScheduleChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ReserveHoldReleaseScheduleChangedEventNotification>((Stripe.Events.V1ReserveHoldReleaseScheduleChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ReservePlanPercentChangedEventNotification)
+                {
+                    this.v1ReservePlanPercentChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ReservePlanPercentChangedEventNotification>((Stripe.Events.V1ReservePlanPercentChangedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1ReviewApprovedEventNotification)
+                {
+                    this.v1ReviewApproved.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ReviewApprovedEventNotification>((Stripe.Events.V1ReviewApprovedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1ReviewClosedEventNotification)
                 {
@@ -3830,9 +5594,21 @@ namespace Stripe
                 {
                     this.v1SetupIntentCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentCreatedEventNotification>((Stripe.Events.V1SetupIntentCreatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1SetupIntentProcessingEventNotification)
+                {
+                    this.v1SetupIntentProcessing.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentProcessingEventNotification>((Stripe.Events.V1SetupIntentProcessingEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1SetupIntentRequiresActionEventNotification)
                 {
                     this.v1SetupIntentRequiresAction.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentRequiresActionEventNotification>((Stripe.Events.V1SetupIntentRequiresActionEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1SetupIntentRequiresConfirmationEventNotification)
+                {
+                    this.v1SetupIntentRequiresConfirmation.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentRequiresConfirmationEventNotification>((Stripe.Events.V1SetupIntentRequiresConfirmationEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1SetupIntentRequiresPaymentMethodEventNotification)
+                {
+                    this.v1SetupIntentRequiresPaymentMethod.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SetupIntentRequiresPaymentMethodEventNotification>((Stripe.Events.V1SetupIntentRequiresPaymentMethodEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1SetupIntentSetupFailedEventNotification)
                 {
@@ -3854,13 +5630,45 @@ namespace Stripe
                 {
                     this.v1SourceChargeable.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceChargeableEventNotification>((Stripe.Events.V1SourceChargeableEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1SourceConsumedEventNotification)
+                {
+                    this.v1SourceConsumed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceConsumedEventNotification>((Stripe.Events.V1SourceConsumedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1SourceFailedEventNotification)
                 {
                     this.v1SourceFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceFailedEventNotification>((Stripe.Events.V1SourceFailedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1SourceMandateNotificationPendingEventNotification)
+                {
+                    this.v1SourceMandateNotificationPending.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceMandateNotificationPendingEventNotification>((Stripe.Events.V1SourceMandateNotificationPendingEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1SourceMandateNotificationSubmittedEventNotification)
+                {
+                    this.v1SourceMandateNotificationSubmitted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceMandateNotificationSubmittedEventNotification>((Stripe.Events.V1SourceMandateNotificationSubmittedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1SourceMandateRevokedEventNotification)
+                {
+                    this.v1SourceMandateRevoked.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceMandateRevokedEventNotification>((Stripe.Events.V1SourceMandateRevokedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1SourcePendingEventNotification)
+                {
+                    this.v1SourcePending.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourcePendingEventNotification>((Stripe.Events.V1SourcePendingEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1SourceRefundAttributesRequiredEventNotification)
                 {
                     this.v1SourceRefundAttributesRequired.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceRefundAttributesRequiredEventNotification>((Stripe.Events.V1SourceRefundAttributesRequiredEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1SourceTransactionFailedEventNotification)
+                {
+                    this.v1SourceTransactionFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceTransactionFailedEventNotification>((Stripe.Events.V1SourceTransactionFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1SourceTransactionPendingEventNotification)
+                {
+                    this.v1SourceTransactionPending.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceTransactionPendingEventNotification>((Stripe.Events.V1SourceTransactionPendingEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1SourceTransactionSucceededEventNotification)
+                {
+                    this.v1SourceTransactionSucceeded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SourceTransactionSucceededEventNotification>((Stripe.Events.V1SourceTransactionSucceededEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1SubscriptionScheduleAbortedEventNotification)
                 {
@@ -3898,6 +5706,10 @@ namespace Stripe
                 {
                     this.v1SubscriptionSchedulePhaseRemoved.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseRemovedEventNotification>((Stripe.Events.V1SubscriptionSchedulePhaseRemovedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1SubscriptionSchedulePhaseStartedEventNotification)
+                {
+                    this.v1SubscriptionSchedulePhaseStarted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseStartedEventNotification>((Stripe.Events.V1SubscriptionSchedulePhaseStartedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1SubscriptionSchedulePhaseTrialEndChangedEventNotification)
                 {
                     this.v1SubscriptionSchedulePhaseTrialEndChanged.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionSchedulePhaseTrialEndChangedEventNotification>((Stripe.Events.V1SubscriptionSchedulePhaseTrialEndChangedEventNotification)eventNotification, client));
@@ -3910,13 +5722,29 @@ namespace Stripe
                 {
                     this.v1SubscriptionScheduleUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1SubscriptionScheduleUpdatedEventNotification>((Stripe.Events.V1SubscriptionScheduleUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1TaxSettingsActiveEventNotification)
+                {
+                    this.v1TaxSettingsActive.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1TaxSettingsActiveEventNotification>((Stripe.Events.V1TaxSettingsActiveEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1TaxSettingsPendingEventNotification)
+                {
+                    this.v1TaxSettingsPending.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1TaxSettingsPendingEventNotification>((Stripe.Events.V1TaxSettingsPendingEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1TaxSettingsUpdatedEventNotification)
                 {
                     this.v1TaxSettingsUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1TaxSettingsUpdatedEventNotification>((Stripe.Events.V1TaxSettingsUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1TaxRateActivatedEventNotification)
+                {
+                    this.v1TaxRateActivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateActivatedEventNotification>((Stripe.Events.V1TaxRateActivatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1TaxRateCreatedEventNotification)
                 {
                     this.v1TaxRateCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateCreatedEventNotification>((Stripe.Events.V1TaxRateCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1TaxRateDeactivatedEventNotification)
+                {
+                    this.v1TaxRateDeactivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1TaxRateDeactivatedEventNotification>((Stripe.Events.V1TaxRateDeactivatedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1TaxRateUpdatedEventNotification)
                 {
@@ -3986,6 +5814,106 @@ namespace Stripe
                 {
                     this.v1TransferUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1TransferUpdatedEventNotification>((Stripe.Events.V1TransferUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1TreasuryReceivedDebitFailedEventNotification)
+                {
+                    this.v1TreasuryReceivedDebitFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1TreasuryReceivedDebitFailedEventNotification>((Stripe.Events.V1TreasuryReceivedDebitFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1TreasuryReceivedDebitSucceededEventNotification)
+                {
+                    this.v1TreasuryReceivedDebitSucceeded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1TreasuryReceivedDebitSucceededEventNotification>((Stripe.Events.V1TreasuryReceivedDebitSucceededEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractActivatedEventNotification)
+                {
+                    this.v2BillingContractActivated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractActivatedEventNotification>((Stripe.Events.V2BillingContractActivatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractCanceledEventNotification)
+                {
+                    this.v2BillingContractCanceled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCanceledEventNotification>((Stripe.Events.V2BillingContractCanceledEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractCancellationScheduledEventNotification)
+                {
+                    this.v2BillingContractCancellationScheduled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationScheduledEventNotification>((Stripe.Events.V2BillingContractCancellationScheduledEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification)
+                {
+                    this.v2BillingContractCancellationUnscheduled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification>((Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractCollectionBlockedEventNotification)
+                {
+                    this.v2BillingContractCollectionBlocked.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionBlockedEventNotification>((Stripe.Events.V2BillingContractCollectionBlockedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractCollectionCurrentEventNotification)
+                {
+                    this.v2BillingContractCollectionCurrent.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionCurrentEventNotification>((Stripe.Events.V2BillingContractCollectionCurrentEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractCollectionPastDueEventNotification)
+                {
+                    this.v2BillingContractCollectionPastDue.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionPastDueEventNotification>((Stripe.Events.V2BillingContractCollectionPastDueEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractCollectionUnpaidEventNotification)
+                {
+                    this.v2BillingContractCollectionUnpaid.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionUnpaidEventNotification>((Stripe.Events.V2BillingContractCollectionUnpaidEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractCreatedEventNotification)
+                {
+                    this.v2BillingContractCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCreatedEventNotification>((Stripe.Events.V2BillingContractCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractEndedEventNotification)
+                {
+                    this.v2BillingContractEnded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractEndedEventNotification>((Stripe.Events.V2BillingContractEndedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractUpdatedEventNotification)
+                {
+                    this.v2BillingContractUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractUpdatedEventNotification>((Stripe.Events.V2BillingContractUpdatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermCreatedEventNotification)
+                {
+                    this.v2BillingContractTermCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermCreatedEventNotification>((Stripe.Events.V2BillingContractTermCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermDeletedEventNotification)
+                {
+                    this.v2BillingContractTermDeleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermDeletedEventNotification>((Stripe.Events.V2BillingContractTermDeletedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermPricingOverrideEndedEventNotification)
+                {
+                    this.v2BillingContractTermPricingOverrideEnded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermPricingOverrideEndedEventNotification>((Stripe.Events.V2BillingContractTermPricingOverrideEndedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermPricingOverrideStartedEventNotification)
+                {
+                    this.v2BillingContractTermPricingOverrideStarted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermPricingOverrideStartedEventNotification>((Stripe.Events.V2BillingContractTermPricingOverrideStartedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermRecurringPriceEndedEventNotification)
+                {
+                    this.v2BillingContractTermRecurringPriceEnded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermRecurringPriceEndedEventNotification>((Stripe.Events.V2BillingContractTermRecurringPriceEndedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermRecurringPriceStartedEventNotification)
+                {
+                    this.v2BillingContractTermRecurringPriceStarted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermRecurringPriceStartedEventNotification>((Stripe.Events.V2BillingContractTermRecurringPriceStartedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification)
+                {
+                    this.v2BillingContractTermScheduledFeeServicePeriodEnded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification>((Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification)
+                {
+                    this.v2BillingContractTermScheduledFeeServicePeriodStarted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification>((Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification)
+                {
+                    this.v2BillingContractTermTimeCommitmentEnded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification>((Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification)
+                {
+                    this.v2BillingContractTermTimeCommitmentRenewed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification>((Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification)
+                {
+                    this.v2BillingContractTermTimeCommitmentStarted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification>((Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermUpdatedEventNotification)
+                {
+                    this.v2BillingContractTermUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermUpdatedEventNotification>((Stripe.Events.V2BillingContractTermUpdatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V2CommerceProductCatalogImportsFailedEventNotification)
                 {
                     this.v2CommerceProductCatalogImportsFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CommerceProductCatalogImportsFailedEventNotification>((Stripe.Events.V2CommerceProductCatalogImportsFailedEventNotification)eventNotification, client));
@@ -4006,9 +5934,17 @@ namespace Stripe
                 {
                     this.v2CoreAccountClosed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountClosedEventNotification>((Stripe.Events.V2CoreAccountClosedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V2CoreAccountConnectedEventNotification)
+                {
+                    this.v2CoreAccountConnected.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountConnectedEventNotification>((Stripe.Events.V2CoreAccountConnectedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V2CoreAccountCreatedEventNotification)
                 {
                     this.v2CoreAccountCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountCreatedEventNotification>((Stripe.Events.V2CoreAccountCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2CoreAccountDisconnectedEventNotification)
+                {
+                    this.v2CoreAccountDisconnected.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2CoreAccountDisconnectedEventNotification>((Stripe.Events.V2CoreAccountDisconnectedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V2CoreAccountUpdatedEventNotification)
                 {
@@ -4414,6 +6350,18 @@ namespace Stripe
                 {
                     this.v2MoneyManagementRecipientVerificationUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementRecipientVerificationUpdatedEventNotification>((Stripe.Events.V2MoneyManagementRecipientVerificationUpdatedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V2MoneyManagementSpendingMandateCanceledEventNotification)
+                {
+                    this.v2MoneyManagementSpendingMandateCanceled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementSpendingMandateCanceledEventNotification>((Stripe.Events.V2MoneyManagementSpendingMandateCanceledEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2MoneyManagementSpendingMandateCreatedEventNotification)
+                {
+                    this.v2MoneyManagementSpendingMandateCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementSpendingMandateCreatedEventNotification>((Stripe.Events.V2MoneyManagementSpendingMandateCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2MoneyManagementSpendingMandateUpdatedEventNotification)
+                {
+                    this.v2MoneyManagementSpendingMandateUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementSpendingMandateUpdatedEventNotification>((Stripe.Events.V2MoneyManagementSpendingMandateUpdatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V2MoneyManagementTransactionCreatedEventNotification)
                 {
                     this.v2MoneyManagementTransactionCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2MoneyManagementTransactionCreatedEventNotification>((Stripe.Events.V2MoneyManagementTransactionCreatedEventNotification)eventNotification, client));
@@ -4437,6 +6385,38 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V2OrchestratedCommerceAgreementTerminatedEventNotification)
                 {
                     this.v2OrchestratedCommerceAgreementTerminated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2OrchestratedCommerceAgreementTerminatedEventNotification>((Stripe.Events.V2OrchestratedCommerceAgreementTerminatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2PaymentsOffSessionPaymentAttemptFailedEventNotification)
+                {
+                    this.v2PaymentsOffSessionPaymentAttemptFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentAttemptFailedEventNotification>((Stripe.Events.V2PaymentsOffSessionPaymentAttemptFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2PaymentsOffSessionPaymentAttemptStartedEventNotification)
+                {
+                    this.v2PaymentsOffSessionPaymentAttemptStarted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentAttemptStartedEventNotification>((Stripe.Events.V2PaymentsOffSessionPaymentAttemptStartedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2PaymentsOffSessionPaymentCanceledEventNotification)
+                {
+                    this.v2PaymentsOffSessionPaymentCanceled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentCanceledEventNotification>((Stripe.Events.V2PaymentsOffSessionPaymentCanceledEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2PaymentsOffSessionPaymentCreatedEventNotification)
+                {
+                    this.v2PaymentsOffSessionPaymentCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentCreatedEventNotification>((Stripe.Events.V2PaymentsOffSessionPaymentCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2PaymentsOffSessionPaymentFailedEventNotification)
+                {
+                    this.v2PaymentsOffSessionPaymentFailed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentFailedEventNotification>((Stripe.Events.V2PaymentsOffSessionPaymentFailedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2PaymentsOffSessionPaymentPausedEventNotification)
+                {
+                    this.v2PaymentsOffSessionPaymentPaused.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentPausedEventNotification>((Stripe.Events.V2PaymentsOffSessionPaymentPausedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2PaymentsOffSessionPaymentResumedEventNotification)
+                {
+                    this.v2PaymentsOffSessionPaymentResumed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentResumedEventNotification>((Stripe.Events.V2PaymentsOffSessionPaymentResumedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2PaymentsOffSessionPaymentSucceededEventNotification)
+                {
+                    this.v2PaymentsOffSessionPaymentSucceeded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2PaymentsOffSessionPaymentSucceededEventNotification>((Stripe.Events.V2PaymentsOffSessionPaymentSucceededEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V2SignalsAccountEvaluationCompleteEventNotification)
                 {

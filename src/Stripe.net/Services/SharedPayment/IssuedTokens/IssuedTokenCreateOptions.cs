@@ -25,7 +25,11 @@ namespace Stripe.SharedPayment
         public string ReturnUrl { get; set; }
 
         /// <summary>
-        /// Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+        /// {% if $features.spt_issuer_scoped_creation_lifecycle %} The recipient of the
+        /// SharedPaymentIssuedToken. Omit this parameter or set
+        /// <c>seller_details.network_business_profile</c> to your account's own business profile to
+        /// create a token that you resolve yourself. {% else /%} Seller details of the
+        /// SharedPaymentIssuedToken, including network_id and external_id. {% /if %}.
         /// </summary>
         [JsonProperty("seller_details")]
         [STJS.JsonPropertyName("seller_details")]

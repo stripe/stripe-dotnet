@@ -9,6 +9,13 @@ namespace Stripe.BillingPortal
     public class ConfigurationFeaturesOptions : INestedOptions
     {
         /// <summary>
+        /// Information about binding new portal sessions to their first browser.
+        /// </summary>
+        [JsonProperty("browser_binding")]
+        [STJS.JsonPropertyName("browser_binding")]
+        public ConfigurationFeaturesBrowserBindingOptions BrowserBinding { get; set; }
+
+        /// <summary>
         /// Information about updating the customer details in the portal.
         /// </summary>
         [JsonProperty("customer_update")]

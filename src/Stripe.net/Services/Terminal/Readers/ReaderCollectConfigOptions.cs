@@ -35,6 +35,13 @@ namespace Stripe.Terminal
         public bool? SkipTipping { get; set; }
 
         /// <summary>
+        /// Surcharge notice that will be displayed to the customer on the reader screen.
+        /// </summary>
+        [JsonProperty("surcharge_notice")]
+        [STJS.JsonPropertyName("surcharge_notice")]
+        public string SurchargeNotice { get; set; }
+
+        /// <summary>
         /// Tipping configuration for this transaction.
         /// </summary>
         [JsonProperty("tipping")]

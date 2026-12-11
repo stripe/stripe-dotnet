@@ -88,7 +88,7 @@ namespace Stripe.Treasury
         ///
         /// Simulate OutboundPayment state changes with the
         /// <c>/v1/test_helpers/treasury/outbound_payments</c> endpoints. These methods can only be
-        /// called on test mode objects.
+        /// called on objects in a sandbox.
         ///
         /// Related guide: <a
         /// href="https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments">Moving
@@ -116,7 +116,7 @@ namespace Stripe.Treasury
         ///
         /// Simulate OutboundTransfer state changes with the
         /// <c>/v1/test_helpers/treasury/outbound_transfers</c> endpoints. These methods can only be
-        /// called on test mode objects.
+        /// called on objects in a sandbox.
         ///
         /// Related guide: <a
         /// href="https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers">Moving

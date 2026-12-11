@@ -33,8 +33,10 @@ namespace Stripe
         public PaymentIntentPaymentMethodOptionsCardMandateOptions MandateOptions { get; set; }
 
         /// <summary>
-        /// Selected network to process this payment intent on. Depends on the available networks of
-        /// the card attached to the payment intent. Can be only set confirm-time.
+        /// Requested network to process this payment intent on. Depends on the available networks
+        /// of the card attached to the payment intent. Can only be set at confirm-time. Adhered on
+        /// a best-effort basis and doesn’t guarantee that the payment will process on the requested
+        /// network.
         /// One of: <c>amex</c>, <c>cartes_bancaires</c>, <c>diners</c>, <c>discover</c>,
         /// <c>eftpos_au</c>, <c>girocard</c>, <c>interac</c>, <c>jcb</c>, <c>link</c>,
         /// <c>mastercard</c>, <c>unionpay</c>, <c>unknown</c>, or <c>visa</c>.
@@ -44,6 +46,10 @@ namespace Stripe
         [JsonProperty("network")]
         [STJS.JsonPropertyName("network")]
         public string Network { get; set; }
+
+        [JsonProperty("payment_details")]
+        [STJS.JsonPropertyName("payment_details")]
+        public PaymentIntentPaymentMethodOptionsCardPaymentDetails PaymentDetails { get; set; }
 
         /// <summary>
         /// Request ability to <a

@@ -1,0 +1,29 @@
+// File generated from our OpenAPI spec
+namespace Stripe
+{
+    using Newtonsoft.Json;
+    using Stripe.Infrastructure;
+    using STJS = System.Text.Json.Serialization;
+
+    [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
+    public class PaymentIntentPaymentDetailsMoneyServices : StripeEntity<PaymentIntentPaymentDetailsMoneyServices>
+    {
+        [JsonProperty("account_funding")]
+        [STJS.JsonPropertyName("account_funding")]
+        public PaymentIntentPaymentDetailsMoneyServicesAccountFunding AccountFunding { get; set; }
+
+        [JsonProperty("beneficiary_details")]
+        [STJS.JsonPropertyName("beneficiary_details")]
+        public PaymentIntentPaymentDetailsMoneyServicesBeneficiaryDetails BeneficiaryDetails { get; set; }
+
+        /// <summary>
+        /// The type of money services transaction.
+        /// One of: <c>account_funding</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
+        /// </summary>
+        [JsonProperty("transaction_type")]
+        [STJS.JsonPropertyName("transaction_type")]
+        public string TransactionType { get; set; }
+    }
+}

@@ -24,7 +24,7 @@ namespace Stripe
 
         /// <summary>
         /// The transaction type for which the FX Quote will be used.
-        /// One of: <c>payment</c>, or <c>transfer</c>.
+        /// One of: <c>currency_conversion</c>, <c>payment</c>, or <c>transfer</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

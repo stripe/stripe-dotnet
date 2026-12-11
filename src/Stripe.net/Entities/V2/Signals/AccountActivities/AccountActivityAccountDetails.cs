@@ -23,7 +23,7 @@ namespace Stripe.V2.Signals
         public string Customer { get; set; }
 
         /// <summary>
-        /// Inline account data to evaluate without creating a v2 account.
+        /// Inline account data for the activity.
         /// </summary>
         [JsonProperty("data")]
         [STJS.JsonPropertyName("data")]

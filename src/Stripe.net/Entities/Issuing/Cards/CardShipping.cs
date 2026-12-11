@@ -30,7 +30,8 @@ namespace Stripe.Issuing
 
         /// <summary>
         /// The delivery company that shipped a card.
-        /// One of: <c>correos</c>, <c>dhl</c>, <c>fedex</c>, <c>royal_mail</c>, or <c>usps</c>.
+        /// One of: <c>australia_post</c>, <c>correos</c>, <c>dhl</c>, <c>fedex</c>,
+        /// <c>royal_mail</c>, or <c>usps</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -83,9 +84,9 @@ namespace Stripe.Issuing
 
         /// <summary>
         /// Whether a signature is required for card delivery. This feature is only supported for US
-        /// users. Standard shipping service does not support signature on delivery. The default
-        /// value for standard shipping service is false and for express and priority services is
-        /// true.
+        /// users. Standard shipping service does not support signature on delivery. Defaults to
+        /// <c>false</c> for <c>standard</c>, <c>express</c>, and <c>priority</c> shipping; set it
+        /// to <c>true</c> to require a signature for <c>express</c> or <c>priority</c> shipments.
         /// </summary>
         [JsonProperty("require_signature")]
         [STJS.JsonPropertyName("require_signature")]

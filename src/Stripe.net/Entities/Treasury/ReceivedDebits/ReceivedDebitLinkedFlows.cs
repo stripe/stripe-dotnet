@@ -33,7 +33,7 @@ namespace Stripe.Treasury
 
         /// <summary>
         /// Set if the ReceivedDebit is also viewable as an <a
-        /// href="https://docs.stripe.com/api#issuing_disputes">Issuing Dispute</a> object.
+        /// href="https://docs.stripe.com/api#issuing_transactions">Issuing Transaction</a> object.
         /// </summary>
         [JsonProperty("issuing_transaction")]
         [STJS.JsonPropertyName("issuing_transaction")]

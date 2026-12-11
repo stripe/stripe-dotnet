@@ -535,7 +535,7 @@ namespace Stripe.TestHelpers
         /// <c>qris</c>, <c>rechnung</c>, <c>revolut_pay</c>, <c>samsung_pay</c>, <c>satispay</c>,
         /// <c>scalapay</c>, <c>sepa_debit</c>, <c>sequra</c>, <c>shopeepay</c>, <c>sofort</c>,
         /// <c>stripe_balance</c>, <c>sunbit</c>, <c>swish</c>, <c>twint</c>, <c>upi</c>,
-        /// <c>us_bank_account</c>, <c>wechat_pay</c>, <c>wero</c>, or <c>zip</c>.
+        /// <c>us_bank_account</c>, <c>vipps</c>, <c>wechat_pay</c>, <c>wero</c>, or <c>zip</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -558,6 +558,14 @@ namespace Stripe.TestHelpers
         [JsonProperty("us_bank_account")]
         [STJS.JsonPropertyName("us_bank_account")]
         public ConfirmationTokenPaymentMethodDataUsBankAccountOptions UsBankAccount { get; set; }
+
+        /// <summary>
+        /// If this is a <c>vipps</c> PaymentMethod, this hash contains details about the Vipps
+        /// payment method.
+        /// </summary>
+        [JsonProperty("vipps")]
+        [STJS.JsonPropertyName("vipps")]
+        public ConfirmationTokenPaymentMethodDataVippsOptions Vipps { get; set; }
 
         /// <summary>
         /// If this is an <c>wechat_pay</c> PaymentMethod, this hash contains details about the

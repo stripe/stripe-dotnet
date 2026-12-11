@@ -94,8 +94,16 @@ namespace Stripe
                     ret = Stripe.V2.FinancialAccountNotOpenException.Parse(httpStatusCode, body);
                     break;
 
+                case "fx_quote_expired":
+                    ret = Stripe.V2.FxQuoteExpiredException.Parse(httpStatusCode, body);
+                    break;
+
                 case "fx_quote_needs_refresh":
                     ret = Stripe.V2.FxQuoteNeedsRefreshException.Parse(httpStatusCode, body);
+                    break;
+
+                case "inactive_api_operation_confirmation_required":
+                    ret = Stripe.V2.InactiveApiOperationConfirmationRequiredException.Parse(httpStatusCode, body);
                     break;
 
                 case "insufficient_funds":

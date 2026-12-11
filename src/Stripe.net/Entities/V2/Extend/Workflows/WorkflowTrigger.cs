@@ -9,7 +9,11 @@ namespace Stripe.V2.Extend
     public class WorkflowTrigger : StripeEntity<WorkflowTrigger>
     {
         /// <summary>
-        /// The Workflow can be launched when Stripe emits a certain event.
+        /// The Workflow can be launched when Stripe emits a certain event. The trigger payload is a
+        /// snapshot of the event's object when the Workflow fired. To use the object's current
+        /// state, such as after a wait step, or an object referenced only by ID, add an api step
+        /// that retrieves it (for example, <c>stripe.v1.customers.retrieve</c>) and read that
+        /// step's output.
         /// </summary>
         [JsonProperty("event_trigger")]
         [STJS.JsonPropertyName("event_trigger")]

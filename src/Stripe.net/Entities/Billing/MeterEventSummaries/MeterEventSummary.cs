@@ -33,7 +33,7 @@ namespace Stripe.Billing
 
         /// <summary>
         /// Aggregated value of all the events within <c>start_time</c> (inclusive) and
-        /// <c>end_time</c> (inclusive). The aggregation strategy is defined on meter via
+        /// <c>end_time</c> (exclusive). The aggregation strategy is defined on meter via
         /// <c>default_aggregation</c>.
         /// </summary>
         [JsonProperty("aggregated_value")]
@@ -51,8 +51,8 @@ namespace Stripe.Billing
         public DateTime EndTime { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

@@ -207,6 +207,10 @@ namespace Stripe
                 { "tax_rate", typeof(TaxRate) },
                 { "terminal.configuration", typeof(Terminal.Configuration) },
                 { "terminal.connection_token", typeof(Terminal.ConnectionToken) },
+                { "terminal.deploy_plan", typeof(Terminal.DeployPlan) },
+                { "terminal.device_asset", typeof(Terminal.DeviceAsset) },
+                { "terminal.device_asset_version", typeof(Terminal.DeviceAssetVersion) },
+                { "terminal.device_deploy_group", typeof(Terminal.DeviceDeployGroup) },
                 { "terminal.location", typeof(Terminal.Location) },
                 { "terminal.onboarding_link", typeof(Terminal.OnboardingLink) },
                 { "terminal.reader", typeof(Terminal.Reader) },
@@ -240,17 +244,15 @@ namespace Stripe
             new Dictionary<string, Type>
             {
                 // V2ObjectsToTypes: The beginning of the section generated from our OpenAPI spec
-                { "v2.billing.bill_setting", typeof(V2.Billing.BillSetting) },
-                { "v2.billing.bill_setting_version", typeof(V2.Billing.BillSettingVersion) },
-                { "v2.billing.collection_setting", typeof(V2.Billing.CollectionSetting) },
+                { "v2.billing.contract", typeof(V2.Billing.Contract) },
+                { "v2.billing.contract_term", typeof(V2.Billing.ContractTerm) },
                 {
-                    "v2.billing.collection_setting_version", typeof(
-                    V2.Billing.CollectionSettingVersion)
+                    "v2.billing.contract_term_quantity_change", typeof(
+                    V2.Billing.ContractTermQuantityChange)
                 },
                 { "v2.billing.meter_event", typeof(V2.Billing.MeterEvent) },
                 { "v2.billing.meter_event_adjustment", typeof(V2.Billing.MeterEventAdjustment) },
                 { "v2.billing.meter_event_session", typeof(V2.Billing.MeterEventSession) },
-                { "v2.billing.profile", typeof(V2.Billing.Profile) },
                 {
                     "v2.commerce.product_catalog_import", typeof(
                     V2.Commerce.ProductCatalogImport)
@@ -277,6 +279,10 @@ namespace Stripe
                 { "v2.iam.activity_log", typeof(V2.Iam.ActivityLog) },
                 { "v2.money_management.adjustment", typeof(V2.MoneyManagement.Adjustment) },
                 {
+                    "v2.money_management.currency_conversion", typeof(
+                    V2.MoneyManagement.CurrencyConversion)
+                },
+                {
                     "v2.money_management.financial_account", typeof(
                     V2.MoneyManagement.FinancialAccount)
                 },
@@ -287,6 +293,10 @@ namespace Stripe
                 {
                     "v2.money_management.financial_address_credit_simulation", typeof(
                     V2.MoneyManagement.FinancialAddressCreditSimulation)
+                },
+                {
+                    "v2.money_management.financial_address_debit_simulation", typeof(
+                    V2.MoneyManagement.FinancialAddressDebitSimulation)
                 },
                 {
                     "v2.money_management.financial_address_generated_microdeposits", typeof(
@@ -330,6 +340,10 @@ namespace Stripe
                     "v2.money_management.recipient_verification", typeof(
                     V2.MoneyManagement.RecipientVerification)
                 },
+                {
+                    "v2.money_management.spending_mandate", typeof(
+                    V2.MoneyManagement.SpendingMandate)
+                },
                 { "v2.money_management.transaction", typeof(V2.MoneyManagement.Transaction) },
                 {
                     "v2.money_management.transaction_entry", typeof(
@@ -340,6 +354,7 @@ namespace Stripe
                     "v2.orchestrated_commerce.agreement", typeof(
                     V2.OrchestratedCommerce.Agreement)
                 },
+                { "v2.payments.off_session_payment", typeof(V2.Payments.OffSessionPayment) },
                 { "v2.signals.account_activity", typeof(V2.Signals.AccountActivity) },
                 { "v2.signals.account_evaluation", typeof(V2.Signals.AccountEvaluation) },
                 { "v2.signals.account_signal", typeof(V2.Signals.AccountSignal) },
@@ -360,16 +375,56 @@ namespace Stripe
                     Events.V1AccountApplicationDeauthorizedEvent)
                 },
                 {
+                    "v1.account.business_type_changed", typeof(
+                    Events.V1AccountBusinessTypeChangedEvent)
+                },
+                {
+                    "v1.account.details_submitted", typeof(
+                    Events.V1AccountDetailsSubmittedEvent)
+                },
+                {
                     "v1.account.external_account.created", typeof(
                     Events.V1AccountExternalAccountCreatedEvent)
+                },
+                {
+                    "v1.account.external_account.default_for_currency_changed", typeof(
+                    Events.V1AccountExternalAccountDefaultForCurrencyChangedEvent)
                 },
                 {
                     "v1.account.external_account.deleted", typeof(
                     Events.V1AccountExternalAccountDeletedEvent)
                 },
                 {
+                    "v1.account.external_account.errored", typeof(
+                    Events.V1AccountExternalAccountErroredEvent)
+                },
+                {
+                    "v1.account.external_account.payout_method_added", typeof(
+                    Events.V1AccountExternalAccountPayoutMethodAddedEvent)
+                },
+                {
+                    "v1.account.external_account.payout_method_removed", typeof(
+                    Events.V1AccountExternalAccountPayoutMethodRemovedEvent)
+                },
+                {
+                    "v1.account.external_account.tokenized_account_number_deactivated", typeof(
+                    Events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent)
+                },
+                {
                     "v1.account.external_account.updated", typeof(
                     Events.V1AccountExternalAccountUpdatedEvent)
+                },
+                {
+                    "v1.account.external_account.verification_failed", typeof(
+                    Events.V1AccountExternalAccountVerificationFailedEvent)
+                },
+                {
+                    "v1.account.requirements_changed", typeof(
+                    Events.V1AccountRequirementsChangedEvent)
+                },
+                {
+                    "v1.account.tos_acceptance_changed", typeof(
+                    Events.V1AccountTosAcceptanceChangedEvent)
                 },
                 { "v1.account.updated", typeof(Events.V1AccountUpdatedEvent) },
                 { "v1.application_fee.created", typeof(Events.V1ApplicationFeeCreatedEvent) },
@@ -378,6 +433,9 @@ namespace Stripe
                     Events.V1ApplicationFeeRefundUpdatedEvent)
                 },
                 { "v1.application_fee.refunded", typeof(Events.V1ApplicationFeeRefundedEvent) },
+                { "v1.apps.install.created", typeof(Events.V1AppsInstallCreatedEvent) },
+                { "v1.apps.install.deleted", typeof(Events.V1AppsInstallDeletedEvent) },
+                { "v1.apps.install.updated", typeof(Events.V1AppsInstallUpdatedEvent) },
                 { "v1.balance.available", typeof(Events.V1BalanceAvailableEvent) },
                 { "v1.balance_settings.updated", typeof(Events.V1BalanceSettingsUpdatedEvent) },
                 { "v1.billing.alert.triggered", typeof(Events.V1BillingAlertTriggeredEvent) },
@@ -390,8 +448,16 @@ namespace Stripe
                     Events.V1BillingCreditGrantCreatedEvent)
                 },
                 {
+                    "v1.billing.credit_grant.expires_at_changed", typeof(
+                    Events.V1BillingCreditGrantExpiresAtChangedEvent)
+                },
+                {
                     "v1.billing.credit_grant.updated", typeof(
                     Events.V1BillingCreditGrantUpdatedEvent)
+                },
+                {
+                    "v1.billing.credit_grant.voided", typeof(
+                    Events.V1BillingCreditGrantVoidedEvent)
                 },
                 { "v1.billing.meter.created", typeof(Events.V1BillingMeterCreatedEvent) },
                 {
@@ -416,6 +482,18 @@ namespace Stripe
                     Events.V1BillingPortalConfigurationCreatedEvent)
                 },
                 {
+                    "v1.billing_portal.configuration.deactivated", typeof(
+                    Events.V1BillingPortalConfigurationDeactivatedEvent)
+                },
+                {
+                    "v1.billing_portal.configuration.features_changed", typeof(
+                    Events.V1BillingPortalConfigurationFeaturesChangedEvent)
+                },
+                {
+                    "v1.billing_portal.configuration.reactivated", typeof(
+                    Events.V1BillingPortalConfigurationReactivatedEvent)
+                },
+                {
                     "v1.billing_portal.configuration.updated", typeof(
                     Events.V1BillingPortalConfigurationUpdatedEvent)
                 },
@@ -423,14 +501,41 @@ namespace Stripe
                     "v1.billing_portal.session.created", typeof(
                     Events.V1BillingPortalSessionCreatedEvent)
                 },
+                { "v1.capability.active", typeof(Events.V1CapabilityActiveEvent) },
+                { "v1.capability.inactive", typeof(Events.V1CapabilityInactiveEvent) },
+                {
+                    "v1.capability.requirements_changed", typeof(
+                    Events.V1CapabilityRequirementsChangedEvent)
+                },
+                { "v1.capability.unrequested", typeof(Events.V1CapabilityUnrequestedEvent) },
                 { "v1.capability.updated", typeof(Events.V1CapabilityUpdatedEvent) },
                 {
                     "v1.cash_balance.funds_available", typeof(
                     Events.V1CashBalanceFundsAvailableEvent)
                 },
+                {
+                    "v1.charge.balance_transaction_created", typeof(
+                    Events.V1ChargeBalanceTransactionCreatedEvent)
+                },
                 { "v1.charge.captured", typeof(Events.V1ChargeCapturedEvent) },
+                {
+                    "v1.charge.dispute.appeal_needs_response", typeof(
+                    Events.V1ChargeDisputeAppealNeedsResponseEvent)
+                },
+                {
+                    "v1.charge.dispute.appeal_under_review", typeof(
+                    Events.V1ChargeDisputeAppealUnderReviewEvent)
+                },
                 { "v1.charge.dispute.closed", typeof(Events.V1ChargeDisputeClosedEvent) },
                 { "v1.charge.dispute.created", typeof(Events.V1ChargeDisputeCreatedEvent) },
+                {
+                    "v1.charge.dispute.enhanced_eligibility_changed", typeof(
+                    Events.V1ChargeDisputeEnhancedEligibilityChangedEvent)
+                },
+                {
+                    "v1.charge.dispute.evidence_due_by_changed", typeof(
+                    Events.V1ChargeDisputeEvidenceDueByChangedEvent)
+                },
                 {
                     "v1.charge.dispute.funds_reinstated", typeof(
                     Events.V1ChargeDisputeFundsReinstatedEvent)
@@ -439,10 +544,58 @@ namespace Stripe
                     "v1.charge.dispute.funds_withdrawn", typeof(
                     Events.V1ChargeDisputeFundsWithdrawnEvent)
                 },
+                { "v1.charge.dispute.lost", typeof(Events.V1ChargeDisputeLostEvent) },
+                {
+                    "v1.charge.dispute.needs_response", typeof(
+                    Events.V1ChargeDisputeNeedsResponseEvent)
+                },
+                { "v1.charge.dispute.prevented", typeof(Events.V1ChargeDisputePreventedEvent) },
+                {
+                    "v1.charge.dispute.smart_disputes_available", typeof(
+                    Events.V1ChargeDisputeSmartDisputesAvailableEvent)
+                },
+                {
+                    "v1.charge.dispute.smart_disputes_requires_evidence", typeof(
+                    Events.V1ChargeDisputeSmartDisputesRequiresEvidenceEvent)
+                },
+                {
+                    "v1.charge.dispute.smart_disputes_unavailable", typeof(
+                    Events.V1ChargeDisputeSmartDisputesUnavailableEvent)
+                },
+                {
+                    "v1.charge.dispute.under_review", typeof(
+                    Events.V1ChargeDisputeUnderReviewEvent)
+                },
                 { "v1.charge.dispute.updated", typeof(Events.V1ChargeDisputeUpdatedEvent) },
+                {
+                    "v1.charge.dispute.warning_closed", typeof(
+                    Events.V1ChargeDisputeWarningClosedEvent)
+                },
+                {
+                    "v1.charge.dispute.warning_needs_response", typeof(
+                    Events.V1ChargeDisputeWarningNeedsResponseEvent)
+                },
+                {
+                    "v1.charge.dispute.warning_under_review", typeof(
+                    Events.V1ChargeDisputeWarningUnderReviewEvent)
+                },
+                { "v1.charge.dispute.won", typeof(Events.V1ChargeDisputeWonEvent) },
+                { "v1.charge.disputed", typeof(Events.V1ChargeDisputedEvent) },
                 { "v1.charge.expired", typeof(Events.V1ChargeExpiredEvent) },
                 { "v1.charge.failed", typeof(Events.V1ChargeFailedEvent) },
+                {
+                    "v1.charge.fraud_details_updated", typeof(
+                    Events.V1ChargeFraudDetailsUpdatedEvent)
+                },
                 { "v1.charge.pending", typeof(Events.V1ChargePendingEvent) },
+                {
+                    "v1.charge.reauthorization_failed", typeof(
+                    Events.V1ChargeReauthorizationFailedEvent)
+                },
+                {
+                    "v1.charge.reauthorization_succeeded", typeof(
+                    Events.V1ChargeReauthorizationSucceededEvent)
+                },
                 { "v1.charge.refund.updated", typeof(Events.V1ChargeRefundUpdatedEvent) },
                 { "v1.charge.refunded", typeof(Events.V1ChargeRefundedEvent) },
                 { "v1.charge.succeeded", typeof(Events.V1ChargeSucceededEvent) },
@@ -459,6 +612,7 @@ namespace Stripe
                     "v1.checkout.session.completed", typeof(
                     Events.V1CheckoutSessionCompletedEvent)
                 },
+                { "v1.checkout.session.created", typeof(Events.V1CheckoutSessionCreatedEvent) },
                 { "v1.checkout.session.expired", typeof(Events.V1CheckoutSessionExpiredEvent) },
                 { "v1.climate.order.canceled", typeof(Events.V1ClimateOrderCanceledEvent) },
                 { "v1.climate.order.created", typeof(Events.V1ClimateOrderCreatedEvent) },
@@ -479,8 +633,14 @@ namespace Stripe
                 { "v1.credit_note.created", typeof(Events.V1CreditNoteCreatedEvent) },
                 { "v1.credit_note.updated", typeof(Events.V1CreditNoteUpdatedEvent) },
                 { "v1.credit_note.voided", typeof(Events.V1CreditNoteVoidedEvent) },
+                { "v1.customer.address_changed", typeof(Events.V1CustomerAddressChangedEvent) },
                 { "v1.customer.created", typeof(Events.V1CustomerCreatedEvent) },
+                {
+                    "v1.customer.default_source_changed", typeof(
+                    Events.V1CustomerDefaultSourceChangedEvent)
+                },
                 { "v1.customer.deleted", typeof(Events.V1CustomerDeletedEvent) },
+                { "v1.customer.delinquent", typeof(Events.V1CustomerDelinquentEvent) },
                 {
                     "v1.customer.discount.created", typeof(
                     Events.V1CustomerDiscountCreatedEvent)
@@ -497,6 +657,36 @@ namespace Stripe
                     "v1.customer.discount.updated", typeof(
                     Events.V1CustomerDiscountUpdatedEvent)
                 },
+                {
+                    "v1.customer.invoice_settings_changed", typeof(
+                    Events.V1CustomerInvoiceSettingsChangedEvent)
+                },
+                {
+                    "v1.customer.no_longer_delinquent", typeof(
+                    Events.V1CustomerNoLongerDelinquentEvent)
+                },
+                {
+                    "v1.customer.no_longer_tax_exempt", typeof(
+                    Events.V1CustomerNoLongerTaxExemptEvent)
+                },
+                { "v1.customer.source.errored", typeof(Events.V1CustomerSourceErroredEvent) },
+                {
+                    "v1.customer.source.expiration_changed", typeof(
+                    Events.V1CustomerSourceExpirationChangedEvent)
+                },
+                {
+                    "v1.customer.source.tokenized_account_number_deactivated", typeof(
+                    Events.V1CustomerSourceTokenizedAccountNumberDeactivatedEvent)
+                },
+                {
+                    "v1.customer.source.validated", typeof(
+                    Events.V1CustomerSourceValidatedEvent)
+                },
+                {
+                    "v1.customer.source.verification_failed", typeof(
+                    Events.V1CustomerSourceVerificationFailedEvent)
+                },
+                { "v1.customer.source.verified", typeof(Events.V1CustomerSourceVerifiedEvent) },
                 {
                     "v1.customer.subscription.active", typeof(
                     Events.V1CustomerSubscriptionActiveEvent)
@@ -566,6 +756,10 @@ namespace Stripe
                     Events.V1CustomerSubscriptionResumedEvent)
                 },
                 {
+                    "v1.customer.subscription.trial_end_changed", typeof(
+                    Events.V1CustomerSubscriptionTrialEndChangedEvent)
+                },
+                {
                     "v1.customer.subscription.trial_will_end", typeof(
                     Events.V1CustomerSubscriptionTrialWillEndEvent)
                 },
@@ -581,9 +775,23 @@ namespace Stripe
                     "v1.customer.subscription.updated", typeof(
                     Events.V1CustomerSubscriptionUpdatedEvent)
                 },
+                { "v1.customer.tax_exempt", typeof(Events.V1CustomerTaxExemptEvent) },
+                {
+                    "v1.customer.tax_exempt_reverse", typeof(
+                    Events.V1CustomerTaxExemptReverseEvent)
+                },
                 { "v1.customer.tax_id.created", typeof(Events.V1CustomerTaxIdCreatedEvent) },
                 { "v1.customer.tax_id.deleted", typeof(Events.V1CustomerTaxIdDeletedEvent) },
+                {
+                    "v1.customer.tax_id.unavailable", typeof(
+                    Events.V1CustomerTaxIdUnavailableEvent)
+                },
+                {
+                    "v1.customer.tax_id.unverified", typeof(
+                    Events.V1CustomerTaxIdUnverifiedEvent)
+                },
                 { "v1.customer.tax_id.updated", typeof(Events.V1CustomerTaxIdUpdatedEvent) },
+                { "v1.customer.tax_id.verified", typeof(Events.V1CustomerTaxIdVerifiedEvent) },
                 { "v1.customer.updated", typeof(Events.V1CustomerUpdatedEvent) },
                 {
                     "v1.customer_cash_balance_transaction.created", typeof(
@@ -776,22 +984,91 @@ namespace Stripe
                     Events.V1InvoiceitemDiscountRemovedEvent)
                 },
                 {
+                    "v1.issuing_authorization.closed", typeof(
+                    Events.V1IssuingAuthorizationClosedEvent)
+                },
+                {
                     "v1.issuing_authorization.created", typeof(
                     Events.V1IssuingAuthorizationCreatedEvent)
                 },
                 {
-                    "v1.issuing_authorization.request", typeof(
-                    Events.V1IssuingAuthorizationRequestEvent)
+                    "v1.issuing_authorization.expired", typeof(
+                    Events.V1IssuingAuthorizationExpiredEvent)
+                },
+                {
+                    "v1.issuing_authorization.reversed", typeof(
+                    Events.V1IssuingAuthorizationReversedEvent)
                 },
                 {
                     "v1.issuing_authorization.updated", typeof(
                     Events.V1IssuingAuthorizationUpdatedEvent)
                 },
+                { "v1.issuing_card.activated", typeof(Events.V1IssuingCardActivatedEvent) },
+                { "v1.issuing_card.canceled", typeof(Events.V1IssuingCardCanceledEvent) },
+                {
+                    "v1.issuing_card.card_delivered", typeof(
+                    Events.V1IssuingCardCardDeliveredEvent)
+                },
+                {
+                    "v1.issuing_card.card_delivery_failed", typeof(
+                    Events.V1IssuingCardCardDeliveryFailedEvent)
+                },
+                {
+                    "v1.issuing_card.card_returned", typeof(
+                    Events.V1IssuingCardCardReturnedEvent)
+                },
+                { "v1.issuing_card.card_shipped", typeof(Events.V1IssuingCardCardShippedEvent) },
                 { "v1.issuing_card.created", typeof(Events.V1IssuingCardCreatedEvent) },
+                { "v1.issuing_card.deactivated", typeof(Events.V1IssuingCardDeactivatedEvent) },
+                {
+                    "v1.issuing_card.offline_pin_active", typeof(
+                    Events.V1IssuingCardOfflinePinActiveEvent)
+                },
+                {
+                    "v1.issuing_card.offline_pin_blocked", typeof(
+                    Events.V1IssuingCardOfflinePinBlockedEvent)
+                },
+                {
+                    "v1.issuing_card.offline_pin_updating", typeof(
+                    Events.V1IssuingCardOfflinePinUpdatingEvent)
+                },
+                {
+                    "v1.issuing_card.online_pin_active", typeof(
+                    Events.V1IssuingCardOnlinePinActiveEvent)
+                },
+                {
+                    "v1.issuing_card.online_pin_blocked", typeof(
+                    Events.V1IssuingCardOnlinePinBlockedEvent)
+                },
+                { "v1.issuing_card.replaced", typeof(Events.V1IssuingCardReplacedEvent) },
                 { "v1.issuing_card.updated", typeof(Events.V1IssuingCardUpdatedEvent) },
+                {
+                    "v1.issuing_cardholder.activated", typeof(
+                    Events.V1IssuingCardholderActivatedEvent)
+                },
+                {
+                    "v1.issuing_cardholder.billing_address_changed", typeof(
+                    Events.V1IssuingCardholderBillingAddressChangedEvent)
+                },
+                {
+                    "v1.issuing_cardholder.blocked", typeof(
+                    Events.V1IssuingCardholderBlockedEvent)
+                },
                 {
                     "v1.issuing_cardholder.created", typeof(
                     Events.V1IssuingCardholderCreatedEvent)
+                },
+                {
+                    "v1.issuing_cardholder.deactivated", typeof(
+                    Events.V1IssuingCardholderDeactivatedEvent)
+                },
+                {
+                    "v1.issuing_cardholder.requirements_changed", typeof(
+                    Events.V1IssuingCardholderRequirementsChangedEvent)
+                },
+                {
+                    "v1.issuing_cardholder.spending_controls_changed", typeof(
+                    Events.V1IssuingCardholderSpendingControlsChangedEvent)
                 },
                 {
                     "v1.issuing_cardholder.updated", typeof(
@@ -799,6 +1076,7 @@ namespace Stripe
                 },
                 { "v1.issuing_dispute.closed", typeof(Events.V1IssuingDisputeClosedEvent) },
                 { "v1.issuing_dispute.created", typeof(Events.V1IssuingDisputeCreatedEvent) },
+                { "v1.issuing_dispute.expired", typeof(Events.V1IssuingDisputeExpiredEvent) },
                 {
                     "v1.issuing_dispute.funds_reinstated", typeof(
                     Events.V1IssuingDisputeFundsReinstatedEvent)
@@ -807,14 +1085,20 @@ namespace Stripe
                     "v1.issuing_dispute.funds_rescinded", typeof(
                     Events.V1IssuingDisputeFundsRescindedEvent)
                 },
+                { "v1.issuing_dispute.lost", typeof(Events.V1IssuingDisputeLostEvent) },
                 {
                     "v1.issuing_dispute.submitted", typeof(
                     Events.V1IssuingDisputeSubmittedEvent)
                 },
                 { "v1.issuing_dispute.updated", typeof(Events.V1IssuingDisputeUpdatedEvent) },
+                { "v1.issuing_dispute.won", typeof(Events.V1IssuingDisputeWonEvent) },
                 {
                     "v1.issuing_personalization_design.activated", typeof(
                     Events.V1IssuingPersonalizationDesignActivatedEvent)
+                },
+                {
+                    "v1.issuing_personalization_design.created", typeof(
+                    Events.V1IssuingPersonalizationDesignCreatedEvent)
                 },
                 {
                     "v1.issuing_personalization_design.deactivated", typeof(
@@ -828,11 +1112,19 @@ namespace Stripe
                     "v1.issuing_personalization_design.updated", typeof(
                     Events.V1IssuingPersonalizationDesignUpdatedEvent)
                 },
+                { "v1.issuing_token.activated", typeof(Events.V1IssuingTokenActivatedEvent) },
                 { "v1.issuing_token.created", typeof(Events.V1IssuingTokenCreatedEvent) },
+                { "v1.issuing_token.deleted", typeof(Events.V1IssuingTokenDeletedEvent) },
+                { "v1.issuing_token.migrated", typeof(Events.V1IssuingTokenMigratedEvent) },
+                { "v1.issuing_token.suspended", typeof(Events.V1IssuingTokenSuspendedEvent) },
                 { "v1.issuing_token.updated", typeof(Events.V1IssuingTokenUpdatedEvent) },
                 {
                     "v1.issuing_transaction.created", typeof(
                     Events.V1IssuingTransactionCreatedEvent)
+                },
+                {
+                    "v1.issuing_transaction.dispute_linked", typeof(
+                    Events.V1IssuingTransactionDisputeLinkedEvent)
                 },
                 {
                     "v1.issuing_transaction.purchase_details_receipt_updated", typeof(
@@ -842,7 +1134,58 @@ namespace Stripe
                     "v1.issuing_transaction.updated", typeof(
                     Events.V1IssuingTransactionUpdatedEvent)
                 },
+                { "v1.mandate.active", typeof(Events.V1MandateActiveEvent) },
+                { "v1.mandate.inactive", typeof(Events.V1MandateInactiveEvent) },
+                { "v1.mandate.pending", typeof(Events.V1MandatePendingEvent) },
                 { "v1.mandate.updated", typeof(Events.V1MandateUpdatedEvent) },
+                {
+                    "v1.payment_attempt_record_entry.anomalous_guaranteed", typeof(
+                    Events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.authenticated", typeof(
+                    Events.V1PaymentAttemptRecordEntryAuthenticatedEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.authorized", typeof(
+                    Events.V1PaymentAttemptRecordEntryAuthorizedEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.canceled", typeof(
+                    Events.V1PaymentAttemptRecordEntryCanceledEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.capture_initiated", typeof(
+                    Events.V1PaymentAttemptRecordEntryCaptureInitiatedEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.capture_settled", typeof(
+                    Events.V1PaymentAttemptRecordEntryCaptureSettledEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.failed", typeof(
+                    Events.V1PaymentAttemptRecordEntryFailedEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.guaranteed", typeof(
+                    Events.V1PaymentAttemptRecordEntryGuaranteedEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.initiated", typeof(
+                    Events.V1PaymentAttemptRecordEntryInitiatedEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.refund_failed", typeof(
+                    Events.V1PaymentAttemptRecordEntryRefundFailedEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.refund_initiated", typeof(
+                    Events.V1PaymentAttemptRecordEntryRefundInitiatedEvent)
+                },
+                {
+                    "v1.payment_attempt_record_entry.refunded", typeof(
+                    Events.V1PaymentAttemptRecordEntryRefundedEvent)
+                },
                 {
                     "v1.payment_intent.amount_capturable_updated", typeof(
                     Events.V1PaymentIntentAmountCapturableUpdatedEvent)
@@ -865,27 +1208,53 @@ namespace Stripe
                     "v1.payment_intent.requires_action", typeof(
                     Events.V1PaymentIntentRequiresActionEvent)
                 },
+                {
+                    "v1.payment_intent.requires_capture", typeof(
+                    Events.V1PaymentIntentRequiresCaptureEvent)
+                },
+                {
+                    "v1.payment_intent.requires_reauthorization", typeof(
+                    Events.V1PaymentIntentRequiresReauthorizationEvent)
+                },
                 { "v1.payment_intent.succeeded", typeof(Events.V1PaymentIntentSucceededEvent) },
+                { "v1.payment_link.activated", typeof(Events.V1PaymentLinkActivatedEvent) },
                 { "v1.payment_link.created", typeof(Events.V1PaymentLinkCreatedEvent) },
+                { "v1.payment_link.deactivated", typeof(Events.V1PaymentLinkDeactivatedEvent) },
                 { "v1.payment_link.updated", typeof(Events.V1PaymentLinkUpdatedEvent) },
+                {
+                    "v1.payment_method.allow_redisplay_changed", typeof(
+                    Events.V1PaymentMethodAllowRedisplayChangedEvent)
+                },
                 { "v1.payment_method.attached", typeof(Events.V1PaymentMethodAttachedEvent) },
                 {
                     "v1.payment_method.automatically_updated", typeof(
                     Events.V1PaymentMethodAutomaticallyUpdatedEvent)
                 },
+                { "v1.payment_method.created", typeof(Events.V1PaymentMethodCreatedEvent) },
                 { "v1.payment_method.detached", typeof(Events.V1PaymentMethodDetachedEvent) },
                 { "v1.payment_method.updated", typeof(Events.V1PaymentMethodUpdatedEvent) },
                 { "v1.payout.canceled", typeof(Events.V1PayoutCanceledEvent) },
                 { "v1.payout.created", typeof(Events.V1PayoutCreatedEvent) },
                 { "v1.payout.failed", typeof(Events.V1PayoutFailedEvent) },
+                { "v1.payout.in_transit", typeof(Events.V1PayoutInTransitEvent) },
                 { "v1.payout.paid", typeof(Events.V1PayoutPaidEvent) },
                 {
                     "v1.payout.reconciliation_completed", typeof(
                     Events.V1PayoutReconciliationCompletedEvent)
                 },
                 { "v1.payout.updated", typeof(Events.V1PayoutUpdatedEvent) },
+                { "v1.person.address_changed", typeof(Events.V1PersonAddressChangedEvent) },
                 { "v1.person.created", typeof(Events.V1PersonCreatedEvent) },
                 { "v1.person.deleted", typeof(Events.V1PersonDeletedEvent) },
+                { "v1.person.id_number_changed", typeof(Events.V1PersonIdNumberChangedEvent) },
+                {
+                    "v1.person.relationship_changed", typeof(
+                    Events.V1PersonRelationshipChangedEvent)
+                },
+                {
+                    "v1.person.requirements_changed", typeof(
+                    Events.V1PersonRequirementsChangedEvent)
+                },
                 { "v1.person.updated", typeof(Events.V1PersonUpdatedEvent) },
                 { "v1.plan.created", typeof(Events.V1PlanCreatedEvent) },
                 { "v1.plan.deleted", typeof(Events.V1PlanDeletedEvent) },
@@ -921,6 +1290,10 @@ namespace Stripe
                 { "v1.quote.created", typeof(Events.V1QuoteCreatedEvent) },
                 { "v1.quote.finalized", typeof(Events.V1QuoteFinalizedEvent) },
                 {
+                    "v1.radar.early_fraud_warning.actionable_changed", typeof(
+                    Events.V1RadarEarlyFraudWarningActionableChangedEvent)
+                },
+                {
                     "v1.radar.early_fraud_warning.created", typeof(
                     Events.V1RadarEarlyFraudWarningCreatedEvent)
                 },
@@ -928,16 +1301,42 @@ namespace Stripe
                     "v1.radar.early_fraud_warning.updated", typeof(
                     Events.V1RadarEarlyFraudWarningUpdatedEvent)
                 },
+                { "v1.refund.canceled", typeof(Events.V1RefundCanceledEvent) },
                 { "v1.refund.created", typeof(Events.V1RefundCreatedEvent) },
                 { "v1.refund.failed", typeof(Events.V1RefundFailedEvent) },
+                { "v1.refund.pending", typeof(Events.V1RefundPendingEvent) },
+                { "v1.refund.requires_action", typeof(Events.V1RefundRequiresActionEvent) },
+                { "v1.refund.succeeded", typeof(Events.V1RefundSucceededEvent) },
                 { "v1.refund.updated", typeof(Events.V1RefundUpdatedEvent) },
+                {
+                    "v1.reporting.report_type.data_available", typeof(
+                    Events.V1ReportingReportTypeDataAvailableEvent)
+                },
+                {
+                    "v1.reserve.hold.release_schedule_changed", typeof(
+                    Events.V1ReserveHoldReleaseScheduleChangedEvent)
+                },
+                {
+                    "v1.reserve.plan.percent_changed", typeof(
+                    Events.V1ReservePlanPercentChangedEvent)
+                },
+                { "v1.review.approved", typeof(Events.V1ReviewApprovedEvent) },
                 { "v1.review.closed", typeof(Events.V1ReviewClosedEvent) },
                 { "v1.review.opened", typeof(Events.V1ReviewOpenedEvent) },
                 { "v1.setup_intent.canceled", typeof(Events.V1SetupIntentCanceledEvent) },
                 { "v1.setup_intent.created", typeof(Events.V1SetupIntentCreatedEvent) },
+                { "v1.setup_intent.processing", typeof(Events.V1SetupIntentProcessingEvent) },
                 {
                     "v1.setup_intent.requires_action", typeof(
                     Events.V1SetupIntentRequiresActionEvent)
+                },
+                {
+                    "v1.setup_intent.requires_confirmation", typeof(
+                    Events.V1SetupIntentRequiresConfirmationEvent)
+                },
+                {
+                    "v1.setup_intent.requires_payment_method", typeof(
+                    Events.V1SetupIntentRequiresPaymentMethodEvent)
                 },
                 { "v1.setup_intent.setup_failed", typeof(Events.V1SetupIntentSetupFailedEvent) },
                 { "v1.setup_intent.succeeded", typeof(Events.V1SetupIntentSucceededEvent) },
@@ -947,10 +1346,33 @@ namespace Stripe
                 },
                 { "v1.source.canceled", typeof(Events.V1SourceCanceledEvent) },
                 { "v1.source.chargeable", typeof(Events.V1SourceChargeableEvent) },
+                { "v1.source.consumed", typeof(Events.V1SourceConsumedEvent) },
                 { "v1.source.failed", typeof(Events.V1SourceFailedEvent) },
+                {
+                    "v1.source.mandate_notification.pending", typeof(
+                    Events.V1SourceMandateNotificationPendingEvent)
+                },
+                {
+                    "v1.source.mandate_notification.submitted", typeof(
+                    Events.V1SourceMandateNotificationSubmittedEvent)
+                },
+                { "v1.source.mandate_revoked", typeof(Events.V1SourceMandateRevokedEvent) },
+                { "v1.source.pending", typeof(Events.V1SourcePendingEvent) },
                 {
                     "v1.source.refund_attributes_required", typeof(
                     Events.V1SourceRefundAttributesRequiredEvent)
+                },
+                {
+                    "v1.source.transaction.failed", typeof(
+                    Events.V1SourceTransactionFailedEvent)
+                },
+                {
+                    "v1.source.transaction.pending", typeof(
+                    Events.V1SourceTransactionPendingEvent)
+                },
+                {
+                    "v1.source.transaction.succeeded", typeof(
+                    Events.V1SourceTransactionSucceededEvent)
                 },
                 {
                     "v1.subscription_schedule.aborted", typeof(
@@ -989,6 +1411,10 @@ namespace Stripe
                     Events.V1SubscriptionSchedulePhaseRemovedEvent)
                 },
                 {
+                    "v1.subscription_schedule.phase_started", typeof(
+                    Events.V1SubscriptionSchedulePhaseStartedEvent)
+                },
+                {
                     "v1.subscription_schedule.phase_trial_end_changed", typeof(
                     Events.V1SubscriptionSchedulePhaseTrialEndChangedEvent)
                 },
@@ -1000,8 +1426,12 @@ namespace Stripe
                     "v1.subscription_schedule.updated", typeof(
                     Events.V1SubscriptionScheduleUpdatedEvent)
                 },
+                { "v1.tax.settings.active", typeof(Events.V1TaxSettingsActiveEvent) },
+                { "v1.tax.settings.pending", typeof(Events.V1TaxSettingsPendingEvent) },
                 { "v1.tax.settings.updated", typeof(Events.V1TaxSettingsUpdatedEvent) },
+                { "v1.tax_rate.activated", typeof(Events.V1TaxRateActivatedEvent) },
                 { "v1.tax_rate.created", typeof(Events.V1TaxRateCreatedEvent) },
+                { "v1.tax_rate.deactivated", typeof(Events.V1TaxRateDeactivatedEvent) },
                 { "v1.tax_rate.updated", typeof(Events.V1TaxRateUpdatedEvent) },
                 {
                     "v1.terminal.reader.action_failed", typeof(
@@ -1044,6 +1474,97 @@ namespace Stripe
                 { "v1.transfer.reversed", typeof(Events.V1TransferReversedEvent) },
                 { "v1.transfer.updated", typeof(Events.V1TransferUpdatedEvent) },
                 {
+                    "v1.treasury.received_debit.failed", typeof(
+                    Events.V1TreasuryReceivedDebitFailedEvent)
+                },
+                {
+                    "v1.treasury.received_debit.succeeded", typeof(
+                    Events.V1TreasuryReceivedDebitSucceededEvent)
+                },
+                {
+                    "v2.billing.contract.activated", typeof(
+                    Events.V2BillingContractActivatedEvent)
+                },
+                {
+                    "v2.billing.contract.canceled", typeof(
+                    Events.V2BillingContractCanceledEvent)
+                },
+                {
+                    "v2.billing.contract.cancellation_scheduled", typeof(
+                    Events.V2BillingContractCancellationScheduledEvent)
+                },
+                {
+                    "v2.billing.contract.cancellation_unscheduled", typeof(
+                    Events.V2BillingContractCancellationUnscheduledEvent)
+                },
+                {
+                    "v2.billing.contract.collection_blocked", typeof(
+                    Events.V2BillingContractCollectionBlockedEvent)
+                },
+                {
+                    "v2.billing.contract.collection_current", typeof(
+                    Events.V2BillingContractCollectionCurrentEvent)
+                },
+                {
+                    "v2.billing.contract.collection_past_due", typeof(
+                    Events.V2BillingContractCollectionPastDueEvent)
+                },
+                {
+                    "v2.billing.contract.collection_unpaid", typeof(
+                    Events.V2BillingContractCollectionUnpaidEvent)
+                },
+                { "v2.billing.contract.created", typeof(Events.V2BillingContractCreatedEvent) },
+                { "v2.billing.contract.ended", typeof(Events.V2BillingContractEndedEvent) },
+                { "v2.billing.contract.updated", typeof(Events.V2BillingContractUpdatedEvent) },
+                {
+                    "v2.billing.contract_term.created", typeof(
+                    Events.V2BillingContractTermCreatedEvent)
+                },
+                {
+                    "v2.billing.contract_term.deleted", typeof(
+                    Events.V2BillingContractTermDeletedEvent)
+                },
+                {
+                    "v2.billing.contract_term.pricing_override_ended", typeof(
+                    Events.V2BillingContractTermPricingOverrideEndedEvent)
+                },
+                {
+                    "v2.billing.contract_term.pricing_override_started", typeof(
+                    Events.V2BillingContractTermPricingOverrideStartedEvent)
+                },
+                {
+                    "v2.billing.contract_term.recurring_price_ended", typeof(
+                    Events.V2BillingContractTermRecurringPriceEndedEvent)
+                },
+                {
+                    "v2.billing.contract_term.recurring_price_started", typeof(
+                    Events.V2BillingContractTermRecurringPriceStartedEvent)
+                },
+                {
+                    "v2.billing.contract_term.scheduled_fee_service_period_ended", typeof(
+                    Events.V2BillingContractTermScheduledFeeServicePeriodEndedEvent)
+                },
+                {
+                    "v2.billing.contract_term.scheduled_fee_service_period_started", typeof(
+                    Events.V2BillingContractTermScheduledFeeServicePeriodStartedEvent)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_ended", typeof(
+                    Events.V2BillingContractTermTimeCommitmentEndedEvent)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_renewed", typeof(
+                    Events.V2BillingContractTermTimeCommitmentRenewedEvent)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_started", typeof(
+                    Events.V2BillingContractTermTimeCommitmentStartedEvent)
+                },
+                {
+                    "v2.billing.contract_term.updated", typeof(
+                    Events.V2BillingContractTermUpdatedEvent)
+                },
+                {
                     "v2.commerce.product_catalog.imports.failed", typeof(
                     Events.V2CommerceProductCatalogImportsFailedEvent)
                 },
@@ -1060,7 +1581,12 @@ namespace Stripe
                     Events.V2CommerceProductCatalogImportsSucceededWithErrorsEvent)
                 },
                 { "v2.core.account.closed", typeof(Events.V2CoreAccountClosedEvent) },
+                { "v2.core.account.connected", typeof(Events.V2CoreAccountConnectedEvent) },
                 { "v2.core.account.created", typeof(Events.V2CoreAccountCreatedEvent) },
+                {
+                    "v2.core.account.disconnected", typeof(
+                    Events.V2CoreAccountDisconnectedEvent)
+                },
                 { "v2.core.account.updated", typeof(Events.V2CoreAccountUpdatedEvent) },
                 {
                     "v2.core.account[configuration.customer].capability_status_updated", typeof(
@@ -1421,6 +1947,18 @@ namespace Stripe
                     Events.V2MoneyManagementRecipientVerificationUpdatedEvent)
                 },
                 {
+                    "v2.money_management.spending_mandate.canceled", typeof(
+                    Events.V2MoneyManagementSpendingMandateCanceledEvent)
+                },
+                {
+                    "v2.money_management.spending_mandate.created", typeof(
+                    Events.V2MoneyManagementSpendingMandateCreatedEvent)
+                },
+                {
+                    "v2.money_management.spending_mandate.updated", typeof(
+                    Events.V2MoneyManagementSpendingMandateUpdatedEvent)
+                },
+                {
                     "v2.money_management.transaction.created", typeof(
                     Events.V2MoneyManagementTransactionCreatedEvent)
                 },
@@ -1443,6 +1981,38 @@ namespace Stripe
                 {
                     "v2.orchestrated_commerce.agreement.terminated", typeof(
                     Events.V2OrchestratedCommerceAgreementTerminatedEvent)
+                },
+                {
+                    "v2.payments.off_session_payment.attempt_failed", typeof(
+                    Events.V2PaymentsOffSessionPaymentAttemptFailedEvent)
+                },
+                {
+                    "v2.payments.off_session_payment.attempt_started", typeof(
+                    Events.V2PaymentsOffSessionPaymentAttemptStartedEvent)
+                },
+                {
+                    "v2.payments.off_session_payment.canceled", typeof(
+                    Events.V2PaymentsOffSessionPaymentCanceledEvent)
+                },
+                {
+                    "v2.payments.off_session_payment.created", typeof(
+                    Events.V2PaymentsOffSessionPaymentCreatedEvent)
+                },
+                {
+                    "v2.payments.off_session_payment.failed", typeof(
+                    Events.V2PaymentsOffSessionPaymentFailedEvent)
+                },
+                {
+                    "v2.payments.off_session_payment.paused", typeof(
+                    Events.V2PaymentsOffSessionPaymentPausedEvent)
+                },
+                {
+                    "v2.payments.off_session_payment.resumed", typeof(
+                    Events.V2PaymentsOffSessionPaymentResumedEvent)
+                },
+                {
+                    "v2.payments.off_session_payment.succeeded", typeof(
+                    Events.V2PaymentsOffSessionPaymentSucceededEvent)
                 },
                 {
                     "v2.signals.account_evaluation.complete", typeof(
@@ -1473,16 +2043,56 @@ namespace Stripe
                     Events.V1AccountApplicationDeauthorizedEventNotification)
                 },
                 {
+                    "v1.account.business_type_changed", typeof(
+                    Events.V1AccountBusinessTypeChangedEventNotification)
+                },
+                {
+                    "v1.account.details_submitted", typeof(
+                    Events.V1AccountDetailsSubmittedEventNotification)
+                },
+                {
                     "v1.account.external_account.created", typeof(
                     Events.V1AccountExternalAccountCreatedEventNotification)
+                },
+                {
+                    "v1.account.external_account.default_for_currency_changed", typeof(
+                    Events.V1AccountExternalAccountDefaultForCurrencyChangedEventNotification)
                 },
                 {
                     "v1.account.external_account.deleted", typeof(
                     Events.V1AccountExternalAccountDeletedEventNotification)
                 },
                 {
+                    "v1.account.external_account.errored", typeof(
+                    Events.V1AccountExternalAccountErroredEventNotification)
+                },
+                {
+                    "v1.account.external_account.payout_method_added", typeof(
+                    Events.V1AccountExternalAccountPayoutMethodAddedEventNotification)
+                },
+                {
+                    "v1.account.external_account.payout_method_removed", typeof(
+                    Events.V1AccountExternalAccountPayoutMethodRemovedEventNotification)
+                },
+                {
+                    "v1.account.external_account.tokenized_account_number_deactivated", typeof(
+                    Events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification)
+                },
+                {
                     "v1.account.external_account.updated", typeof(
                     Events.V1AccountExternalAccountUpdatedEventNotification)
+                },
+                {
+                    "v1.account.external_account.verification_failed", typeof(
+                    Events.V1AccountExternalAccountVerificationFailedEventNotification)
+                },
+                {
+                    "v1.account.requirements_changed", typeof(
+                    Events.V1AccountRequirementsChangedEventNotification)
+                },
+                {
+                    "v1.account.tos_acceptance_changed", typeof(
+                    Events.V1AccountTosAcceptanceChangedEventNotification)
                 },
                 { "v1.account.updated", typeof(Events.V1AccountUpdatedEventNotification) },
                 {
@@ -1496,6 +2106,18 @@ namespace Stripe
                 {
                     "v1.application_fee.refunded", typeof(
                     Events.V1ApplicationFeeRefundedEventNotification)
+                },
+                {
+                    "v1.apps.install.created", typeof(
+                    Events.V1AppsInstallCreatedEventNotification)
+                },
+                {
+                    "v1.apps.install.deleted", typeof(
+                    Events.V1AppsInstallDeletedEventNotification)
+                },
+                {
+                    "v1.apps.install.updated", typeof(
+                    Events.V1AppsInstallUpdatedEventNotification)
                 },
                 { "v1.balance.available", typeof(Events.V1BalanceAvailableEventNotification) },
                 {
@@ -1515,8 +2137,16 @@ namespace Stripe
                     Events.V1BillingCreditGrantCreatedEventNotification)
                 },
                 {
+                    "v1.billing.credit_grant.expires_at_changed", typeof(
+                    Events.V1BillingCreditGrantExpiresAtChangedEventNotification)
+                },
+                {
                     "v1.billing.credit_grant.updated", typeof(
                     Events.V1BillingCreditGrantUpdatedEventNotification)
+                },
+                {
+                    "v1.billing.credit_grant.voided", typeof(
+                    Events.V1BillingCreditGrantVoidedEventNotification)
                 },
                 {
                     "v1.billing.meter.created", typeof(
@@ -1547,6 +2177,18 @@ namespace Stripe
                     Events.V1BillingPortalConfigurationCreatedEventNotification)
                 },
                 {
+                    "v1.billing_portal.configuration.deactivated", typeof(
+                    Events.V1BillingPortalConfigurationDeactivatedEventNotification)
+                },
+                {
+                    "v1.billing_portal.configuration.features_changed", typeof(
+                    Events.V1BillingPortalConfigurationFeaturesChangedEventNotification)
+                },
+                {
+                    "v1.billing_portal.configuration.reactivated", typeof(
+                    Events.V1BillingPortalConfigurationReactivatedEventNotification)
+                },
+                {
                     "v1.billing_portal.configuration.updated", typeof(
                     Events.V1BillingPortalConfigurationUpdatedEventNotification)
                 },
@@ -1554,12 +2196,37 @@ namespace Stripe
                     "v1.billing_portal.session.created", typeof(
                     Events.V1BillingPortalSessionCreatedEventNotification)
                 },
+                { "v1.capability.active", typeof(Events.V1CapabilityActiveEventNotification) },
+                {
+                    "v1.capability.inactive", typeof(
+                    Events.V1CapabilityInactiveEventNotification)
+                },
+                {
+                    "v1.capability.requirements_changed", typeof(
+                    Events.V1CapabilityRequirementsChangedEventNotification)
+                },
+                {
+                    "v1.capability.unrequested", typeof(
+                    Events.V1CapabilityUnrequestedEventNotification)
+                },
                 { "v1.capability.updated", typeof(Events.V1CapabilityUpdatedEventNotification) },
                 {
                     "v1.cash_balance.funds_available", typeof(
                     Events.V1CashBalanceFundsAvailableEventNotification)
                 },
+                {
+                    "v1.charge.balance_transaction_created", typeof(
+                    Events.V1ChargeBalanceTransactionCreatedEventNotification)
+                },
                 { "v1.charge.captured", typeof(Events.V1ChargeCapturedEventNotification) },
+                {
+                    "v1.charge.dispute.appeal_needs_response", typeof(
+                    Events.V1ChargeDisputeAppealNeedsResponseEventNotification)
+                },
+                {
+                    "v1.charge.dispute.appeal_under_review", typeof(
+                    Events.V1ChargeDisputeAppealUnderReviewEventNotification)
+                },
                 {
                     "v1.charge.dispute.closed", typeof(
                     Events.V1ChargeDisputeClosedEventNotification)
@@ -1567,6 +2234,14 @@ namespace Stripe
                 {
                     "v1.charge.dispute.created", typeof(
                     Events.V1ChargeDisputeCreatedEventNotification)
+                },
+                {
+                    "v1.charge.dispute.enhanced_eligibility_changed", typeof(
+                    Events.V1ChargeDisputeEnhancedEligibilityChangedEventNotification)
+                },
+                {
+                    "v1.charge.dispute.evidence_due_by_changed", typeof(
+                    Events.V1ChargeDisputeEvidenceDueByChangedEventNotification)
                 },
                 {
                     "v1.charge.dispute.funds_reinstated", typeof(
@@ -1577,12 +2252,66 @@ namespace Stripe
                     Events.V1ChargeDisputeFundsWithdrawnEventNotification)
                 },
                 {
+                    "v1.charge.dispute.lost", typeof(
+                    Events.V1ChargeDisputeLostEventNotification)
+                },
+                {
+                    "v1.charge.dispute.needs_response", typeof(
+                    Events.V1ChargeDisputeNeedsResponseEventNotification)
+                },
+                {
+                    "v1.charge.dispute.prevented", typeof(
+                    Events.V1ChargeDisputePreventedEventNotification)
+                },
+                {
+                    "v1.charge.dispute.smart_disputes_available", typeof(
+                    Events.V1ChargeDisputeSmartDisputesAvailableEventNotification)
+                },
+                {
+                    "v1.charge.dispute.smart_disputes_requires_evidence", typeof(
+                    Events.V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification)
+                },
+                {
+                    "v1.charge.dispute.smart_disputes_unavailable", typeof(
+                    Events.V1ChargeDisputeSmartDisputesUnavailableEventNotification)
+                },
+                {
+                    "v1.charge.dispute.under_review", typeof(
+                    Events.V1ChargeDisputeUnderReviewEventNotification)
+                },
+                {
                     "v1.charge.dispute.updated", typeof(
                     Events.V1ChargeDisputeUpdatedEventNotification)
                 },
+                {
+                    "v1.charge.dispute.warning_closed", typeof(
+                    Events.V1ChargeDisputeWarningClosedEventNotification)
+                },
+                {
+                    "v1.charge.dispute.warning_needs_response", typeof(
+                    Events.V1ChargeDisputeWarningNeedsResponseEventNotification)
+                },
+                {
+                    "v1.charge.dispute.warning_under_review", typeof(
+                    Events.V1ChargeDisputeWarningUnderReviewEventNotification)
+                },
+                { "v1.charge.dispute.won", typeof(Events.V1ChargeDisputeWonEventNotification) },
+                { "v1.charge.disputed", typeof(Events.V1ChargeDisputedEventNotification) },
                 { "v1.charge.expired", typeof(Events.V1ChargeExpiredEventNotification) },
                 { "v1.charge.failed", typeof(Events.V1ChargeFailedEventNotification) },
+                {
+                    "v1.charge.fraud_details_updated", typeof(
+                    Events.V1ChargeFraudDetailsUpdatedEventNotification)
+                },
                 { "v1.charge.pending", typeof(Events.V1ChargePendingEventNotification) },
+                {
+                    "v1.charge.reauthorization_failed", typeof(
+                    Events.V1ChargeReauthorizationFailedEventNotification)
+                },
+                {
+                    "v1.charge.reauthorization_succeeded", typeof(
+                    Events.V1ChargeReauthorizationSucceededEventNotification)
+                },
                 {
                     "v1.charge.refund.updated", typeof(
                     Events.V1ChargeRefundUpdatedEventNotification)
@@ -1601,6 +2330,10 @@ namespace Stripe
                 {
                     "v1.checkout.session.completed", typeof(
                     Events.V1CheckoutSessionCompletedEventNotification)
+                },
+                {
+                    "v1.checkout.session.created", typeof(
+                    Events.V1CheckoutSessionCreatedEventNotification)
                 },
                 {
                     "v1.checkout.session.expired", typeof(
@@ -1646,8 +2379,20 @@ namespace Stripe
                     Events.V1CreditNoteUpdatedEventNotification)
                 },
                 { "v1.credit_note.voided", typeof(Events.V1CreditNoteVoidedEventNotification) },
+                {
+                    "v1.customer.address_changed", typeof(
+                    Events.V1CustomerAddressChangedEventNotification)
+                },
                 { "v1.customer.created", typeof(Events.V1CustomerCreatedEventNotification) },
+                {
+                    "v1.customer.default_source_changed", typeof(
+                    Events.V1CustomerDefaultSourceChangedEventNotification)
+                },
                 { "v1.customer.deleted", typeof(Events.V1CustomerDeletedEventNotification) },
+                {
+                    "v1.customer.delinquent", typeof(
+                    Events.V1CustomerDelinquentEventNotification)
+                },
                 {
                     "v1.customer.discount.created", typeof(
                     Events.V1CustomerDiscountCreatedEventNotification)
@@ -1663,6 +2408,42 @@ namespace Stripe
                 {
                     "v1.customer.discount.updated", typeof(
                     Events.V1CustomerDiscountUpdatedEventNotification)
+                },
+                {
+                    "v1.customer.invoice_settings_changed", typeof(
+                    Events.V1CustomerInvoiceSettingsChangedEventNotification)
+                },
+                {
+                    "v1.customer.no_longer_delinquent", typeof(
+                    Events.V1CustomerNoLongerDelinquentEventNotification)
+                },
+                {
+                    "v1.customer.no_longer_tax_exempt", typeof(
+                    Events.V1CustomerNoLongerTaxExemptEventNotification)
+                },
+                {
+                    "v1.customer.source.errored", typeof(
+                    Events.V1CustomerSourceErroredEventNotification)
+                },
+                {
+                    "v1.customer.source.expiration_changed", typeof(
+                    Events.V1CustomerSourceExpirationChangedEventNotification)
+                },
+                {
+                    "v1.customer.source.tokenized_account_number_deactivated", typeof(
+                    Events.V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification)
+                },
+                {
+                    "v1.customer.source.validated", typeof(
+                    Events.V1CustomerSourceValidatedEventNotification)
+                },
+                {
+                    "v1.customer.source.verification_failed", typeof(
+                    Events.V1CustomerSourceVerificationFailedEventNotification)
+                },
+                {
+                    "v1.customer.source.verified", typeof(
+                    Events.V1CustomerSourceVerifiedEventNotification)
                 },
                 {
                     "v1.customer.subscription.active", typeof(
@@ -1733,6 +2514,10 @@ namespace Stripe
                     Events.V1CustomerSubscriptionResumedEventNotification)
                 },
                 {
+                    "v1.customer.subscription.trial_end_changed", typeof(
+                    Events.V1CustomerSubscriptionTrialEndChangedEventNotification)
+                },
+                {
                     "v1.customer.subscription.trial_will_end", typeof(
                     Events.V1CustomerSubscriptionTrialWillEndEventNotification)
                 },
@@ -1749,6 +2534,14 @@ namespace Stripe
                     Events.V1CustomerSubscriptionUpdatedEventNotification)
                 },
                 {
+                    "v1.customer.tax_exempt", typeof(
+                    Events.V1CustomerTaxExemptEventNotification)
+                },
+                {
+                    "v1.customer.tax_exempt_reverse", typeof(
+                    Events.V1CustomerTaxExemptReverseEventNotification)
+                },
+                {
                     "v1.customer.tax_id.created", typeof(
                     Events.V1CustomerTaxIdCreatedEventNotification)
                 },
@@ -1757,8 +2550,20 @@ namespace Stripe
                     Events.V1CustomerTaxIdDeletedEventNotification)
                 },
                 {
+                    "v1.customer.tax_id.unavailable", typeof(
+                    Events.V1CustomerTaxIdUnavailableEventNotification)
+                },
+                {
+                    "v1.customer.tax_id.unverified", typeof(
+                    Events.V1CustomerTaxIdUnverifiedEventNotification)
+                },
+                {
                     "v1.customer.tax_id.updated", typeof(
                     Events.V1CustomerTaxIdUpdatedEventNotification)
+                },
+                {
+                    "v1.customer.tax_id.verified", typeof(
+                    Events.V1CustomerTaxIdVerifiedEventNotification)
                 },
                 { "v1.customer.updated", typeof(Events.V1CustomerUpdatedEventNotification) },
                 {
@@ -1982,28 +2787,112 @@ namespace Stripe
                     Events.V1InvoiceitemDiscountRemovedEventNotification)
                 },
                 {
+                    "v1.issuing_authorization.closed", typeof(
+                    Events.V1IssuingAuthorizationClosedEventNotification)
+                },
+                {
                     "v1.issuing_authorization.created", typeof(
                     Events.V1IssuingAuthorizationCreatedEventNotification)
                 },
                 {
-                    "v1.issuing_authorization.request", typeof(
-                    Events.V1IssuingAuthorizationRequestEventNotification)
+                    "v1.issuing_authorization.expired", typeof(
+                    Events.V1IssuingAuthorizationExpiredEventNotification)
+                },
+                {
+                    "v1.issuing_authorization.reversed", typeof(
+                    Events.V1IssuingAuthorizationReversedEventNotification)
                 },
                 {
                     "v1.issuing_authorization.updated", typeof(
                     Events.V1IssuingAuthorizationUpdatedEventNotification)
                 },
                 {
+                    "v1.issuing_card.activated", typeof(
+                    Events.V1IssuingCardActivatedEventNotification)
+                },
+                {
+                    "v1.issuing_card.canceled", typeof(
+                    Events.V1IssuingCardCanceledEventNotification)
+                },
+                {
+                    "v1.issuing_card.card_delivered", typeof(
+                    Events.V1IssuingCardCardDeliveredEventNotification)
+                },
+                {
+                    "v1.issuing_card.card_delivery_failed", typeof(
+                    Events.V1IssuingCardCardDeliveryFailedEventNotification)
+                },
+                {
+                    "v1.issuing_card.card_returned", typeof(
+                    Events.V1IssuingCardCardReturnedEventNotification)
+                },
+                {
+                    "v1.issuing_card.card_shipped", typeof(
+                    Events.V1IssuingCardCardShippedEventNotification)
+                },
+                {
                     "v1.issuing_card.created", typeof(
                     Events.V1IssuingCardCreatedEventNotification)
+                },
+                {
+                    "v1.issuing_card.deactivated", typeof(
+                    Events.V1IssuingCardDeactivatedEventNotification)
+                },
+                {
+                    "v1.issuing_card.offline_pin_active", typeof(
+                    Events.V1IssuingCardOfflinePinActiveEventNotification)
+                },
+                {
+                    "v1.issuing_card.offline_pin_blocked", typeof(
+                    Events.V1IssuingCardOfflinePinBlockedEventNotification)
+                },
+                {
+                    "v1.issuing_card.offline_pin_updating", typeof(
+                    Events.V1IssuingCardOfflinePinUpdatingEventNotification)
+                },
+                {
+                    "v1.issuing_card.online_pin_active", typeof(
+                    Events.V1IssuingCardOnlinePinActiveEventNotification)
+                },
+                {
+                    "v1.issuing_card.online_pin_blocked", typeof(
+                    Events.V1IssuingCardOnlinePinBlockedEventNotification)
+                },
+                {
+                    "v1.issuing_card.replaced", typeof(
+                    Events.V1IssuingCardReplacedEventNotification)
                 },
                 {
                     "v1.issuing_card.updated", typeof(
                     Events.V1IssuingCardUpdatedEventNotification)
                 },
                 {
+                    "v1.issuing_cardholder.activated", typeof(
+                    Events.V1IssuingCardholderActivatedEventNotification)
+                },
+                {
+                    "v1.issuing_cardholder.billing_address_changed", typeof(
+                    Events.V1IssuingCardholderBillingAddressChangedEventNotification)
+                },
+                {
+                    "v1.issuing_cardholder.blocked", typeof(
+                    Events.V1IssuingCardholderBlockedEventNotification)
+                },
+                {
                     "v1.issuing_cardholder.created", typeof(
                     Events.V1IssuingCardholderCreatedEventNotification)
+                },
+                {
+                    "v1.issuing_cardholder.deactivated", typeof(
+                    Events.V1IssuingCardholderDeactivatedEventNotification)
+                },
+                {
+                    "v1.issuing_cardholder.requirements_changed", typeof(
+                    Events.V1IssuingCardholderRequirementsChangedEventNotification)
+                },
+                {
+                    "v1.issuing_cardholder.spending_controls_changed", typeof(
+                    Events.V1IssuingCardholderSpendingControlsChangedEventNotification)
                 },
                 {
                     "v1.issuing_cardholder.updated", typeof(
@@ -2018,12 +2907,20 @@ namespace Stripe
                     Events.V1IssuingDisputeCreatedEventNotification)
                 },
                 {
+                    "v1.issuing_dispute.expired", typeof(
+                    Events.V1IssuingDisputeExpiredEventNotification)
+                },
+                {
                     "v1.issuing_dispute.funds_reinstated", typeof(
                     Events.V1IssuingDisputeFundsReinstatedEventNotification)
                 },
                 {
                     "v1.issuing_dispute.funds_rescinded", typeof(
                     Events.V1IssuingDisputeFundsRescindedEventNotification)
+                },
+                {
+                    "v1.issuing_dispute.lost", typeof(
+                    Events.V1IssuingDisputeLostEventNotification)
                 },
                 {
                     "v1.issuing_dispute.submitted", typeof(
@@ -2034,8 +2931,16 @@ namespace Stripe
                     Events.V1IssuingDisputeUpdatedEventNotification)
                 },
                 {
+                    "v1.issuing_dispute.won", typeof(
+                    Events.V1IssuingDisputeWonEventNotification)
+                },
+                {
                     "v1.issuing_personalization_design.activated", typeof(
                     Events.V1IssuingPersonalizationDesignActivatedEventNotification)
+                },
+                {
+                    "v1.issuing_personalization_design.created", typeof(
+                    Events.V1IssuingPersonalizationDesignCreatedEventNotification)
                 },
                 {
                     "v1.issuing_personalization_design.deactivated", typeof(
@@ -2050,8 +2955,24 @@ namespace Stripe
                     Events.V1IssuingPersonalizationDesignUpdatedEventNotification)
                 },
                 {
+                    "v1.issuing_token.activated", typeof(
+                    Events.V1IssuingTokenActivatedEventNotification)
+                },
+                {
                     "v1.issuing_token.created", typeof(
                     Events.V1IssuingTokenCreatedEventNotification)
+                },
+                {
+                    "v1.issuing_token.deleted", typeof(
+                    Events.V1IssuingTokenDeletedEventNotification)
+                },
+                {
+                    "v1.issuing_token.migrated", typeof(
+                    Events.V1IssuingTokenMigratedEventNotification)
+                },
+                {
+                    "v1.issuing_token.suspended", typeof(
+                    Events.V1IssuingTokenSuspendedEventNotification)
                 },
                 {
                     "v1.issuing_token.updated", typeof(
@@ -2062,6 +2983,10 @@ namespace Stripe
                     Events.V1IssuingTransactionCreatedEventNotification)
                 },
                 {
+                    "v1.issuing_transaction.dispute_linked", typeof(
+                    Events.V1IssuingTransactionDisputeLinkedEventNotification)
+                },
+                {
                     "v1.issuing_transaction.purchase_details_receipt_updated", typeof(
                     Events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification)
                 },
@@ -2069,7 +2994,58 @@ namespace Stripe
                     "v1.issuing_transaction.updated", typeof(
                     Events.V1IssuingTransactionUpdatedEventNotification)
                 },
+                { "v1.mandate.active", typeof(Events.V1MandateActiveEventNotification) },
+                { "v1.mandate.inactive", typeof(Events.V1MandateInactiveEventNotification) },
+                { "v1.mandate.pending", typeof(Events.V1MandatePendingEventNotification) },
                 { "v1.mandate.updated", typeof(Events.V1MandateUpdatedEventNotification) },
+                {
+                    "v1.payment_attempt_record_entry.anomalous_guaranteed", typeof(
+                    Events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.authenticated", typeof(
+                    Events.V1PaymentAttemptRecordEntryAuthenticatedEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.authorized", typeof(
+                    Events.V1PaymentAttemptRecordEntryAuthorizedEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.canceled", typeof(
+                    Events.V1PaymentAttemptRecordEntryCanceledEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.capture_initiated", typeof(
+                    Events.V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.capture_settled", typeof(
+                    Events.V1PaymentAttemptRecordEntryCaptureSettledEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.failed", typeof(
+                    Events.V1PaymentAttemptRecordEntryFailedEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.guaranteed", typeof(
+                    Events.V1PaymentAttemptRecordEntryGuaranteedEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.initiated", typeof(
+                    Events.V1PaymentAttemptRecordEntryInitiatedEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.refund_failed", typeof(
+                    Events.V1PaymentAttemptRecordEntryRefundFailedEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.refund_initiated", typeof(
+                    Events.V1PaymentAttemptRecordEntryRefundInitiatedEventNotification)
+                },
+                {
+                    "v1.payment_attempt_record_entry.refunded", typeof(
+                    Events.V1PaymentAttemptRecordEntryRefundedEventNotification)
+                },
                 {
                     "v1.payment_intent.amount_capturable_updated", typeof(
                     Events.V1PaymentIntentAmountCapturableUpdatedEventNotification)
@@ -2099,16 +3075,36 @@ namespace Stripe
                     Events.V1PaymentIntentRequiresActionEventNotification)
                 },
                 {
+                    "v1.payment_intent.requires_capture", typeof(
+                    Events.V1PaymentIntentRequiresCaptureEventNotification)
+                },
+                {
+                    "v1.payment_intent.requires_reauthorization", typeof(
+                    Events.V1PaymentIntentRequiresReauthorizationEventNotification)
+                },
+                {
                     "v1.payment_intent.succeeded", typeof(
                     Events.V1PaymentIntentSucceededEventNotification)
+                },
+                {
+                    "v1.payment_link.activated", typeof(
+                    Events.V1PaymentLinkActivatedEventNotification)
                 },
                 {
                     "v1.payment_link.created", typeof(
                     Events.V1PaymentLinkCreatedEventNotification)
                 },
                 {
+                    "v1.payment_link.deactivated", typeof(
+                    Events.V1PaymentLinkDeactivatedEventNotification)
+                },
+                {
                     "v1.payment_link.updated", typeof(
                     Events.V1PaymentLinkUpdatedEventNotification)
+                },
+                {
+                    "v1.payment_method.allow_redisplay_changed", typeof(
+                    Events.V1PaymentMethodAllowRedisplayChangedEventNotification)
                 },
                 {
                     "v1.payment_method.attached", typeof(
@@ -2117,6 +3113,10 @@ namespace Stripe
                 {
                     "v1.payment_method.automatically_updated", typeof(
                     Events.V1PaymentMethodAutomaticallyUpdatedEventNotification)
+                },
+                {
+                    "v1.payment_method.created", typeof(
+                    Events.V1PaymentMethodCreatedEventNotification)
                 },
                 {
                     "v1.payment_method.detached", typeof(
@@ -2129,14 +3129,31 @@ namespace Stripe
                 { "v1.payout.canceled", typeof(Events.V1PayoutCanceledEventNotification) },
                 { "v1.payout.created", typeof(Events.V1PayoutCreatedEventNotification) },
                 { "v1.payout.failed", typeof(Events.V1PayoutFailedEventNotification) },
+                { "v1.payout.in_transit", typeof(Events.V1PayoutInTransitEventNotification) },
                 { "v1.payout.paid", typeof(Events.V1PayoutPaidEventNotification) },
                 {
                     "v1.payout.reconciliation_completed", typeof(
                     Events.V1PayoutReconciliationCompletedEventNotification)
                 },
                 { "v1.payout.updated", typeof(Events.V1PayoutUpdatedEventNotification) },
+                {
+                    "v1.person.address_changed", typeof(
+                    Events.V1PersonAddressChangedEventNotification)
+                },
                 { "v1.person.created", typeof(Events.V1PersonCreatedEventNotification) },
                 { "v1.person.deleted", typeof(Events.V1PersonDeletedEventNotification) },
+                {
+                    "v1.person.id_number_changed", typeof(
+                    Events.V1PersonIdNumberChangedEventNotification)
+                },
+                {
+                    "v1.person.relationship_changed", typeof(
+                    Events.V1PersonRelationshipChangedEventNotification)
+                },
+                {
+                    "v1.person.requirements_changed", typeof(
+                    Events.V1PersonRequirementsChangedEventNotification)
+                },
                 { "v1.person.updated", typeof(Events.V1PersonUpdatedEventNotification) },
                 { "v1.plan.created", typeof(Events.V1PlanCreatedEventNotification) },
                 { "v1.plan.deleted", typeof(Events.V1PlanDeletedEventNotification) },
@@ -2187,6 +3204,10 @@ namespace Stripe
                 { "v1.quote.created", typeof(Events.V1QuoteCreatedEventNotification) },
                 { "v1.quote.finalized", typeof(Events.V1QuoteFinalizedEventNotification) },
                 {
+                    "v1.radar.early_fraud_warning.actionable_changed", typeof(
+                    Events.V1RadarEarlyFraudWarningActionableChangedEventNotification)
+                },
+                {
                     "v1.radar.early_fraud_warning.created", typeof(
                     Events.V1RadarEarlyFraudWarningCreatedEventNotification)
                 },
@@ -2194,9 +3215,29 @@ namespace Stripe
                     "v1.radar.early_fraud_warning.updated", typeof(
                     Events.V1RadarEarlyFraudWarningUpdatedEventNotification)
                 },
+                { "v1.refund.canceled", typeof(Events.V1RefundCanceledEventNotification) },
                 { "v1.refund.created", typeof(Events.V1RefundCreatedEventNotification) },
                 { "v1.refund.failed", typeof(Events.V1RefundFailedEventNotification) },
+                { "v1.refund.pending", typeof(Events.V1RefundPendingEventNotification) },
+                {
+                    "v1.refund.requires_action", typeof(
+                    Events.V1RefundRequiresActionEventNotification)
+                },
+                { "v1.refund.succeeded", typeof(Events.V1RefundSucceededEventNotification) },
                 { "v1.refund.updated", typeof(Events.V1RefundUpdatedEventNotification) },
+                {
+                    "v1.reporting.report_type.data_available", typeof(
+                    Events.V1ReportingReportTypeDataAvailableEventNotification)
+                },
+                {
+                    "v1.reserve.hold.release_schedule_changed", typeof(
+                    Events.V1ReserveHoldReleaseScheduleChangedEventNotification)
+                },
+                {
+                    "v1.reserve.plan.percent_changed", typeof(
+                    Events.V1ReservePlanPercentChangedEventNotification)
+                },
+                { "v1.review.approved", typeof(Events.V1ReviewApprovedEventNotification) },
                 { "v1.review.closed", typeof(Events.V1ReviewClosedEventNotification) },
                 { "v1.review.opened", typeof(Events.V1ReviewOpenedEventNotification) },
                 {
@@ -2208,8 +3249,20 @@ namespace Stripe
                     Events.V1SetupIntentCreatedEventNotification)
                 },
                 {
+                    "v1.setup_intent.processing", typeof(
+                    Events.V1SetupIntentProcessingEventNotification)
+                },
+                {
                     "v1.setup_intent.requires_action", typeof(
                     Events.V1SetupIntentRequiresActionEventNotification)
+                },
+                {
+                    "v1.setup_intent.requires_confirmation", typeof(
+                    Events.V1SetupIntentRequiresConfirmationEventNotification)
+                },
+                {
+                    "v1.setup_intent.requires_payment_method", typeof(
+                    Events.V1SetupIntentRequiresPaymentMethodEventNotification)
                 },
                 {
                     "v1.setup_intent.setup_failed", typeof(
@@ -2225,10 +3278,36 @@ namespace Stripe
                 },
                 { "v1.source.canceled", typeof(Events.V1SourceCanceledEventNotification) },
                 { "v1.source.chargeable", typeof(Events.V1SourceChargeableEventNotification) },
+                { "v1.source.consumed", typeof(Events.V1SourceConsumedEventNotification) },
                 { "v1.source.failed", typeof(Events.V1SourceFailedEventNotification) },
+                {
+                    "v1.source.mandate_notification.pending", typeof(
+                    Events.V1SourceMandateNotificationPendingEventNotification)
+                },
+                {
+                    "v1.source.mandate_notification.submitted", typeof(
+                    Events.V1SourceMandateNotificationSubmittedEventNotification)
+                },
+                {
+                    "v1.source.mandate_revoked", typeof(
+                    Events.V1SourceMandateRevokedEventNotification)
+                },
+                { "v1.source.pending", typeof(Events.V1SourcePendingEventNotification) },
                 {
                     "v1.source.refund_attributes_required", typeof(
                     Events.V1SourceRefundAttributesRequiredEventNotification)
+                },
+                {
+                    "v1.source.transaction.failed", typeof(
+                    Events.V1SourceTransactionFailedEventNotification)
+                },
+                {
+                    "v1.source.transaction.pending", typeof(
+                    Events.V1SourceTransactionPendingEventNotification)
+                },
+                {
+                    "v1.source.transaction.succeeded", typeof(
+                    Events.V1SourceTransactionSucceededEventNotification)
                 },
                 {
                     "v1.subscription_schedule.aborted", typeof(
@@ -2267,6 +3346,10 @@ namespace Stripe
                     Events.V1SubscriptionSchedulePhaseRemovedEventNotification)
                 },
                 {
+                    "v1.subscription_schedule.phase_started", typeof(
+                    Events.V1SubscriptionSchedulePhaseStartedEventNotification)
+                },
+                {
                     "v1.subscription_schedule.phase_trial_end_changed", typeof(
                     Events.V1SubscriptionSchedulePhaseTrialEndChangedEventNotification)
                 },
@@ -2279,10 +3362,23 @@ namespace Stripe
                     Events.V1SubscriptionScheduleUpdatedEventNotification)
                 },
                 {
+                    "v1.tax.settings.active", typeof(
+                    Events.V1TaxSettingsActiveEventNotification)
+                },
+                {
+                    "v1.tax.settings.pending", typeof(
+                    Events.V1TaxSettingsPendingEventNotification)
+                },
+                {
                     "v1.tax.settings.updated", typeof(
                     Events.V1TaxSettingsUpdatedEventNotification)
                 },
+                { "v1.tax_rate.activated", typeof(Events.V1TaxRateActivatedEventNotification) },
                 { "v1.tax_rate.created", typeof(Events.V1TaxRateCreatedEventNotification) },
+                {
+                    "v1.tax_rate.deactivated", typeof(
+                    Events.V1TaxRateDeactivatedEventNotification)
+                },
                 { "v1.tax_rate.updated", typeof(Events.V1TaxRateUpdatedEventNotification) },
                 {
                     "v1.terminal.reader.action_failed", typeof(
@@ -2325,6 +3421,106 @@ namespace Stripe
                 { "v1.transfer.reversed", typeof(Events.V1TransferReversedEventNotification) },
                 { "v1.transfer.updated", typeof(Events.V1TransferUpdatedEventNotification) },
                 {
+                    "v1.treasury.received_debit.failed", typeof(
+                    Events.V1TreasuryReceivedDebitFailedEventNotification)
+                },
+                {
+                    "v1.treasury.received_debit.succeeded", typeof(
+                    Events.V1TreasuryReceivedDebitSucceededEventNotification)
+                },
+                {
+                    "v2.billing.contract.activated", typeof(
+                    Events.V2BillingContractActivatedEventNotification)
+                },
+                {
+                    "v2.billing.contract.canceled", typeof(
+                    Events.V2BillingContractCanceledEventNotification)
+                },
+                {
+                    "v2.billing.contract.cancellation_scheduled", typeof(
+                    Events.V2BillingContractCancellationScheduledEventNotification)
+                },
+                {
+                    "v2.billing.contract.cancellation_unscheduled", typeof(
+                    Events.V2BillingContractCancellationUnscheduledEventNotification)
+                },
+                {
+                    "v2.billing.contract.collection_blocked", typeof(
+                    Events.V2BillingContractCollectionBlockedEventNotification)
+                },
+                {
+                    "v2.billing.contract.collection_current", typeof(
+                    Events.V2BillingContractCollectionCurrentEventNotification)
+                },
+                {
+                    "v2.billing.contract.collection_past_due", typeof(
+                    Events.V2BillingContractCollectionPastDueEventNotification)
+                },
+                {
+                    "v2.billing.contract.collection_unpaid", typeof(
+                    Events.V2BillingContractCollectionUnpaidEventNotification)
+                },
+                {
+                    "v2.billing.contract.created", typeof(
+                    Events.V2BillingContractCreatedEventNotification)
+                },
+                {
+                    "v2.billing.contract.ended", typeof(
+                    Events.V2BillingContractEndedEventNotification)
+                },
+                {
+                    "v2.billing.contract.updated", typeof(
+                    Events.V2BillingContractUpdatedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.created", typeof(
+                    Events.V2BillingContractTermCreatedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.deleted", typeof(
+                    Events.V2BillingContractTermDeletedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.pricing_override_ended", typeof(
+                    Events.V2BillingContractTermPricingOverrideEndedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.pricing_override_started", typeof(
+                    Events.V2BillingContractTermPricingOverrideStartedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.recurring_price_ended", typeof(
+                    Events.V2BillingContractTermRecurringPriceEndedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.recurring_price_started", typeof(
+                    Events.V2BillingContractTermRecurringPriceStartedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.scheduled_fee_service_period_ended", typeof(
+                    Events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.scheduled_fee_service_period_started", typeof(
+                    Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_ended", typeof(
+                    Events.V2BillingContractTermTimeCommitmentEndedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_renewed", typeof(
+                    Events.V2BillingContractTermTimeCommitmentRenewedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_started", typeof(
+                    Events.V2BillingContractTermTimeCommitmentStartedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.updated", typeof(
+                    Events.V2BillingContractTermUpdatedEventNotification)
+                },
+                {
                     "v2.commerce.product_catalog.imports.failed", typeof(
                     Events.V2CommerceProductCatalogImportsFailedEventNotification)
                 },
@@ -2345,8 +3541,16 @@ namespace Stripe
                     Events.V2CoreAccountClosedEventNotification)
                 },
                 {
+                    "v2.core.account.connected", typeof(
+                    Events.V2CoreAccountConnectedEventNotification)
+                },
+                {
                     "v2.core.account.created", typeof(
                     Events.V2CoreAccountCreatedEventNotification)
+                },
+                {
+                    "v2.core.account.disconnected", typeof(
+                    Events.V2CoreAccountDisconnectedEventNotification)
                 },
                 {
                     "v2.core.account.updated", typeof(
@@ -2753,6 +3957,18 @@ namespace Stripe
                     Events.V2MoneyManagementRecipientVerificationUpdatedEventNotification)
                 },
                 {
+                    "v2.money_management.spending_mandate.canceled", typeof(
+                    Events.V2MoneyManagementSpendingMandateCanceledEventNotification)
+                },
+                {
+                    "v2.money_management.spending_mandate.created", typeof(
+                    Events.V2MoneyManagementSpendingMandateCreatedEventNotification)
+                },
+                {
+                    "v2.money_management.spending_mandate.updated", typeof(
+                    Events.V2MoneyManagementSpendingMandateUpdatedEventNotification)
+                },
+                {
                     "v2.money_management.transaction.created", typeof(
                     Events.V2MoneyManagementTransactionCreatedEventNotification)
                 },
@@ -2775,6 +3991,38 @@ namespace Stripe
                 {
                     "v2.orchestrated_commerce.agreement.terminated", typeof(
                     Events.V2OrchestratedCommerceAgreementTerminatedEventNotification)
+                },
+                {
+                    "v2.payments.off_session_payment.attempt_failed", typeof(
+                    Events.V2PaymentsOffSessionPaymentAttemptFailedEventNotification)
+                },
+                {
+                    "v2.payments.off_session_payment.attempt_started", typeof(
+                    Events.V2PaymentsOffSessionPaymentAttemptStartedEventNotification)
+                },
+                {
+                    "v2.payments.off_session_payment.canceled", typeof(
+                    Events.V2PaymentsOffSessionPaymentCanceledEventNotification)
+                },
+                {
+                    "v2.payments.off_session_payment.created", typeof(
+                    Events.V2PaymentsOffSessionPaymentCreatedEventNotification)
+                },
+                {
+                    "v2.payments.off_session_payment.failed", typeof(
+                    Events.V2PaymentsOffSessionPaymentFailedEventNotification)
+                },
+                {
+                    "v2.payments.off_session_payment.paused", typeof(
+                    Events.V2PaymentsOffSessionPaymentPausedEventNotification)
+                },
+                {
+                    "v2.payments.off_session_payment.resumed", typeof(
+                    Events.V2PaymentsOffSessionPaymentResumedEventNotification)
+                },
+                {
+                    "v2.payments.off_session_payment.succeeded", typeof(
+                    Events.V2PaymentsOffSessionPaymentSucceededEventNotification)
                 },
                 {
                     "v2.signals.account_evaluation.complete", typeof(

@@ -10,16 +10,6 @@ namespace Stripe.V2.Data
     public class QueryRunCreateOptions : BaseOptions
     {
         /// <summary>
-        /// The dataset to query.
-        /// One of: <c>analytical</c>.
-        ///
-        /// This enum can grow over time; additional values may be added in the future.
-        /// </summary>
-        [JsonProperty("dataset")]
-        [STJS.JsonPropertyName("dataset")]
-        public string Dataset { get; set; }
-
-        /// <summary>
         /// The file format for the result.
         /// One of: <c>csv</c>.
         ///

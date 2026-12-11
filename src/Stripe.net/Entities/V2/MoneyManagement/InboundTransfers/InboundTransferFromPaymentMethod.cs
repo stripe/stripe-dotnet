@@ -17,7 +17,8 @@ namespace Stripe.V2.MoneyManagement
         public string Type { get; set; }
 
         /// <summary>
-        /// The destination US bank account identifier. eg "usba_***".
+        /// The ID of the US bank account credential debited for this InboundTransfer, for example
+        /// <c>usba_...</c>.
         /// </summary>
         [JsonProperty("us_bank_account")]
         [STJS.JsonPropertyName("us_bank_account")]

@@ -20,6 +20,13 @@ namespace Stripe.V2.MoneyManagement
         public string DisplayName { get; set; }
 
         /// <summary>
+        /// Sparse flow setting updates. Omitting a field leaves its current value unchanged.
+        /// </summary>
+        [JsonProperty("flow_settings")]
+        [STJS.JsonPropertyName("flow_settings")]
+        public FinancialAccountUpdateFlowSettingsOptions FlowSettings { get; set; }
+
+        /// <summary>
         /// Set of key-value pairs that you can attach to the FinancialAccount. Individual keys can
         /// be unset by posting null to them.
         /// </summary>

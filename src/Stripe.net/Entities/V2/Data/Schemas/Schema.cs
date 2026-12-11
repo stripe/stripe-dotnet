@@ -37,16 +37,6 @@ namespace Stripe.V2.Data
         public List<SchemaColumn> Columns { get; set; }
 
         /// <summary>
-        /// The dataset the table belongs to.
-        /// One of: <c>analytical</c>.
-        ///
-        /// This enum can grow over time; additional values may be added in the future.
-        /// </summary>
-        [JsonProperty("dataset")]
-        [STJS.JsonPropertyName("dataset")]
-        public string Dataset { get; set; }
-
-        /// <summary>
         /// A description of the table.
         /// </summary>
         [JsonProperty("description")]

@@ -7,11 +7,11 @@ namespace Stripe.V2.Data
     using STJS = System.Text.Json.Serialization;
 
     /// <summary>
-    /// The <c>QueryRun</c> resource represents an execution of ad-hoc SQL against a dataset.
-    /// Once created, Stripe processes the query. When the query has finished running, the
-    /// object provides a reference to the results. A <c>QueryRun</c> and its results are
-    /// retained for 90 days after the run completes. After that, Stripe deletes them and
-    /// retrieving the <c>QueryRun</c> returns a <c>404</c> error.
+    /// The <c>QueryRun</c> resource represents an execution of ad-hoc SQL. Once created, Stripe
+    /// processes the query. When the query has finished running, the object provides a
+    /// reference to the results. A <c>QueryRun</c> and its results are retained for 90 days
+    /// after the run completes. After that, Stripe deletes them and retrieving the
+    /// <c>QueryRun</c> returns a <c>404</c> error.
     /// </summary>
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
     public class QueryRun : StripeEntity<QueryRun>, IHasId, IHasObject
@@ -37,16 +37,6 @@ namespace Stripe.V2.Data
         [JsonProperty("created")]
         [STJS.JsonPropertyName("created")]
         public DateTime Created { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
-
-        /// <summary>
-        /// The dataset that was queried.
-        /// One of: <c>analytical</c>.
-        ///
-        /// This enum can grow over time; additional values may be added in the future.
-        /// </summary>
-        [JsonProperty("dataset")]
-        [STJS.JsonPropertyName("dataset")]
-        public string Dataset { get; set; }
 
         /// <summary>
         /// The file format of the result. Only applicable when the result is a file.
@@ -109,5 +99,12 @@ namespace Stripe.V2.Data
         [JsonProperty("status_details")]
         [STJS.JsonPropertyName("status_details")]
         public QueryRunStatusDetails StatusDetails { get; set; }
+
+        /// <summary>
+        /// Timestamps of when the <c>QueryRun</c> entered each terminal status.
+        /// </summary>
+        [JsonProperty("status_transitions")]
+        [STJS.JsonPropertyName("status_transitions")]
+        public QueryRunStatusTransitions StatusTransitions { get; set; }
     }
 }

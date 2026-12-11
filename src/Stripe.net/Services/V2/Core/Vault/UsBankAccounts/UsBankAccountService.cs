@@ -162,7 +162,7 @@ namespace Stripe.V2.Core.Vault
 
         /// <summary>
         /// Update a USBankAccount object. This is limited to supplying a previously empty
-        /// routing_number field.
+        /// <c>routing_number</c> or <c>fedwire_routing_number</c> field.
         /// </summary>
         public virtual UsBankAccount Update(string id, UsBankAccountUpdateOptions options, RequestOptions requestOptions = null)
         {
@@ -171,7 +171,7 @@ namespace Stripe.V2.Core.Vault
 
         /// <summary>
         /// Update a USBankAccount object. This is limited to supplying a previously empty
-        /// routing_number field.
+        /// <c>routing_number</c> or <c>fedwire_routing_number</c> field.
         /// </summary>
         public virtual Task<UsBankAccount> UpdateAsync(string id, UsBankAccountUpdateOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

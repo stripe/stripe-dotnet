@@ -585,11 +585,12 @@ namespace Stripe
         public PaymentMethodConfigurationSequraOptions Sequra { get; set; }
 
         /// <summary>
-        /// ShopeePay is a <a href="https://docs.stripe.com/payments/payment-methods#usage">single
-        /// use</a> digital wallet payment method popular in Indonesia. When paying with GoPay,
-        /// customers authenticate and approve payments using the Shopee app. Desktop checkout is
-        /// performed by scanning a QR code. When checking out on mobile, customers are redirected
-        /// to the Shopee app to confirm payment.
+        /// The payment method displayed as ShopeePay / SPayLater supports <a
+        /// href="https://docs.stripe.com/payments/payment-methods#usage">single use</a> payments
+        /// through the ShopeePay digital wallet popular in Indonesia. When paying with this payment
+        /// method, customers authenticate and approve payments using the Shopee app. Desktop
+        /// checkout is performed by scanning a QR code. When checking out on mobile, customers are
+        /// redirected to the Shopee app to confirm payment.
         /// </summary>
         [JsonProperty("shopeepay")]
         [STJS.JsonPropertyName("shopeepay")]
@@ -656,6 +657,18 @@ namespace Stripe
         [JsonProperty("us_bank_account")]
         [STJS.JsonPropertyName("us_bank_account")]
         public PaymentMethodConfigurationUsBankAccountOptions UsBankAccount { get; set; }
+
+        /// <summary>
+        /// Vipps is a <a
+        /// href="https://docs.stripe.com/payments/payment-methods#usage">single-use</a> card wallet
+        /// payment method used in Norway. It allows customers to <a
+        /// href="https://docs.stripe.com/payments/payment-methods#customer-actions">authenticate
+        /// and approve</a> payments using the Vipps app. Check this <a
+        /// href="https://docs.stripe.com/payments/vipps">page</a> for more details.
+        /// </summary>
+        [JsonProperty("vipps")]
+        [STJS.JsonPropertyName("vipps")]
+        public PaymentMethodConfigurationVippsOptions Vipps { get; set; }
 
         /// <summary>
         /// WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly

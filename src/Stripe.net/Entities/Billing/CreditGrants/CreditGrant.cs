@@ -8,8 +8,8 @@ namespace Stripe.Billing
     using STJS = System.Text.Json.Serialization;
 
     /// <summary>
-    /// A credit grant is an API resource that documents the allocation of some billing credits
-    /// to a customer.
+    /// A credit grant is an API resource that documents the allocation of billing credits to a
+    /// customer you invoice for a metered subscription.
     ///
     /// Related guide: <a
     /// href="https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits">Billing
@@ -122,8 +122,8 @@ namespace Stripe.Billing
         public DateTime? ExpiresAt { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
