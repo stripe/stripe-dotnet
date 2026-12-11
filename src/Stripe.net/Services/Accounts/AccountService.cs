@@ -137,6 +137,38 @@ namespace Stripe
         }
 
         /// <summary>
+        /// <p>Retrieves the details of an account.</p>.
+        /// </summary>
+        public virtual Account GetSelf(RequestOptions requestOptions = null)
+        {
+            return this.Request<Account>(BaseAddress.Api, HttpMethod.Get, $"/v1/account", null, requestOptions);
+        }
+
+        /// <summary>
+        /// <p>Retrieves the details of an account.</p>.
+        /// </summary>
+        public virtual Task<Account> GetSelfAsync(RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
+        {
+            return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Get, $"/v1/account", null, requestOptions, cancellationToken);
+        }
+
+        /// <summary>
+        /// <p>Retrieves the details of an account.</p>.
+        /// </summary>
+        public virtual Account GetSelf(AccountGetSelfOptions options, RequestOptions requestOptions = null)
+        {
+            return this.Request<Account>(BaseAddress.Api, HttpMethod.Get, $"/v1/account", options, requestOptions);
+        }
+
+        /// <summary>
+        /// <p>Retrieves the details of an account.</p>.
+        /// </summary>
+        public virtual Task<Account> GetSelfAsync(AccountGetSelfOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
+        {
+            return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Get, $"/v1/account", options, requestOptions, cancellationToken);
+        }
+
+        /// <summary>
         /// <p>Returns a list of accounts connected to your platform via <a
         /// href="https://stripe.com/docs/connect">Connect</a>. If you’re not a platform, the list
         /// is empty.</p>.
@@ -284,16 +316,6 @@ namespace Stripe
         public virtual Task<Account> UpdateAsync(string id, AccountUpdateOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
             return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Post, $"/v1/accounts/{WebUtility.UrlEncode(id)}", options, requestOptions, cancellationToken);
-        }
-
-        public virtual Account GetSelf(RequestOptions requestOptions = null)
-        {
-            return this.Request<Account>(BaseAddress.Api, HttpMethod.Get, "/v1/account", null, requestOptions);
-        }
-
-        public virtual Task<Account> GetSelfAsync(RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
-        {
-            return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Get, "/v1/account", null, requestOptions, cancellationToken);
         }
     }
 }
