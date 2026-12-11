@@ -488,13 +488,6 @@ namespace Stripe
         public List<string> PaymentMethodTypes { get; set; }
 
         /// <summary>
-        /// Options to configure Radar.
-        /// </summary>
-        [JsonProperty("radar_options")]
-        [STJS.JsonPropertyName("radar_options")]
-        public SetupIntentRadarOptions RadarOptions { get; set; }
-
-        /// <summary>
         /// Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is
         /// null.
         /// </summary>

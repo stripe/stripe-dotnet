@@ -9,6 +9,15 @@ namespace Stripe.TestHelpers.Issuing
     public class TransactionRefundOptions : BaseOptions
     {
         /// <summary>
+        /// Details about ATM activity to simulate on the refund Transaction. Omitted or null fields
+        /// fall back to the original Transaction's <c>atm_data</c>. Only allowed when the original
+        /// Transaction's <c>merchant_data.category</c> is <c>automated_cash_disburse</c>.
+        /// </summary>
+        [JsonProperty("atm_data")]
+        [STJS.JsonPropertyName("atm_data")]
+        public TransactionAtmDataOptions AtmData { get; set; }
+
+        /// <summary>
         /// The total amount to attempt to refund. This amount is in the provided currency, or
         /// defaults to the cards currency, and in the <a
         /// href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a>.

@@ -1435,6 +1435,16 @@ namespace Stripe
         public const string TaxSettingsUpdated = "tax.settings.updated";
 
         /// <summary>
+        /// Occurs whenever a device asset version has been reviewed and approved.
+        /// </summary>
+        public const string TerminalDeviceAssetVersionAppReviewApproved = "terminal.device_asset_version.app_review_approved";
+
+        /// <summary>
+        /// Occurs whenever a device asset version has been reviewed and rejected.
+        /// </summary>
+        public const string TerminalDeviceAssetVersionAppReviewRejected = "terminal.device_asset_version.app_review_rejected";
+
+        /// <summary>
         /// Occurs whenever an action sent to a Terminal reader failed.
         /// </summary>
         public const string TerminalReaderActionFailed = "terminal.reader.action_failed";
@@ -1448,6 +1458,21 @@ namespace Stripe
         /// Occurs whenever an action sent to a Terminal reader is updated.
         /// </summary>
         public const string TerminalReaderActionUpdated = "terminal.reader.action_updated";
+
+        /// <summary>
+        /// Occurs whenever a reader's asset deployment has deferred.
+        /// </summary>
+        public const string TerminalReaderDeploymentDeferred = "terminal.reader.deployment_deferred";
+
+        /// <summary>
+        /// Occurs whenever a reader's asset deployment has failed.
+        /// </summary>
+        public const string TerminalReaderDeploymentFailed = "terminal.reader.deployment_failed";
+
+        /// <summary>
+        /// Occurs whenever a reader's asset deployment has succeeded.
+        /// </summary>
+        public const string TerminalReaderDeploymentSucceeded = "terminal.reader.deployment_succeeded";
 
         /// <summary>
         /// Occurs whenever a test clock starts advancing.

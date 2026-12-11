@@ -10,7 +10,7 @@ namespace Stripe.Privacy
     public class RedactionJobObjects : StripeEntity<RedactionJobObjects>
     {
         /// <summary>
-        /// Charge object identifiers usually starting with <c>ch_</c>.
+        /// Charge object identifiers usually starting with <c>ch_</c> or <c>py_</c>.
         /// </summary>
         [JsonProperty("charges")]
         [STJS.JsonPropertyName("charges")]

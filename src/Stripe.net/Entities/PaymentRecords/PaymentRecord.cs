@@ -128,6 +128,13 @@ namespace Stripe
         public PaymentRecordDisputeDetails DisputeDetails { get; set; }
 
         /// <summary>
+        /// Information about why the latest payment attempt failed.
+        /// </summary>
+        [JsonProperty("failure_details")]
+        [STJS.JsonPropertyName("failure_details")]
+        public PaymentRecordFailureDetails FailureDetails { get; set; }
+
+        /// <summary>
         /// ID of the latest Payment Attempt Record attached to this Payment Record.
         /// </summary>
         [JsonProperty("latest_payment_attempt_record")]

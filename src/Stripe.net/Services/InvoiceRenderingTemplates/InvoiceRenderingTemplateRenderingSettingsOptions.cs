@@ -14,5 +14,12 @@ namespace Stripe
         [JsonProperty("invoice_pdf")]
         [STJS.JsonPropertyName("invoice_pdf")]
         public InvoiceRenderingTemplateRenderingSettingsInvoicePdfOptions InvoicePdf { get; set; }
+
+        /// <summary>
+        /// Rendering settings for invoice line items.
+        /// </summary>
+        [JsonProperty("line_items")]
+        [STJS.JsonPropertyName("line_items")]
+        public InvoiceRenderingTemplateRenderingSettingsLineItemsOptions LineItems { get; set; }
     }
 }

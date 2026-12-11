@@ -10,7 +10,7 @@ namespace Stripe.Treasury
     public class DebitReversalStatusTransitions : StripeEntity<DebitReversalStatusTransitions>
     {
         /// <summary>
-        /// Timestamp describing when the DebitReversal changed status to <c>completed</c>.
+        /// Timestamp describing when the DebitReversal reached its final status.
         /// </summary>
         [JsonProperty("completed_at")]
         [JsonConverter(typeof(UnixDateTimeConverter))]

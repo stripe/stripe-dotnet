@@ -38,7 +38,7 @@ namespace Stripe
         /// the application owner's Stripe account. The request must be made by a platform account
         /// on a connected account in order to set an application fee percentage. For more
         /// information, see the application fees <a
-        /// href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+        /// href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
         /// </summary>
         [JsonProperty("application_fee_percent", NullValueHandling = NullValueHandling.Ignore)]
         [STJS.JsonPropertyName("application_fee_percent")]

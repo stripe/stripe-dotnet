@@ -116,6 +116,14 @@ namespace Stripe
         public string Network { get; set; }
 
         /// <summary>
+        /// If this card has network token credentials, this contains the details of the network
+        /// token credentials.
+        /// </summary>
+        [JsonProperty("network_token")]
+        [STJS.JsonPropertyName("network_token")]
+        public SetupAttemptPaymentMethodDetailsCardNetworkToken NetworkToken { get; set; }
+
+        /// <summary>
         /// Populated if this authorization used 3D Secure authentication.
         /// </summary>
         [JsonProperty("three_d_secure")]

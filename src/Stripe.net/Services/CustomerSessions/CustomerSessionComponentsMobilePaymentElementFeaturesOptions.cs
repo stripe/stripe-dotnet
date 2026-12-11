@@ -72,9 +72,10 @@ namespace Stripe
         public string PaymentMethodSave { get; set; }
 
         /// <summary>
-        /// Allows overriding the value of allow_override when saving a new payment method when
-        /// payment_method_save is set to disabled. Use values: "always", "limited", or
-        /// "unspecified".
+        /// Allows overriding the value of <a
+        /// href="https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay"><c>allow_redisplay</c></a>
+        /// when saving a new payment method when payment_method_save is set to disabled. Use
+        /// values: "always", "limited", or "unspecified".
         ///
         /// If not specified, defaults to <c>nil</c> (no override value).
         /// One of: <c>always</c>, <c>limited</c>, or <c>unspecified</c>.

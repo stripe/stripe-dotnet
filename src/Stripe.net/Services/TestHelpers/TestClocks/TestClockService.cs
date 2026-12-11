@@ -30,7 +30,7 @@ namespace Stripe.TestHelpers
 
         /// <summary>
         /// <p>Starts advancing a test clock to a specified time in the future. Advancement is done
-        /// when status changes to <c>Ready</c>.</p>.
+        /// when status changes to <c>ready</c>.</p>.
         /// </summary>
         public virtual TestClock Advance(string id, TestClockAdvanceOptions options = null, RequestOptions requestOptions = null)
         {
@@ -39,7 +39,7 @@ namespace Stripe.TestHelpers
 
         /// <summary>
         /// <p>Starts advancing a test clock to a specified time in the future. Advancement is done
-        /// when status changes to <c>Ready</c>.</p>.
+        /// when status changes to <c>ready</c>.</p>.
         /// </summary>
         public virtual Task<TestClock> AdvanceAsync(string id, TestClockAdvanceOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

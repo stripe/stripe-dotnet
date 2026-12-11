@@ -2,6 +2,7 @@
 namespace Stripe.Issuing
 {
     using System;
+    using System.Collections.Generic;
     using Newtonsoft.Json;
     using Stripe.Infrastructure;
     using STJS = System.Text.Json.Serialization;
@@ -130,6 +131,14 @@ namespace Stripe.Issuing
         [JsonProperty("status")]
         [STJS.JsonPropertyName("status")]
         public string Status { get; set; }
+
+        /// <summary>
+        /// Up to 50 of the most recent tracking events the carrier reported for the current
+        /// shipment, newest first. Null when there are none. Only returned when expanded.
+        /// </summary>
+        [JsonProperty("tracking_events")]
+        [STJS.JsonPropertyName("tracking_events")]
+        public List<CardShippingTrackingEvent> TrackingEvents { get; set; }
 
         /// <summary>
         /// A tracking number for a card shipment.

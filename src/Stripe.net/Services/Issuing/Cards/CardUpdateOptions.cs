@@ -20,7 +20,7 @@ namespace Stripe.Issuing
         public string CancellationReason { get; set; }
 
         /// <summary>
-        /// Updates the cryptocurrency used to fund this card's existing crypto wallet.
+        /// Updates this card's existing crypto wallet.
         /// </summary>
         [JsonProperty("crypto_wallet")]
         [STJS.JsonPropertyName("crypto_wallet")]

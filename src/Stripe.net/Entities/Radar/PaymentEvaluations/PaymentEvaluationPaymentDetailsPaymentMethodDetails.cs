@@ -22,6 +22,13 @@ namespace Stripe.Radar
         [STJS.JsonPropertyName("card")]
         public PaymentEvaluationPaymentDetailsPaymentMethodDetailsCard Card { get; set; }
 
+        /// <summary>
+        /// Cash App Pay details associated with the payment evaluation.
+        /// </summary>
+        [JsonProperty("cashapp")]
+        [STJS.JsonPropertyName("cashapp")]
+        public PaymentEvaluationPaymentDetailsPaymentMethodDetailsCashapp Cashapp { get; set; }
+
         #region Expandable PaymentMethod
 
         /// <summary>
@@ -56,5 +63,22 @@ namespace Stripe.Radar
         [STJS.JsonConverter(typeof(STJExpandableFieldConverter<PaymentMethod>))]
         internal ExpandableField<PaymentMethod> InternalPaymentMethod { get; set; }
         #endregion
+
+        /// <summary>
+        /// PayPal details associated with the payment evaluation.
+        /// </summary>
+        [JsonProperty("paypal")]
+        [STJS.JsonPropertyName("paypal")]
+        public PaymentEvaluationPaymentDetailsPaymentMethodDetailsPaypal Paypal { get; set; }
+
+        /// <summary>
+        /// Type of the inline payment method details.
+        /// One of: <c>card</c>, <c>cashapp</c>, or <c>paypal</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
+        /// </summary>
+        [JsonProperty("type")]
+        [STJS.JsonPropertyName("type")]
+        public string Type { get; set; }
     }
 }

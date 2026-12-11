@@ -38,6 +38,13 @@ namespace Stripe
         public string Network { get; set; }
 
         /// <summary>
+        /// Network Token specific transaction options.
+        /// </summary>
+        [JsonProperty("network_token")]
+        [STJS.JsonPropertyName("network_token")]
+        public SetupIntentPaymentMethodOptionsCardNetworkTokenOptions NetworkToken { get; set; }
+
+        /// <summary>
         /// We strongly recommend that you rely on our SCA Engine to automatically prompt your
         /// customers for authentication based on risk level and <a
         /// href="https://docs.stripe.com/strong-customer-authentication">other requirements</a>.

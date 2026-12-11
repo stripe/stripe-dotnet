@@ -22,6 +22,15 @@ namespace Stripe.Terminal
         [STJS.JsonPropertyName("collect_config")]
         public ReaderActionCollectPaymentMethodCollectConfig CollectConfig { get; set; }
 
+        /// <summary>
+        /// Three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO currency
+        /// code</a>, in lowercase. Must be a <a href="https://stripe.com/docs/currencies">supported
+        /// currency</a>.
+        /// </summary>
+        [JsonProperty("currency")]
+        [STJS.JsonPropertyName("currency")]
+        public string Currency { get; set; }
+
         #region Expandable PaymentIntent
 
         /// <summary>
@@ -70,5 +79,12 @@ namespace Stripe.Terminal
         [JsonProperty("payment_method")]
         [STJS.JsonPropertyName("payment_method")]
         public PaymentMethod PaymentMethod { get; set; }
+
+        /// <summary>
+        /// Represents a surcharge to be displayed on the reader.
+        /// </summary>
+        [JsonProperty("surcharge")]
+        [STJS.JsonPropertyName("surcharge")]
+        public ReaderActionCollectPaymentMethodSurcharge Surcharge { get; set; }
     }
 }

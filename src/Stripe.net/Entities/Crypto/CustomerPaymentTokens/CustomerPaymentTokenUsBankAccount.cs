@@ -9,7 +9,7 @@ namespace Stripe.Crypto
     public class CustomerPaymentTokenUsBankAccount : StripeEntity<CustomerPaymentTokenUsBankAccount>
     {
         /// <summary>
-        /// Account type: <c>checkings</c> or <c>savings</c>.
+        /// Account type: <c>checking</c> or <c>savings</c>.
         /// One of: <c>checking</c>, or <c>savings</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

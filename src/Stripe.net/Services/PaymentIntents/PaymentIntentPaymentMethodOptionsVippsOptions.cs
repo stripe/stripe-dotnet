@@ -38,6 +38,13 @@ namespace Stripe
         }
 
         /// <summary>
+        /// Details of the Vipps agreement to create.
+        /// </summary>
+        [JsonProperty("mandate_options")]
+        [STJS.JsonPropertyName("mandate_options")]
+        public PaymentIntentPaymentMethodOptionsVippsMandateOptionsOptions MandateOptions { get; set; }
+
+        /// <summary>
         /// Payment details for payment method specific funding transaction fields.
         /// </summary>
         [JsonProperty("payment_details")]
@@ -78,6 +85,9 @@ namespace Stripe
         /// If you've already set <c>setup_future_usage</c> and you're performing a request using a
         /// publishable key, you can only update the value from <c>on_session</c> to
         /// <c>off_session</c>.
+        /// One of: <c>none</c>, or <c>off_session</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
         [JsonProperty("setup_future_usage")]
         [STJS.JsonPropertyName("setup_future_usage")]

@@ -31,10 +31,6 @@ namespace Stripe.Radar
         [STJS.JsonPropertyName("object")]
         public string Object { get; set; }
 
-        [JsonProperty("additional_details")]
-        [STJS.JsonPropertyName("additional_details")]
-        public PaymentEvaluationAdditionalDetails AdditionalDetails { get; set; }
-
         /// <summary>
         /// Client device metadata attached to this payment evaluation.
         /// </summary>

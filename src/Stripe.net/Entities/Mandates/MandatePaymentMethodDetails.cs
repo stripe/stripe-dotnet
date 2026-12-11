@@ -124,5 +124,9 @@ namespace Stripe
         [JsonProperty("us_bank_account")]
         [STJS.JsonPropertyName("us_bank_account")]
         public MandatePaymentMethodDetailsUsBankAccount UsBankAccount { get; set; }
+
+        [JsonProperty("vipps")]
+        [STJS.JsonPropertyName("vipps")]
+        public MandatePaymentMethodDetailsVipps Vipps { get; set; }
     }
 }

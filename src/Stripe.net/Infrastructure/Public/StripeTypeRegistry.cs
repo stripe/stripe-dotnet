@@ -248,6 +248,8 @@ namespace Stripe
                 { "tax_rate", typeof(TaxRate) },
                 { "terminal.configuration", typeof(Terminal.Configuration) },
                 { "terminal.connection_token", typeof(Terminal.ConnectionToken) },
+                { "terminal.deploy_plan", typeof(Terminal.DeployPlan) },
+                { "terminal.device_asset_version", typeof(Terminal.DeviceAssetVersion) },
                 { "terminal.location", typeof(Terminal.Location) },
                 { "terminal.onboarding_link", typeof(Terminal.OnboardingLink) },
                 { "terminal.reader", typeof(Terminal.Reader) },

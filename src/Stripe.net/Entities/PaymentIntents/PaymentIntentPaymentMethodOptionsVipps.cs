@@ -15,6 +15,10 @@ namespace Stripe
         [STJS.JsonPropertyName("capture_method")]
         public string CaptureMethod { get; set; }
 
+        [JsonProperty("mandate_options")]
+        [STJS.JsonPropertyName("mandate_options")]
+        public PaymentIntentPaymentMethodOptionsVippsMandateOptions MandateOptions { get; set; }
+
         [JsonProperty("payment_details")]
         [STJS.JsonPropertyName("payment_details")]
         public PaymentIntentPaymentMethodOptionsVippsPaymentDetails PaymentDetails { get; set; }
@@ -49,6 +53,9 @@ namespace Stripe
         /// When processing card payments, Stripe uses <c>setup_future_usage</c> to help you comply
         /// with regional legislation and network rules, such as <a
         /// href="https://stripe.com/strong-customer-authentication">SCA</a>.
+        /// One of: <c>none</c>, or <c>off_session</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
         [JsonProperty("setup_future_usage")]
         [STJS.JsonPropertyName("setup_future_usage")]

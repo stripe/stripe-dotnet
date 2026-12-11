@@ -18,6 +18,14 @@ namespace Stripe.TestHelpers.Issuing
         public long? Amount { get; set; }
 
         /// <summary>
+        /// Details about ATM activity to simulate. Only allowed when <c>merchant_data.category</c>
+        /// is <c>automated_cash_disburse</c>.
+        /// </summary>
+        [JsonProperty("atm_data")]
+        [STJS.JsonPropertyName("atm_data")]
+        public TransactionAtmDataOptions AtmData { get; set; }
+
+        /// <summary>
         /// Card associated with this transaction.
         /// </summary>
         [JsonProperty("card")]

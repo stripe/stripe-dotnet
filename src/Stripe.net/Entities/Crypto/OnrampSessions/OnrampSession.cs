@@ -85,8 +85,8 @@ namespace Stripe.Crypto
         /// on the standalone hosted onramp.
         ///
         /// Related guide: <a
-        /// href="https://docs.stripe.com/crypto/standalone-hosted-onramp#mint-a-session-with-a-redirect-url">Mint
-        /// a session with a redirect url</a>.
+        /// href="https://docs.stripe.com/crypto/onramp/stripe-hosted#mint-session-redirect-url">Mint
+        /// a session with a redirect URL</a>.
         /// </summary>
         [JsonProperty("redirect_url")]
         [STJS.JsonPropertyName("redirect_url")]

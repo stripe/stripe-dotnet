@@ -15,9 +15,8 @@ namespace Stripe
         internal SetTracker SetTracker { get; } = new SetTracker();
 
         /// <summary>
-        /// Whether this transaction starts a free trial. Set to <c>true</c> for a free trial or
-        /// <c>false</c> otherwise. If omitted, retains the previously set value. If never set,
-        /// Stripe uses Billing or metadata to determine trial status.
+        /// Deprecated. Use <c>is_free_trial</c> instead, which takes precedence when both are
+        /// provided.
         /// </summary>
         [JsonProperty("is_free_trial_transaction")]
         [STJS.JsonPropertyName("is_free_trial_transaction")]
