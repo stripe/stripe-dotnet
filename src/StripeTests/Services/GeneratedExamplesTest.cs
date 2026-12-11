@@ -10648,18 +10648,16 @@ namespace StripeTests
         [Fact]
         public void TestTaxSettingsGet()
         {
-            var options = new Stripe.Tax.SettingsGetOptions();
             var service = new Stripe.Tax.SettingsService(this.StripeClient);
-            Stripe.Tax.Settings settings = service.Get(options);
+            Stripe.Tax.Settings settings = service.Get();
             this.AssertRequest(HttpMethod.Get, "/v1/tax/settings");
         }
 
         [Fact]
         public async Task TestTaxSettingsGetAsync()
         {
-            var options = new Stripe.Tax.SettingsGetOptions();
             var service = new Stripe.Tax.SettingsService(this.StripeClient);
-            Stripe.Tax.Settings settings = await service.GetAsync(options);
+            Stripe.Tax.Settings settings = await service.GetAsync();
             this.AssertRequest(HttpMethod.Get, "/v1/tax/settings");
         }
 
@@ -15349,10 +15347,6 @@ namespace StripeTests
             var options = new Stripe.V2.Commerce.ProductCatalog.ImportCreateOptions
             {
                 FeedType = "pricing",
-                Metadata = new Dictionary<string, string>
-                {
-                    { "key", "metadata" },
-                },
                 Mode = "upsert",
             };
             var client = new StripeClient(this.Requestor);
@@ -15375,10 +15369,6 @@ namespace StripeTests
             var options = new Stripe.V2.Commerce.ProductCatalog.ImportCreateOptions
             {
                 FeedType = "pricing",
-                Metadata = new Dictionary<string, string>
-                {
-                    { "key", "metadata" },
-                },
                 Mode = "upsert",
             };
             var client = new StripeClient(this.Requestor);
@@ -15602,6 +15592,81 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Post,
                 "/v2/core/accounts/id_123/close");
+        }
+
+        [Fact]
+        public void TestV2CoreAccountPost4()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var options = new Stripe.V2.Core.AccountRejectOptions
+            {
+                Reason = "fraud_no_intent_to_fulfill",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = service.Reject("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountPost4Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var options = new Stripe.V2.Core.AccountRejectOptions
+            {
+                Reason = "fraud_no_intent_to_fulfill",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = await service.RejectAsync(
+                "id_123",
+                options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject");
+        }
+
+        [Fact]
+        public void TestV2CoreAccountPost5()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = service.Unreject("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountPost5Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = await service.UnrejectAsync(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject");
         }
 
         [Fact]
@@ -17741,7 +17806,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -17788,7 +17853,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -18176,7 +18241,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -18223,7 +18288,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -18922,7 +18987,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transactions",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
             Stripe.V2.StripeList<Stripe.V2.MoneyManagement.Transaction> transactions = service
@@ -18939,7 +19004,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transactions",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
             Stripe.V2.StripeList<Stripe.V2.MoneyManagement.Transaction> transactions = await service
@@ -18956,7 +19021,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transactions",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
             var transaction = service.ListAutoPaging().First();
@@ -18972,7 +19037,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transactions",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
             var transaction = await service.ListAutoPagingAsync().FirstAsync();
@@ -18988,7 +19053,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transactions/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
             Stripe.V2.MoneyManagement.Transaction transaction = service.Get(
@@ -19005,7 +19070,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transactions/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
             Stripe.V2.MoneyManagement.Transaction transaction = await service
@@ -19022,7 +19087,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/money_management/transactions/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
             var options = new Stripe.V2.MoneyManagement.TransactionUpdateOptions();
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
@@ -19041,7 +19106,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/money_management/transactions/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
             var options = new Stripe.V2.MoneyManagement.TransactionUpdateOptions();
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
@@ -19059,7 +19124,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/money_management/transactions/id_123/refresh_regulatory_receipt",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
             Stripe.V2.MoneyManagement.Transaction transaction = service
@@ -19076,7 +19141,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/money_management/transactions/id_123/refresh_regulatory_receipt",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.Transactions;
             Stripe.V2.MoneyManagement.Transaction transaction = await service
@@ -19093,7 +19158,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transaction_entries",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.TransactionEntries;
             Stripe.V2.StripeList<Stripe.V2.MoneyManagement.TransactionEntry> transactionEntries = service
@@ -19110,7 +19175,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transaction_entries",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.TransactionEntries;
             Stripe.V2.StripeList<Stripe.V2.MoneyManagement.TransactionEntry> transactionEntries = await service
@@ -19127,7 +19192,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transaction_entries",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.TransactionEntries;
             var transactionEntry = service.ListAutoPaging().First();
@@ -19143,7 +19208,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transaction_entries",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.TransactionEntries;
             var transactionEntry = await service.ListAutoPagingAsync()
@@ -19160,7 +19225,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transaction_entries/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}");
+                "{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.TransactionEntries;
             Stripe.V2.MoneyManagement.TransactionEntry transactionEntry = service
@@ -19177,7 +19242,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/transaction_entries/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}");
+                "{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.TransactionEntries;
             Stripe.V2.MoneyManagement.TransactionEntry transactionEntry = await service
@@ -19185,6 +19250,386 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/money_management/transaction_entries/id_123");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountActivityPost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_activities",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}");
+            var options = new Stripe.V2.Signals.AccountActivityCreateOptions
+            {
+                Type = "registration_attempt",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.Signals.AccountActivity accountActivity = service.Create(
+                options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_activities");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountActivityPostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_activities",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}");
+            var options = new Stripe.V2.Signals.AccountActivityCreateOptions
+            {
+                Type = "registration_attempt",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.Signals.AccountActivity accountActivity = await service
+                .CreateAsync(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_activities");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountActivityDelete()
+        {
+            this.StubRequest(
+                HttpMethod.Delete,
+                "/v2/signals/account_activities/id_123",
+                (HttpStatusCode)200,
+                "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.DeletedObject deleted = service.Delete("id_123");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/signals/account_activities/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountActivityDeleteAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Delete,
+                "/v2/signals/account_activities/id_123",
+                (HttpStatusCode)200,
+                "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.DeletedObject deleted = await service.DeleteAsync(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/signals/account_activities/id_123");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountActivityGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_activities/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.Signals.AccountActivity accountActivity = service.Get(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_activities/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountActivityGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_activities/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.Signals.AccountActivity accountActivity = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_activities/id_123");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountEvaluationPost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_evaluations",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}");
+            var options = new Stripe.V2.Signals.AccountEvaluationCreateOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                    Data = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataOptions
+                    {
+                        ContactEmail = "contact_email",
+                        Defaults = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataDefaultsOptions
+                        {
+                            Profile = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataDefaultsProfileOptions
+                            {
+                                BusinessUrl = "business_url",
+                                DoingBusinessAs = "doing_business_as",
+                                ProductDescription = "product_description",
+                            },
+                        },
+                        Identity = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataIdentityOptions
+                        {
+                            BusinessDetails = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataIdentityBusinessDetailsOptions
+                            {
+                                RegisteredName = "registered_name",
+                            },
+                        },
+                    },
+                },
+                RequestedSignals = new List<string> { "user_multi_accounting" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountEvaluations;
+            Stripe.V2.Signals.AccountEvaluation accountEvaluation = service
+                .Create(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_evaluations");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountEvaluationPostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_evaluations",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}");
+            var options = new Stripe.V2.Signals.AccountEvaluationCreateOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                    Data = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataOptions
+                    {
+                        ContactEmail = "contact_email",
+                        Defaults = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataDefaultsOptions
+                        {
+                            Profile = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataDefaultsProfileOptions
+                            {
+                                BusinessUrl = "business_url",
+                                DoingBusinessAs = "doing_business_as",
+                                ProductDescription = "product_description",
+                            },
+                        },
+                        Identity = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataIdentityOptions
+                        {
+                            BusinessDetails = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataIdentityBusinessDetailsOptions
+                            {
+                                RegisteredName = "registered_name",
+                            },
+                        },
+                    },
+                },
+                RequestedSignals = new List<string> { "user_multi_accounting" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountEvaluations;
+            Stripe.V2.Signals.AccountEvaluation accountEvaluation = await service
+                .CreateAsync(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_evaluations");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountEvaluationGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_evaluations/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountEvaluations;
+            Stripe.V2.Signals.AccountEvaluation accountEvaluation = service.Get(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_evaluations/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountEvaluationGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_evaluations/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountEvaluations;
+            Stripe.V2.Signals.AccountEvaluation accountEvaluation = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_evaluations/id_123");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountSignalGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+            var options = new Stripe.V2.Signals.AccountSignalListOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
+                Type = new List<string> { "user_account_sharing" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            Stripe.V2.StripeList<Stripe.V2.Signals.AccountSignal> accountSignals = service
+                .List(options);
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountSignalGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+            var options = new Stripe.V2.Signals.AccountSignalListOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
+                Type = new List<string> { "user_account_sharing" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            Stripe.V2.StripeList<Stripe.V2.Signals.AccountSignal> accountSignals = await service
+                .ListAsync(options);
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountSignalGetAutoPaging()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+            var options = new Stripe.V2.Signals.AccountSignalListOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
+                Type = new List<string> { "user_account_sharing" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            var accountSignal = service.ListAutoPaging(options).First();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountSignalGetAutoPagingAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+            var options = new Stripe.V2.Signals.AccountSignalListOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
+                Type = new List<string> { "user_account_sharing" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            var accountSignal = await service.ListAutoPagingAsync(options)
+                .FirstAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountSignalGet2()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            Stripe.V2.Signals.AccountSignal accountSignal = service.Get(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountSignalGet2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            Stripe.V2.Signals.AccountSignal accountSignal = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals/id_123");
         }
 
         [Fact]
@@ -19627,6 +20072,44 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Post,
                 "/v2/money_management/payout_intents/id_123/confirm");
+        }
+
+        [Fact]
+        public void TestInactiveApiOperationConfirmationRequiredError()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts",
+                (HttpStatusCode)400,
+                "{\"error\":{\"type\":\"inactive_api_operation_confirmation_required\",\"code\":\"inactive_api_operation_confirmation_required\"}}");
+            var exception = Assert.Throws<Stripe.V2.InactiveApiOperationConfirmationRequiredException>(
+            () =>
+            {
+                var options = new Stripe.V2.Core.AccountCreateOptions();
+                var client = new StripeClient(this.Requestor);
+                var service = client.V2.Core.Accounts;
+                Stripe.V2.Core.Account account = service.Create(options);
+            });
+            this.AssertRequest(HttpMethod.Post, "/v2/core/accounts");
+        }
+
+        [Fact]
+        public async Task TestInactiveApiOperationConfirmationRequiredErrorAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts",
+                (HttpStatusCode)400,
+                "{\"error\":{\"type\":\"inactive_api_operation_confirmation_required\",\"code\":\"inactive_api_operation_confirmation_required\"}}");
+            var exception = await Assert.ThrowsAsync<Stripe.V2.InactiveApiOperationConfirmationRequiredException>(
+            async () =>
+            {
+                var options = new Stripe.V2.Core.AccountCreateOptions();
+                var client = new StripeClient(this.Requestor);
+                var service = client.V2.Core.Accounts;
+                Stripe.V2.Core.Account account = await service.CreateAsync(options);
+            });
+            this.AssertRequest(HttpMethod.Post, "/v2/core/accounts");
         }
 
         [Fact]

@@ -8,6 +8,10 @@ namespace Stripe.BillingPortal
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
     public class ConfigurationFeatures : StripeEntity<ConfigurationFeatures>
     {
+        [JsonProperty("browser_binding")]
+        [STJS.JsonPropertyName("browser_binding")]
+        public ConfigurationFeaturesBrowserBinding BrowserBinding { get; set; }
+
         [JsonProperty("customer_update")]
         [STJS.JsonPropertyName("customer_update")]
         public ConfigurationFeaturesCustomerUpdate CustomerUpdate { get; set; }

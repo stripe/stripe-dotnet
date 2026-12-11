@@ -64,7 +64,9 @@ namespace Stripe
         private PaymentIntentPaymentMethodOptionsTwintOptions twint;
         private PaymentIntentPaymentMethodOptionsUpiOptions upi;
         private PaymentIntentPaymentMethodOptionsUsBankAccountOptions usBankAccount;
+        private PaymentIntentPaymentMethodOptionsVippsOptions vipps;
         private PaymentIntentPaymentMethodOptionsWechatPayOptions wechatPay;
+        private PaymentIntentPaymentMethodOptionsWeroOptions wero;
         private PaymentIntentPaymentMethodOptionsZipOptions zip;
 
         [JsonIgnore]
@@ -1023,6 +1025,23 @@ namespace Stripe
         }
 
         /// <summary>
+        /// If this is a <c>Vipps</c> PaymentMethod, this sub-hash contains details about the Vipps
+        /// payment method options.
+        /// </summary>
+        [JsonProperty("vipps", NullValueHandling = NullValueHandling.Ignore)]
+        [STJS.JsonPropertyName("vipps")]
+        [STJS.JsonIgnore(Condition = STJS.JsonIgnoreCondition.WhenWritingNull)]
+        public PaymentIntentPaymentMethodOptionsVippsOptions Vipps
+        {
+            get => this.vipps;
+            set
+            {
+                this.vipps = value;
+                this.SetTracker.Track();
+            }
+        }
+
+        /// <summary>
         /// If this is a <c>wechat_pay</c> PaymentMethod, this sub-hash contains details about the
         /// WeChat Pay payment method options.
         /// </summary>
@@ -1035,6 +1054,23 @@ namespace Stripe
             set
             {
                 this.wechatPay = value;
+                this.SetTracker.Track();
+            }
+        }
+
+        /// <summary>
+        /// If this is a <c>wero</c> PaymentMethod, this sub-hash contains details about the Wero
+        /// payment method options.
+        /// </summary>
+        [JsonProperty("wero", NullValueHandling = NullValueHandling.Ignore)]
+        [STJS.JsonPropertyName("wero")]
+        [STJS.JsonIgnore(Condition = STJS.JsonIgnoreCondition.WhenWritingNull)]
+        public PaymentIntentPaymentMethodOptionsWeroOptions Wero
+        {
+            get => this.wero;
+            set
+            {
+                this.wero = value;
                 this.SetTracker.Track();
             }
         }

@@ -23,7 +23,7 @@ namespace Stripe.Treasury
     ///
     /// Simulate OutboundPayment state changes with the
     /// <c>/v1/test_helpers/treasury/outbound_payments</c> endpoints. These methods can only be
-    /// called on test mode objects.
+    /// called on objects in a sandbox.
     ///
     /// Related guide: <a
     /// href="https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments">Moving
@@ -141,8 +141,8 @@ namespace Stripe.Treasury
         public string HostedRegulatoryReceiptUrl { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

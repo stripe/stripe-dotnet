@@ -52,7 +52,7 @@ namespace Stripe.Checkout
         /// <c>payto</c>, <c>pix</c>, <c>promptpay</c>, <c>revolut_pay</c>, <c>samsung_pay</c>,
         /// <c>satispay</c>, <c>scalapay</c>, <c>sepa_debit</c>, <c>sequra</c>, <c>sofort</c>,
         /// <c>sunbit</c>, <c>swish</c>, <c>twint</c>, <c>upi</c>, <c>us_bank_account</c>,
-        /// <c>wechat_pay</c>, or <c>zip</c>.
+        /// <c>vipps</c>, <c>wechat_pay</c>, <c>wero</c>, or <c>zip</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -236,8 +236,8 @@ namespace Stripe.Checkout
         /// <c>payco</c>, <c>paynow</c>, <c>paypal</c>, <c>paypay</c>, <c>payto</c>, <c>pix</c>,
         /// <c>promptpay</c>, <c>revolut_pay</c>, <c>samsung_pay</c>, <c>satispay</c>,
         /// <c>scalapay</c>, <c>sepa_debit</c>, <c>sequra</c>, <c>sofort</c>, <c>sunbit</c>,
-        /// <c>swish</c>, <c>twint</c>, <c>upi</c>, <c>us_bank_account</c>, <c>wechat_pay</c>, or
-        /// <c>zip</c>.
+        /// <c>swish</c>, <c>twint</c>, <c>upi</c>, <c>us_bank_account</c>, <c>vipps</c>,
+        /// <c>wechat_pay</c>, <c>wero</c>, or <c>zip</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -290,12 +290,13 @@ namespace Stripe.Checkout
         /// <summary>
         /// The IETF language tag of the locale Checkout is displayed in. If blank or <c>auto</c>,
         /// the browser's locale is used.
-        /// One of: <c>auto</c>, <c>bg</c>, <c>cs</c>, <c>da</c>, <c>de</c>, <c>el</c>, <c>en</c>,
-        /// <c>en-GB</c>, <c>es</c>, <c>es-419</c>, <c>et</c>, <c>fi</c>, <c>fil</c>, <c>fr</c>,
-        /// <c>fr-CA</c>, <c>hi-IN</c>, <c>hr</c>, <c>hu</c>, <c>id</c>, <c>it</c>, <c>ja</c>,
-        /// <c>ko</c>, <c>lt</c>, <c>lv</c>, <c>ms</c>, <c>mt</c>, <c>nb</c>, <c>nl</c>, <c>pl</c>,
-        /// <c>pt</c>, <c>pt-BR</c>, <c>ro</c>, <c>ru</c>, <c>sk</c>, <c>sl</c>, <c>sv</c>,
-        /// <c>th</c>, <c>tr</c>, <c>vi</c>, <c>zh</c>, <c>zh-HK</c>, or <c>zh-TW</c>.
+        /// One of: <c>ar</c>, <c>auto</c>, <c>bg</c>, <c>cs</c>, <c>da</c>, <c>de</c>, <c>el</c>,
+        /// <c>en</c>, <c>en-GB</c>, <c>es</c>, <c>es-419</c>, <c>et</c>, <c>fi</c>, <c>fil</c>,
+        /// <c>fr</c>, <c>fr-CA</c>, <c>he</c>, <c>hi-IN</c>, <c>hr</c>, <c>hu</c>, <c>id</c>,
+        /// <c>it</c>, <c>ja</c>, <c>ko</c>, <c>lt</c>, <c>lv</c>, <c>ms</c>, <c>mt</c>, <c>nb</c>,
+        /// <c>nl</c>, <c>pl</c>, <c>pt</c>, <c>pt-BR</c>, <c>ro</c>, <c>ru</c>, <c>sk</c>,
+        /// <c>sl</c>, <c>sv</c>, <c>th</c>, <c>tr</c>, <c>vi</c>, <c>zh</c>, <c>zh-HK</c>, or
+        /// <c>zh-TW</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -511,7 +512,8 @@ namespace Stripe.Checkout
         /// Describes the type of transaction being performed by Checkout in order to customize
         /// relevant text on the page, such as the submit button. <c>submit_type</c> can only be
         /// specified on Checkout Sessions in <c>payment</c> or <c>subscription</c> mode. If blank
-        /// or <c>auto</c>, <c>pay</c> is used. You can't set this parameter if <c>ui_mode</c> is
+        /// or <c>auto</c>, <c>pay</c> is used for <c>payment</c> mode sessions and <c>subscribe</c>
+        /// for <c>subscription</c> mode sessions. You can't set this parameter if <c>ui_mode</c> is
         /// <c>elements</c>.
         /// One of: <c>auto</c>, <c>book</c>, <c>donate</c>, <c>pay</c>, or <c>subscribe</c>.
         ///

@@ -84,8 +84,8 @@ namespace Stripe
         public EventData Data { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -223,8 +223,12 @@ namespace Stripe
         /// <c>subscription_schedule.completed</c>, <c>subscription_schedule.created</c>,
         /// <c>subscription_schedule.expiring</c>, <c>subscription_schedule.released</c>,
         /// <c>subscription_schedule.updated</c>, <c>tax.settings.updated</c>,
-        /// <c>tax_rate.created</c>, <c>tax_rate.updated</c>, <c>terminal.reader.action_failed</c>,
-        /// <c>terminal.reader.action_succeeded</c>, <c>terminal.reader.action_updated</c>,
+        /// <c>tax_rate.created</c>, <c>tax_rate.updated</c>,
+        /// <c>terminal.device_asset_version.app_review_approved</c>,
+        /// <c>terminal.device_asset_version.app_review_rejected</c>,
+        /// <c>terminal.reader.action_failed</c>, <c>terminal.reader.action_succeeded</c>,
+        /// <c>terminal.reader.action_updated</c>, <c>terminal.reader.deployment_deferred</c>,
+        /// <c>terminal.reader.deployment_failed</c>, <c>terminal.reader.deployment_succeeded</c>,
         /// <c>test_helpers.test_clock.advancing</c>, <c>test_helpers.test_clock.created</c>,
         /// <c>test_helpers.test_clock.deleted</c>, <c>test_helpers.test_clock.internal_failure</c>,
         /// <c>test_helpers.test_clock.ready</c>, <c>three_d_secure.authentication.canceled</c>,

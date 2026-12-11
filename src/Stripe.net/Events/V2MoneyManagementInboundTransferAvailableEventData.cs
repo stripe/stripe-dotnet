@@ -9,7 +9,8 @@ namespace Stripe.Events
     public class V2MoneyManagementInboundTransferAvailableEventData : StripeEntity<V2MoneyManagementInboundTransferAvailableEventData>
     {
         /// <summary>
-        /// The transaction ID of the received credit.
+        /// The ID of the Transaction that credited the InboundTransfer's funds to the
+        /// FinancialAccount.
         /// </summary>
         [JsonProperty("transaction_id")]
         [STJS.JsonPropertyName("transaction_id")]

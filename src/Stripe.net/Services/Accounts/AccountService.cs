@@ -84,7 +84,7 @@ namespace Stripe
         /// <p>With <a href="https://stripe.com/connect">Connect</a>, you can delete accounts you
         /// manage.</p>.
         ///
-        /// <p>Test-mode accounts can be deleted at any time.</p>.
+        /// <p>Sandbox accounts can be deleted at any time.</p>.
         ///
         /// <p>Live-mode accounts that have access to the standard dashboard and Stripe is
         /// responsible for negative account balances cannot be deleted, which includes Standard
@@ -104,7 +104,7 @@ namespace Stripe
         /// <p>With <a href="https://stripe.com/connect">Connect</a>, you can delete accounts you
         /// manage.</p>.
         ///
-        /// <p>Test-mode accounts can be deleted at any time.</p>.
+        /// <p>Sandbox accounts can be deleted at any time.</p>.
         ///
         /// <p>Live-mode accounts that have access to the standard dashboard and Stripe is
         /// responsible for negative account balances cannot be deleted, which includes Standard
@@ -134,6 +134,38 @@ namespace Stripe
         public virtual Task<Account> GetAsync(string id, AccountGetOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
             return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Get, $"/v1/accounts/{WebUtility.UrlEncode(id)}", options, requestOptions, cancellationToken);
+        }
+
+        /// <summary>
+        /// <p>Retrieves the details of an account.</p>.
+        /// </summary>
+        public virtual Account GetSelf(RequestOptions requestOptions = null)
+        {
+            return this.Request<Account>(BaseAddress.Api, HttpMethod.Get, $"/v1/account", null, requestOptions);
+        }
+
+        /// <summary>
+        /// <p>Retrieves the details of an account.</p>.
+        /// </summary>
+        public virtual Task<Account> GetSelfAsync(RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
+        {
+            return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Get, $"/v1/account", null, requestOptions, cancellationToken);
+        }
+
+        /// <summary>
+        /// <p>Retrieves the details of an account.</p>.
+        /// </summary>
+        public virtual Account GetSelf(AccountGetSelfOptions options, RequestOptions requestOptions = null)
+        {
+            return this.Request<Account>(BaseAddress.Api, HttpMethod.Get, $"/v1/account", options, requestOptions);
+        }
+
+        /// <summary>
+        /// <p>Retrieves the details of an account.</p>.
+        /// </summary>
+        public virtual Task<Account> GetSelfAsync(AccountGetSelfOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
+        {
+            return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Get, $"/v1/account", options, requestOptions, cancellationToken);
         }
 
         /// <summary>
@@ -284,16 +316,6 @@ namespace Stripe
         public virtual Task<Account> UpdateAsync(string id, AccountUpdateOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
             return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Post, $"/v1/accounts/{WebUtility.UrlEncode(id)}", options, requestOptions, cancellationToken);
-        }
-
-        public virtual Account GetSelf(RequestOptions requestOptions = null)
-        {
-            return this.Request<Account>(BaseAddress.Api, HttpMethod.Get, "/v1/account", null, requestOptions);
-        }
-
-        public virtual Task<Account> GetSelfAsync(RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
-        {
-            return this.RequestAsync<Account>(BaseAddress.Api, HttpMethod.Get, "/v1/account", null, requestOptions, cancellationToken);
         }
     }
 }

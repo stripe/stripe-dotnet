@@ -56,7 +56,7 @@ namespace Stripe.BillingPortal
         /// <summary>
         /// The hosted login page for this configuration. Learn more about the portal login page in
         /// our <a
-        /// href="https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share">integration
+        /// href="https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share">integration
         /// docs</a>.
         /// </summary>
         [JsonProperty("login_page")]

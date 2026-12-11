@@ -16,7 +16,8 @@ namespace Stripe.V2.Core
         public string Inquiry { get; set; }
 
         /// <summary>
-        /// If <c>resource</c> is the type, the resource token.
+        /// If the type is an API resource, such as <c>person</c> or <c>payment_method</c>, the ID
+        /// of that resource.
         /// </summary>
         [JsonProperty("resource")]
         [STJS.JsonPropertyName("resource")]

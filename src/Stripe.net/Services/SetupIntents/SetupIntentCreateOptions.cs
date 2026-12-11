@@ -127,8 +127,8 @@ namespace Stripe
         /// <c>payco</c>, <c>paynow</c>, <c>paypal</c>, <c>paypay</c>, <c>payto</c>, <c>pix</c>,
         /// <c>promptpay</c>, <c>revolut_pay</c>, <c>samsung_pay</c>, <c>satispay</c>,
         /// <c>scalapay</c>, <c>sepa_debit</c>, <c>sequra</c>, <c>sofort</c>, <c>sunbit</c>,
-        /// <c>swish</c>, <c>twint</c>, <c>upi</c>, <c>us_bank_account</c>, <c>wechat_pay</c>, or
-        /// <c>zip</c>.
+        /// <c>swish</c>, <c>twint</c>, <c>upi</c>, <c>us_bank_account</c>, <c>vipps</c>,
+        /// <c>wechat_pay</c>, <c>wero</c>, or <c>zip</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -218,6 +218,13 @@ namespace Stripe
         [JsonProperty("payment_method_options")]
         [STJS.JsonPropertyName("payment_method_options")]
         public SetupIntentPaymentMethodOptionsOptions PaymentMethodOptions { get; set; }
+
+        /// <summary>
+        /// Options to configure Radar.
+        /// </summary>
+        [JsonProperty("radar_options")]
+        [STJS.JsonPropertyName("radar_options")]
+        public SetupIntentRadarOptionsOptions RadarOptions { get; set; }
 
         /// <summary>
         /// The URL to redirect your customer back to after they authenticate or cancel their

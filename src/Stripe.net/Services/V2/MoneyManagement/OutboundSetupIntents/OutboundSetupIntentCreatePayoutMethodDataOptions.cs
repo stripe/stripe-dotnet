@@ -16,6 +16,13 @@ namespace Stripe.V2.MoneyManagement
         public OutboundSetupIntentCreatePayoutMethodDataBankAccountOptions BankAccount { get; set; }
 
         /// <summary>
+        /// The type specific details of the card payout method.
+        /// </summary>
+        [JsonProperty("card")]
+        [STJS.JsonPropertyName("card")]
+        public OutboundSetupIntentCreatePayoutMethodDataCardOptions Card { get; set; }
+
+        /// <summary>
         /// Open Enum. The type of payout method to be created.
         /// One of: <c>bank_account</c>, or <c>card</c>.
         ///

@@ -232,9 +232,17 @@ namespace Stripe
         [STJS.JsonPropertyName("us_bank_account")]
         public PaymentIntentPaymentMethodOptionsUsBankAccount UsBankAccount { get; set; }
 
+        [JsonProperty("vipps")]
+        [STJS.JsonPropertyName("vipps")]
+        public PaymentIntentPaymentMethodOptionsVipps Vipps { get; set; }
+
         [JsonProperty("wechat_pay")]
         [STJS.JsonPropertyName("wechat_pay")]
         public PaymentIntentPaymentMethodOptionsWechatPay WechatPay { get; set; }
+
+        [JsonProperty("wero")]
+        [STJS.JsonPropertyName("wero")]
+        public PaymentIntentPaymentMethodOptionsWero Wero { get; set; }
 
         [JsonProperty("zip")]
         [STJS.JsonPropertyName("zip")]

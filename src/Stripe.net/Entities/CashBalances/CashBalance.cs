@@ -22,8 +22,9 @@ namespace Stripe
         public string Object { get; set; }
 
         /// <summary>
-        /// A hash of all cash balances available to this customer. You cannot delete a customer
-        /// with any cash balances, even if the balance is 0. Amounts are represented in the <a
+        /// A hash of all cash balances available to this customer. You can't delete a customer that
+        /// has a positive cash balance in any currency. You can delete it after all of its cash
+        /// balances are 0. Amounts are represented in the <a
         /// href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a>.
         /// </summary>
         [JsonProperty("available")]
@@ -45,8 +46,8 @@ namespace Stripe
         public string CustomerAccount { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

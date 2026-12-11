@@ -10,8 +10,10 @@ namespace Stripe.Climate
     public class OrderCreateOptions : BaseOptions, IHasMetadata
     {
         /// <summary>
-        /// Requested amount of carbon removal units. Either this or <c>metric_tons</c> must be
-        /// specified.
+        /// Requested amount of carbon removal to purchase, in the order currency's smallest unit
+        /// (for example, 1000 for 10.00 USD), including fees. Stripe orders the largest quantity
+        /// that fits within this amount, so the order's total can differ from it slightly because
+        /// of currency rounding. Either this or <c>metric_tons</c> must be specified.
         /// </summary>
         [JsonProperty("amount")]
         [STJS.JsonPropertyName("amount")]

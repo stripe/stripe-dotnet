@@ -5,6 +5,9 @@ namespace Stripe
     using Stripe.Infrastructure;
     using STJS = System.Text.Json.Serialization;
 
+    /// <summary>
+    /// A Connect platform application.
+    /// </summary>
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
     public class Application : StripeEntity<Application>, IHasId, IHasObject
     {

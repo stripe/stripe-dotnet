@@ -54,6 +54,14 @@ namespace Stripe.V2.Core
         public AccountUpdateConfigurationRecipientCapabilitiesBankAccountsSepaOptions Sepa { get; set; }
 
         /// <summary>
+        /// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA
+        /// instant (real time) rails.
+        /// </summary>
+        [JsonProperty("sepa_instant")]
+        [STJS.JsonPropertyName("sepa_instant")]
+        public AccountUpdateConfigurationRecipientCapabilitiesBankAccountsSepaInstantOptions SepaInstant { get; set; }
+
+        /// <summary>
         /// Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
         /// </summary>
         [JsonProperty("swift")]

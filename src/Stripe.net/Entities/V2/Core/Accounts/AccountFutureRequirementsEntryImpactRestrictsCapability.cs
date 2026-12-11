@@ -15,8 +15,8 @@ namespace Stripe.V2.Core
         /// <c>automatic_indirect_tax</c>, <c>au_becs_debit_payments</c>,
         /// <c>bacs_debit_payments</c>, <c>bancontact_payments</c>, <c>bank_accounts.ach</c>,
         /// <c>bank_accounts.fedwire</c>, <c>bank_accounts.fps</c>, <c>bank_accounts.local</c>,
-        /// <c>bank_accounts.rtp</c>, <c>bank_accounts.sepa</c>, <c>bank_accounts.swift</c>,
-        /// <c>bank_accounts.wire</c>, <c>billie_payments</c>, <c>blik_payments</c>,
+        /// <c>bank_accounts.rtp</c>, <c>bank_accounts.sepa</c>, <c>bank_accounts.sepa_instant</c>,
+        /// <c>bank_accounts.swift</c>, <c>billie_payments</c>, <c>blik_payments</c>,
         /// <c>blik_recurring_payments</c>, <c>boleto_payments</c>, <c>cards</c>,
         /// <c>card_payments</c>, <c>cartes_bancaires_payments</c>, <c>cashapp_payments</c>,
         /// <c>eps_payments</c>, <c>fpx_payments</c>, <c>gb_bank_transfer_payments</c>,
@@ -31,8 +31,8 @@ namespace Stripe.V2.Core
         /// <c>revolut_pay_payments</c>, <c>samsung_pay_payments</c>, <c>satispay_payments</c>,
         /// <c>sepa_bank_transfer_payments</c>, <c>sepa_debit_payments</c>,
         /// <c>stripe_balance.payouts</c>, <c>stripe_balance.stripe_transfers</c>,
-        /// <c>swish_payments</c>, <c>twint_payments</c>, <c>us_bank_transfer_payments</c>, or
-        /// <c>zip_payments</c>.
+        /// <c>swish_payments</c>, <c>twint_payments</c>, <c>us_bank_transfer_payments</c>,
+        /// <c>wero_payments</c>, or <c>zip_payments</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

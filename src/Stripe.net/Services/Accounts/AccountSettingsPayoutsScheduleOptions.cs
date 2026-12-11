@@ -38,7 +38,7 @@ namespace Stripe
         /// The day of the month when available funds are paid out, specified as a number between
         /// 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead
         /// sent on the last day of a shorter month. Required and applicable only if <c>interval</c>
-        /// is <c>monthly</c>.
+        /// is <c>monthly</c> and <c>monthly_payout_days</c> is not set.
         /// </summary>
         [JsonProperty("monthly_anchor")]
         [STJS.JsonPropertyName("monthly_anchor")]
@@ -56,7 +56,8 @@ namespace Stripe
 
         /// <summary>
         /// The day of the week when available funds are paid out, specified as <c>monday</c>,
-        /// <c>tuesday</c>, etc. Required and applicable only if <c>interval</c> is <c>weekly</c>.
+        /// <c>tuesday</c>, etc. Required and applicable only if <c>interval</c> is <c>weekly</c>
+        /// and <c>weekly_payout_days</c> is not set.
         /// One of: <c>friday</c>, <c>monday</c>, <c>saturday</c>, <c>sunday</c>, <c>thursday</c>,
         /// <c>tuesday</c>, or <c>wednesday</c>.
         ///
@@ -69,7 +70,7 @@ namespace Stripe
         /// <summary>
         /// The days of the week when available funds are paid out, specified as an array, e.g.,
         /// [<c>monday</c>, <c>tuesday</c>]. Required and applicable only if <c>interval</c> is
-        /// <c>weekly</c>.
+        /// <c>weekly</c> and <c>weekly_anchor</c> is not set.
         /// One of: <c>friday</c>, <c>monday</c>, <c>thursday</c>, <c>tuesday</c>, or
         /// <c>wednesday</c>.
         ///

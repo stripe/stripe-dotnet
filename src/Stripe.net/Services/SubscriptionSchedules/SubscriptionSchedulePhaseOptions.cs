@@ -33,7 +33,7 @@ namespace Stripe
         /// the application owner's Stripe account. The request must be made by a platform account
         /// on a connected account in order to set an application fee percentage. For more
         /// information, see the application fees <a
-        /// href="https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions">documentation</a>.
+        /// href="https://docs.stripe.com/connect/subscriptions#collect-fees">documentation</a>.
         /// </summary>
         [JsonProperty("application_fee_percent")]
         [STJS.JsonPropertyName("application_fee_percent")]
@@ -114,7 +114,7 @@ namespace Stripe
         /// Rates will set the Subscription's <a
         /// href="https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates"><c>default_tax_rates</c></a>,
         /// which means they will be the Invoice's <a
-        /// href="https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates"><c>default_tax_rates</c></a>
+        /// href="https://docs.stripe.com/api/invoices/create#create-default_tax_rates"><c>default_tax_rates</c></a>
         /// for any Invoices issued by the Subscription during this Phase.
         /// </summary>
         [JsonProperty("default_tax_rates", NullValueHandling = NullValueHandling.Ignore)]

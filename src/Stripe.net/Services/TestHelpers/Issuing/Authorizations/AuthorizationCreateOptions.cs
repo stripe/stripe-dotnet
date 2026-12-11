@@ -82,7 +82,10 @@ namespace Stripe.TestHelpers.Issuing
         /// <summary>
         /// If set <c>true</c>, you may provide <a
         /// href="https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount">amount</a>
-        /// to control how much to hold for the authorization.
+        /// to approve a lower amount than requested. You can't approve more than the requested
+        /// amount, except for <a
+        /// href="https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations">fuel
+        /// dispenser status checks</a>.
         /// </summary>
         [JsonProperty("is_amount_controllable")]
         [STJS.JsonPropertyName("is_amount_controllable")]
@@ -109,7 +112,9 @@ namespace Stripe.TestHelpers.Issuing
 
         /// <summary>
         /// Details about the seller (grocery store, e-commerce website, etc.) where the card
-        /// authorization happened.
+        /// authorization happened. Provide <c>merchant_data.state</c> and
+        /// <c>merchant_data.postal_code</c> only if <c>merchant_data.country</c> is <c>US</c> or
+        /// <c>CA</c>, or they will be ignored.
         /// </summary>
         [JsonProperty("merchant_data")]
         [STJS.JsonPropertyName("merchant_data")]

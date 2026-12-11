@@ -11,6 +11,7 @@ namespace Stripe
         private V2.CommerceService commerce;
         private V2.CoreService core;
         private V2.MoneyManagementService moneyManagement;
+        private V2.SignalsService signals;
         private V2.TestHelperService testHelpers;
 
         internal V2Services(ApiRequestor requestor)
@@ -33,6 +34,9 @@ namespace Stripe
             this.Requestor);
 
         public virtual V2.MoneyManagementService MoneyManagement => this.moneyManagement ??= new V2.MoneyManagementService(
+            this.Requestor);
+
+        public virtual V2.SignalsService Signals => this.signals ??= new V2.SignalsService(
             this.Requestor);
 
         public virtual V2.TestHelperService TestHelpers => this.testHelpers ??= new V2.TestHelperService(

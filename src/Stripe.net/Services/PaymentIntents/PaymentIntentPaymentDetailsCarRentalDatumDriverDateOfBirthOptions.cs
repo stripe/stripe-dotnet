@@ -23,7 +23,7 @@ namespace Stripe
         public long? Month { get; set; }
 
         /// <summary>
-        /// Year of birth (must be greater than 1900).
+        /// Year of birth (1900 or later).
         /// </summary>
         [JsonProperty("year")]
         [STJS.JsonPropertyName("year")]

@@ -10,9 +10,9 @@ namespace Stripe.V2.MoneyManagement
     {
         /// <summary>
         /// Describes the currency to send to the recipient. If included, this currency must match a
-        /// currency supported by the destination. Can be omitted in the following cases: -
-        /// destination only supports one currency - destination supports multiple currencies and
-        /// one matches <c>from.currency</c> - destination supports multiple currencies and one
+        /// currency supported by the payout method. Can be omitted in the following cases: - payout
+        /// method only supports one currency - payout method supports multiple currencies and one
+        /// matches <c>from.currency</c> - payout method supports multiple currencies and one
         /// matches <c>amount.currency</c> When both <c>from.currency</c> and <c>amount.currency</c>
         /// are supported, Stripe selects <c>from.currency</c> to minimize currency conversion.
         /// </summary>

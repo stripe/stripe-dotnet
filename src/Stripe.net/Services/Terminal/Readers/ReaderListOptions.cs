@@ -9,6 +9,20 @@ namespace Stripe.Terminal
     public class ReaderListOptions : ListOptions
     {
         /// <summary>
+        /// Filters readers by deployment details.
+        /// </summary>
+        [JsonProperty("deployment_details")]
+        [STJS.JsonPropertyName("deployment_details")]
+        public ReaderDeploymentDetailsOptions DeploymentDetails { get; set; }
+
+        /// <summary>
+        /// Filters readers by device deploy group.
+        /// </summary>
+        [JsonProperty("device_deploy_group")]
+        [STJS.JsonPropertyName("device_deploy_group")]
+        public string DeviceDeployGroup { get; set; }
+
+        /// <summary>
         /// Filters readers by device type.
         /// One of: <c>bbpos_chipper2x</c>, <c>bbpos_wisepad3</c>, <c>bbpos_wisepos_e</c>,
         /// <c>mobile_phone_reader</c>, <c>simulated_stripe_s700</c>, <c>simulated_stripe_s710</c>,
