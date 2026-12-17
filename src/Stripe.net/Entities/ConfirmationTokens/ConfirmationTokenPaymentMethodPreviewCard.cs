@@ -121,6 +121,14 @@ namespace Stripe
         public string Last4 { get; set; }
 
         /// <summary>
+        /// If this card has a network token credential, this contains the details of the network
+        /// token credential.
+        /// </summary>
+        [JsonProperty("network_token")]
+        [STJS.JsonPropertyName("network_token")]
+        public ConfirmationTokenPaymentMethodPreviewCardNetworkToken NetworkToken { get; set; }
+
+        /// <summary>
         /// Contains information about card networks that can be used to process the payment.
         /// </summary>
         [JsonProperty("networks")]

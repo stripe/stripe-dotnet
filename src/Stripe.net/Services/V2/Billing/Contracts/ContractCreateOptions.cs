@@ -10,40 +10,53 @@ namespace Stripe.V2.Billing
     public class ContractCreateOptions : BaseOptions, IHasMetadata
     {
         /// <summary>
-        /// The billing cycle anchor for the contract. If not provided, defaults to the pricing line
-        /// start time. It is only at the top-level of the contract with no option to override at
-        /// the pricing line level.
+        /// The reference time that sets the billing times of the contract's recurring prices. For
+        /// example, use <c>{type: "config", config: {day_of_month: 1}}</c> to bill on the first day
+        /// of each month. If you omit it, each recurring price term bills from its own start time.
+        /// The anchor applies to all <c>recurring_price</c> terms of the contract.
         /// </summary>
         [JsonProperty("billing_cycle_anchor")]
         [STJS.JsonPropertyName("billing_cycle_anchor")]
         public ContractCreateBillingCycleAnchorOptions BillingCycleAnchor { get; set; }
 
         /// <summary>
-        /// The billing settings for the contract.
+        /// The billing settings for the contract. In the flat format, omitting these settings or
+        /// collection_method defaults collection_method to charge_automatically.
         /// </summary>
         [JsonProperty("billing_settings")]
         [STJS.JsonPropertyName("billing_settings")]
         public ContractCreateBillingSettingsOptions BillingSettings { get; set; }
 
         /// <summary>
-        /// A unique user-provided contract number e.g. C-2026-0001. Maximum length of 200
-        /// characters.
+        /// Your own reference number for the contract, for example <c>C-2026-0001</c>. It must be
+        /// unique among your <c>draft</c> and <c>active</c> contracts. When a contract ends or is
+        /// canceled, you can use its number again. Maximum length of 200 characters.
         /// </summary>
         [JsonProperty("contract_number")]
         [STJS.JsonPropertyName("contract_number")]
         public string ContractNumber { get; set; }
 
         /// <summary>
-        /// Currency of the contract.
+        /// Three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO currency
+        /// code</a>, in lowercase, for example <c>usd</c>. All prices on the contract must support
+        /// this currency. You can't change it later.
         /// </summary>
         [JsonProperty("currency")]
         [STJS.JsonPropertyName("currency")]
         public string Currency { get; set; }
 
         /// <summary>
-        /// Additional fields to include in the response.
-        /// One of: <c>billing_settings</c>, <c>one_time_fees</c>, <c>pricing_lines</c>,
-        /// <c>pricing_overrides</c>, or <c>terms</c>.
+        /// The contract's customer ID, for example <c>cus_123</c>.
+        /// </summary>
+        [JsonProperty("customer")]
+        [STJS.JsonPropertyName("customer")]
+        public string Customer { get; set; }
+
+        /// <summary>
+        /// Extra data to add to the response. The response doesn't contain the contract's terms or
+        /// billing settings unless you include them. For example, pass <c>include: ["terms"]</c> to
+        /// get the terms.
+        /// One of: <c>billing_settings</c>, or <c>terms</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -52,14 +65,20 @@ namespace Stripe.V2.Billing
         public List<string> Include { get; set; }
 
         /// <summary>
-        /// Set of key-value pairs that you can attach to an object.
+        /// Set of <a href="https://stripe.com/docs/api/metadata">key-value pairs</a> that you can
+        /// attach to an object.
         /// </summary>
         [JsonProperty("metadata")]
         [STJS.JsonPropertyName("metadata")]
         public Dictionary<string, string> Metadata { get; set; }
 
         /// <summary>
-        /// Terms to create with the contract.
+        /// The terms of the agreement. Each term is one part of the deal. For example, to bill 50
+        /// seats at a monthly price for one year with 20% off the first three months, send two
+        /// terms: a <c>recurring_price</c> term with a <c>quantity</c> of <c>"50"</c> that ends one
+        /// year after it starts, and a <c>pricing_override</c> term of type <c>multiply</c> with a
+        /// <c>factor</c> of <c>"0.8"</c> that ends three months after it starts. You can add,
+        /// change, and remove terms later with the Update contract endpoint.
         /// </summary>
         [JsonProperty("terms")]
         [STJS.JsonPropertyName("terms")]

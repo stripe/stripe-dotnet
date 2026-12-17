@@ -10,10 +10,18 @@ namespace Stripe.V2.Billing
     public class ContractTerms : StripeEntity<ContractTerms>
     {
         /// <summary>
-        /// All terms in display order.
+        /// The terms.
         /// </summary>
         [JsonProperty("data")]
         [STJS.JsonPropertyName("data")]
         public List<ContractTerm> Data { get; set; }
+
+        /// <summary>
+        /// Whether the contract has more terms than this list includes. Use the List contract terms
+        /// API to get more terms.
+        /// </summary>
+        [JsonProperty("has_more")]
+        [STJS.JsonPropertyName("has_more")]
+        public bool HasMore { get; set; }
     }
 }

@@ -42,7 +42,7 @@ namespace Stripe.V2.Billing
 
         /// <summary>
         /// Type of the action details.
-        /// One of: <c>pricing_plan_subscription_details</c>, or <c>v1_subscription_details</c>.
+        /// One of: <c>pricing_plan_subscription_details</c>, or <c>subscription_details</c>.
         /// </summary>
         [JsonProperty("type")]
         [STJS.JsonPropertyName("type")]

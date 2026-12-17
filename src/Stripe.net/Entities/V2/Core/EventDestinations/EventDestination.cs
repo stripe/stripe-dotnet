@@ -70,6 +70,23 @@ namespace Stripe.V2.Core
         public List<string> EnabledEvents { get; set; }
 
         /// <summary>
+        /// Filters that decide whether an event is delivered to this destination, keyed by event
+        /// type. An empty object means every enabled event is delivered.
+        /// </summary>
+        [JsonProperty("event_filters")]
+        [STJS.JsonPropertyName("event_filters")]
+        public Dictionary<string, EventDestinationEventFilters> EventFilters { get; set; }
+
+        /// <summary>
+        /// The Stripe API version at which every expression in event_filters is compiled and
+        /// evaluated. Null until the first filter is added, and retained after every filter is
+        /// removed.
+        /// </summary>
+        [JsonProperty("event_filters_api_version")]
+        [STJS.JsonPropertyName("event_filters_api_version")]
+        public string EventFiltersApiVersion { get; set; }
+
+        /// <summary>
         /// Whether to deliver as snapshot or thin events.
         /// One of: <c>snapshot</c>, or <c>thin</c>.
         /// </summary>

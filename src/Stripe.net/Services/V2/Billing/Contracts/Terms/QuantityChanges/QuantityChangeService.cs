@@ -21,7 +21,10 @@ namespace Stripe.V2.Billing.Contracts.Terms
         }
 
         /// <summary>
-        /// List quantity changes for a licensed recurring-price term.
+        /// Returns the quantity history of a <c>recurring_price</c> term that uses a licensed
+        /// (per-seat) price. Each entry shows a quantity and the time it takes effect, ordered by
+        /// <c>effective_at</c>. For example, a term that started with 50 seats and later grew to 60
+        /// seats has two entries.
         /// </summary>
         public virtual V2.StripeList<V2.Billing.ContractTermQuantityChange> ListContractTermQuantityChanges(string parentId, string id, QuantityChangeListContractTermQuantityChangesOptions options = null, RequestOptions requestOptions = null)
         {
@@ -29,7 +32,10 @@ namespace Stripe.V2.Billing.Contracts.Terms
         }
 
         /// <summary>
-        /// List quantity changes for a licensed recurring-price term.
+        /// Returns the quantity history of a <c>recurring_price</c> term that uses a licensed
+        /// (per-seat) price. Each entry shows a quantity and the time it takes effect, ordered by
+        /// <c>effective_at</c>. For example, a term that started with 50 seats and later grew to 60
+        /// seats has two entries.
         /// </summary>
         public virtual Task<V2.StripeList<V2.Billing.ContractTermQuantityChange>> ListContractTermQuantityChangesAsync(string parentId, string id, QuantityChangeListContractTermQuantityChangesOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -37,7 +43,10 @@ namespace Stripe.V2.Billing.Contracts.Terms
         }
 
         /// <summary>
-        /// List quantity changes for a licensed recurring-price term.
+        /// Returns the quantity history of a <c>recurring_price</c> term that uses a licensed
+        /// (per-seat) price. Each entry shows a quantity and the time it takes effect, ordered by
+        /// <c>effective_at</c>. For example, a term that started with 50 seats and later grew to 60
+        /// seats has two entries.
         /// </summary>
         public virtual IEnumerable<V2.Billing.ContractTermQuantityChange> ListContractTermQuantityChangesAutoPaging(string parentId, string id, QuantityChangeListContractTermQuantityChangesOptions options = null, RequestOptions requestOptions = null)
         {
@@ -45,7 +54,10 @@ namespace Stripe.V2.Billing.Contracts.Terms
         }
 
         /// <summary>
-        /// List quantity changes for a licensed recurring-price term.
+        /// Returns the quantity history of a <c>recurring_price</c> term that uses a licensed
+        /// (per-seat) price. Each entry shows a quantity and the time it takes effect, ordered by
+        /// <c>effective_at</c>. For example, a term that started with 50 seats and later grew to 60
+        /// seats has two entries.
         /// </summary>
         public virtual IAsyncEnumerable<V2.Billing.ContractTermQuantityChange> ListContractTermQuantityChangesAutoPagingAsync(string parentId, string id, QuantityChangeListContractTermQuantityChangesOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

@@ -10,14 +10,15 @@ namespace Stripe.V2.Billing
     public class ContractTermScheduledFeeBillSchedule : StripeEntity<ContractTermScheduledFeeBillSchedule>
     {
         /// <summary>
-        /// Scheduled installments and billed history.
+        /// The payments, with the amount and bill time of each. Payments that Stripe already billed
+        /// stay in the list.
         /// </summary>
         [JsonProperty("custom")]
         [STJS.JsonPropertyName("custom")]
         public List<ContractTermScheduledFeeBillScheduleCustom> Custom { get; set; }
 
         /// <summary>
-        /// The type of billing schedule.
+        /// The kind of schedule. With <c>custom</c>, each payment is listed in <c>custom</c>.
         /// One of: <c>custom</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

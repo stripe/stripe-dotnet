@@ -10,7 +10,7 @@ namespace Stripe.Tax
     public class CalculationLineItemOptions : INestedOptions, IHasMetadata
     {
         /// <summary>
-        /// A positive integer representing the line item's total price in the <a
+        /// A non-negative integer representing the line item's total price in the <a
         /// href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>. If
         /// <c>tax_behavior=inclusive</c>, then this amount includes taxes. Otherwise, taxes are
         /// calculated on top of this amount.
@@ -29,8 +29,7 @@ namespace Stripe.Tax
         public Dictionary<string, string> Metadata { get; set; }
 
         /// <summary>
-        /// A tax location ID. Depending on the <a
-        /// href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+        /// A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
         /// code</a>, this is required, optional, or not supported.
         /// </summary>
         [JsonProperty("performance_location")]

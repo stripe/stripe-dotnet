@@ -45,7 +45,7 @@ namespace Stripe
         /// <summary>
         /// The customer-facing code. Regardless of case, this code must be unique across all active
         /// promotion codes for each customer. Valid characters are lower case letters (a-z), upper
-        /// case letters (A-Z), digits (0-9), and dashes (-).
+        /// case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
         /// </summary>
         [JsonProperty("code")]
         [STJS.JsonPropertyName("code")]

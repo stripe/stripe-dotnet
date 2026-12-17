@@ -69,6 +69,10 @@ namespace Stripe
         [STJS.JsonPropertyName("redirect_to_url")]
         public PaymentIntentNextActionRedirectToUrl RedirectToUrl { get; set; }
 
+        [JsonProperty("swish_await_authorization")]
+        [STJS.JsonPropertyName("swish_await_authorization")]
+        public PaymentIntentNextActionSwishAwaitAuthorization SwishAwaitAuthorization { get; set; }
+
         [JsonProperty("swish_handle_redirect_or_display_qr_code")]
         [STJS.JsonPropertyName("swish_handle_redirect_or_display_qr_code")]
         public PaymentIntentNextActionSwishHandleRedirectOrDisplayQrCode SwishHandleRedirectOrDisplayQrCode { get; set; }

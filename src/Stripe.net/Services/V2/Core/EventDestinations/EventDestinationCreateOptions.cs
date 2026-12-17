@@ -38,6 +38,23 @@ namespace Stripe.V2.Core
         public List<string> EnabledEvents { get; set; }
 
         /// <summary>
+        /// Filters keyed by event type. Omit this field or pass an empty object to deliver every
+        /// enabled event. Null is invalid.
+        /// </summary>
+        [JsonProperty("event_filters")]
+        [STJS.JsonPropertyName("event_filters")]
+        public Dictionary<string, EventDestinationCreateEventFiltersOptions> EventFilters { get; set; }
+
+        /// <summary>
+        /// Stripe API version used to compile every filter. Defaults to the request Stripe-Version
+        /// when omitted. Only released GA versions from 2026-03-25.dahlia through the latest
+        /// released GA version are accepted.
+        /// </summary>
+        [JsonProperty("event_filters_api_version")]
+        [STJS.JsonPropertyName("event_filters_api_version")]
+        public string EventFiltersApiVersion { get; set; }
+
+        /// <summary>
         /// Whether to deliver as snapshot or thin events.
         /// One of: <c>snapshot</c>, or <c>thin</c>.
         /// </summary>
@@ -90,6 +107,16 @@ namespace Stripe.V2.Core
         [JsonProperty("snapshot_api_version")]
         [STJS.JsonPropertyName("snapshot_api_version")]
         public string SnapshotApiVersion { get; set; }
+
+        /// <summary>
+        /// The initial status of the destination. Defaults to <c>enabled</c>. A destination created
+        /// as <c>disabled</c> receives no delivery attempts until it is enabled. After creation,
+        /// use the enable and disable actions to change the status.
+        /// One of: <c>disabled</c>, or <c>enabled</c>.
+        /// </summary>
+        [JsonProperty("status")]
+        [STJS.JsonPropertyName("status")]
+        public string Status { get; set; }
 
         /// <summary>
         /// The delivery transport. Chosen when the destination is created and cannot be changed by

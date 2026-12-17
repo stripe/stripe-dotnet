@@ -9,9 +9,9 @@ namespace Stripe.V2.Billing
     public class BillSettingVersionCalculationTax : StripeEntity<BillSettingVersionCalculationTax>
     {
         /// <summary>
-        /// Determines if tax is calculated automatically based on a PTC or manually based on rules
-        /// defined by the business. Defaults to "manual".
-        /// One of: <c>automatic</c>, or <c>manual</c>.
+        /// Determines how tax is calculated. Create and update requests accept "automatic" or
+        /// "manual" and default to "manual".
+        /// One of: <c>automatic</c>, <c>manual</c>, or <c>off</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

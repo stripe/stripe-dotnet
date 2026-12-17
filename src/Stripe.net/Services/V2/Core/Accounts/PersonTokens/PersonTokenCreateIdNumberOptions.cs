@@ -25,8 +25,8 @@ namespace Stripe.V2.Core.Accounts
         /// <c>my_nric</c>, <c>mz_nuit</c>, <c>ng_nin</c>, <c>nl_bsn</c>, <c>no_nin</c>,
         /// <c>nz_ird</c>, <c>pa_ruc</c>, <c>pe_dni</c>, <c>ph_tin</c>, <c>pk_cnic</c>,
         /// <c>pk_snic</c>, <c>pl_pesel</c>, <c>pt_nif</c>, <c>py_ruc</c>, <c>ro_cnp</c>,
-        /// <c>sa_tin</c>, <c>se_pin</c>, <c>sg_fin</c>, <c>sg_nric</c>, <c>si_pin</c>,
-        /// <c>sk_dic</c>, <c>sv_nit</c>, <c>th_lc</c>, <c>th_pin</c>, <c>tr_tin</c>,
+        /// <c>rs_jmbg</c>, <c>sa_tin</c>, <c>se_pin</c>, <c>sg_fin</c>, <c>sg_nric</c>,
+        /// <c>si_pin</c>, <c>sk_dic</c>, <c>sv_nit</c>, <c>th_lc</c>, <c>th_pin</c>, <c>tr_tin</c>,
         /// <c>us_itin</c>, <c>us_itin_last_4</c>, <c>us_ssn</c>, <c>us_ssn_last_4</c>,
         /// <c>uy_dni</c>, <c>vg_pp</c>, or <c>za_id</c>.
         ///

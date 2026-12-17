@@ -9,6 +9,15 @@ namespace Stripe.TestHelpers.Issuing
     public class AuthorizationCaptureOptions : BaseOptions
     {
         /// <summary>
+        /// Details about ATM activity to simulate on the capture Transaction. Omitted or null
+        /// fields fall back to the Authorization's <c>atm_data</c>. Only allowed when the
+        /// Authorization's <c>merchant_data.category</c> is <c>automated_cash_disburse</c>.
+        /// </summary>
+        [JsonProperty("atm_data")]
+        [STJS.JsonPropertyName("atm_data")]
+        public AuthorizationAtmDataOptions AtmData { get; set; }
+
+        /// <summary>
         /// The amount to capture from the authorization. If not provided, the full amount of the
         /// authorization will be captured. This amount is in the authorization currency and in the
         /// <a href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a>.

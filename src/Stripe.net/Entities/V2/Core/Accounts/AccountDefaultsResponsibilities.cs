@@ -9,6 +9,15 @@ namespace Stripe.V2.Core
     public class AccountDefaultsResponsibilities : StripeEntity<AccountDefaultsResponsibilities>
     {
         /// <summary>
+        /// The application that controls this account, relative to the caller. Null when no
+        /// application controls the account.
+        /// One of: <c>other</c>, or <c>self</c>.
+        /// </summary>
+        [JsonProperty("application_controller")]
+        [STJS.JsonPropertyName("application_controller")]
+        public string ApplicationController { get; set; }
+
+        /// <summary>
         /// Controls who pays Stripe fees for direct charges and other pricing-control-eligible
         /// Stripe products. For new integrations, setting <c>losses_collector=application</c>
         /// requires <c>fees_collector=application</c>; legacy Custom and Express accounts can also

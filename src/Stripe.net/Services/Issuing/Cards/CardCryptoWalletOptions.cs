@@ -9,14 +9,16 @@ namespace Stripe.Issuing
     public class CardCryptoWalletOptions : INestedOptions
     {
         /// <summary>
-        /// The public address of the crypto wallet.
+        /// Updates the public address of the card's crypto wallet. Omit to keep the current
+        /// address.
         /// </summary>
         [JsonProperty("address")]
         [STJS.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
-        /// The blockchain network the wallet is on.
+        /// Updates the blockchain network of the card's crypto wallet. Omit to keep the current
+        /// chain.
         /// </summary>
         [JsonProperty("chain")]
         [STJS.JsonPropertyName("chain")]
@@ -24,7 +26,7 @@ namespace Stripe.Issuing
 
         /// <summary>
         /// Updates the crypto wallet's funding currency for subsequent card movements. This doesn't
-        /// convert existing balances or change the wallet's address, chain, or type.
+        /// convert existing balances or change the wallet's type.
         /// </summary>
         [JsonProperty("currency")]
         [STJS.JsonPropertyName("currency")]

@@ -13,10 +13,10 @@ namespace Stripe
         private Dictionary<string, string> metadata;
 
         /// <summary>
-        /// A positive integer in the <a
-        /// href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a>
-        /// representing how much of this payment to refund. Can refund only up to the remaining,
-        /// unrefunded amount of the payment.
+        /// The amount to refund, as an object with <c>currency</c> and a positive integer
+        /// <c>value</c> in the <a href="https://docs.stripe.com/currencies#zero-decimal">smallest
+        /// currency unit</a>. Can refund only up to the remaining, unrefunded amount of the
+        /// payment.
         /// </summary>
         [JsonProperty("amount")]
         [STJS.JsonPropertyName("amount")]

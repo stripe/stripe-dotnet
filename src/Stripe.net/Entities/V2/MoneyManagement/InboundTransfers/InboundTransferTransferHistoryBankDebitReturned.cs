@@ -9,6 +9,13 @@ namespace Stripe.V2.MoneyManagement
     public class InboundTransferTransferHistoryBankDebitReturned : StripeEntity<InboundTransferTransferHistoryBankDebitReturned>
     {
         /// <summary>
+        /// The return code reported by the bank, such as <c>R02</c>.
+        /// </summary>
+        [JsonProperty("return_code")]
+        [STJS.JsonPropertyName("return_code")]
+        public string ReturnCode { get; set; }
+
+        /// <summary>
         /// Open Enum. The return reason for the returned InboundTransfer.
         /// One of: <c>bank_account_closed</c>, <c>bank_account_not_found</c>,
         /// <c>bank_debit_could_not_be_processed</c>, <c>bank_debit_not_authorized</c>, or

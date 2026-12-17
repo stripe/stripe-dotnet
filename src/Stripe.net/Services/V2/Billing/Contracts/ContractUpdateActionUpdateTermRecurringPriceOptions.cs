@@ -9,16 +9,18 @@ namespace Stripe.V2.Billing
     public class ContractUpdateActionUpdateTermRecurringPriceOptions : INestedOptions
     {
         /// <summary>
-        /// Omission leaves the end unchanged; never requests an open end.
+        /// A new end time. For example, use <c>{type: "now"}</c> to end the term at the current
+        /// time, or <c>{type: "never"}</c> to remove its end date.
         /// </summary>
         [JsonProperty("ends_at")]
         [STJS.JsonPropertyName("ends_at")]
         public ContractUpdateActionUpdateTermRecurringPriceEndsAtOptions EndsAt { get; set; }
 
         /// <summary>
-        /// Update an active term's licensed quantity at the contract's current clock time, or an
-        /// unstarted term's initial quantity, preserving its ID. Ended terms cannot change
-        /// quantity.
+        /// The new number of units, for example <c>"60"</c> for 60 seats. For a term that has
+        /// started, the new quantity takes effect at the current time, and Stripe prorates the
+        /// change. For a term that hasn't started, this changes its starting quantity. You can't
+        /// change the quantity of a term that has ended.
         /// </summary>
         [JsonProperty("quantity")]
         [JsonConverter(typeof(DecimalStringConverter))]
@@ -27,7 +29,7 @@ namespace Stripe.V2.Billing
         public decimal? Quantity { get; set; }
 
         /// <summary>
-        /// Reschedule an unstarted term in place.
+        /// A new start time. You can change it only before the term starts.
         /// </summary>
         [JsonProperty("starts_at")]
         [STJS.JsonPropertyName("starts_at")]

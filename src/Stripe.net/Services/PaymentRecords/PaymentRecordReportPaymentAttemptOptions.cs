@@ -20,6 +20,16 @@ namespace Stripe
         public PaymentRecordCanceledOptions Canceled { get; set; }
 
         /// <summary>
+        /// Indicates whether the customer was present in your checkout flow during this payment.
+        /// One of: <c>off_session</c>, or <c>on_session</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
+        /// </summary>
+        [JsonProperty("customer_presence")]
+        [STJS.JsonPropertyName("customer_presence")]
+        public string CustomerPresence { get; set; }
+
+        /// <summary>
         /// An arbitrary string attached to the object. Often useful for displaying to users.
         /// </summary>
         [JsonProperty("description")]

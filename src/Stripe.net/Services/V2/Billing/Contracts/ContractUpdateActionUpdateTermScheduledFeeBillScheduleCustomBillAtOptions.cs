@@ -18,7 +18,8 @@ namespace Stripe.V2.Billing
         public DateTime? Timestamp { get; set; }
 
         /// <summary>
-        /// The type of the bill_at.
+        /// How to set the bill time. Use <c>now</c> to bill at the current time, or
+        /// <c>timestamp</c> to bill at a specific time.
         /// One of: <c>now</c>, or <c>timestamp</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

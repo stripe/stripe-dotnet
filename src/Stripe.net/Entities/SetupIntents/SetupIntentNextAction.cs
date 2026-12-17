@@ -25,6 +25,14 @@ namespace Stripe
         [STJS.JsonPropertyName("redirect_to_url")]
         public SetupIntentNextActionRedirectToUrl RedirectToUrl { get; set; }
 
+        [JsonProperty("swish_await_authorization")]
+        [STJS.JsonPropertyName("swish_await_authorization")]
+        public SetupIntentNextActionSwishAwaitAuthorization SwishAwaitAuthorization { get; set; }
+
+        [JsonProperty("swish_handle_redirect_or_display_qr_code")]
+        [STJS.JsonPropertyName("swish_handle_redirect_or_display_qr_code")]
+        public SetupIntentNextActionSwishHandleRedirectOrDisplayQrCode SwishHandleRedirectOrDisplayQrCode { get; set; }
+
         /// <summary>
         /// Type of the next action to perform. Refer to the other child attributes under
         /// <c>next_action</c> for available values. Examples include: <c>redirect_to_url</c>,

@@ -14,7 +14,8 @@ namespace Stripe
         private List<InvoiceRenderingTemplateSummaryItemPolicyOptions> summaryItemPolicies;
 
         /// <summary>
-        /// Controls how individual line items are displayed on the invoice, visible to customers.
+        /// Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual
+        /// line items are displayed on the invoice, visible to customers.
         /// </summary>
         [JsonProperty("line_item_policy", NullValueHandling = NullValueHandling.Ignore)]
         [STJS.JsonPropertyName("line_item_policy")]
@@ -62,9 +63,10 @@ namespace Stripe
         public InvoiceRenderingTemplateRenderingSettingsOptions RenderingSettings { get; set; }
 
         /// <summary>
-        /// Controls the grouping of line items into summary items which are displayed on the
-        /// invoice, visible to customers. The policies are applied in order - only ungrouped line
-        /// items from the previous policy are considered by the following policies.
+        /// Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of
+        /// line items into summary items which are displayed on the invoice, visible to customers.
+        /// The policies are applied in order - only ungrouped line items from the previous policy
+        /// are considered by the following policies.
         /// </summary>
         [JsonProperty("summary_item_policies", NullValueHandling = NullValueHandling.Ignore)]
         [STJS.JsonPropertyName("summary_item_policies")]

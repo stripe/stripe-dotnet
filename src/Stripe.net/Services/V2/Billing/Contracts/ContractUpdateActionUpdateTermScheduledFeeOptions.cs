@@ -9,14 +9,15 @@ namespace Stripe.V2.Billing
     public class ContractUpdateActionUpdateTermScheduledFeeOptions : INestedOptions
     {
         /// <summary>
-        /// Replace remaining unbilled installments. Billed entries remain immutable.
+        /// A new list of the payments that Stripe hasn't billed yet. It replaces all unbilled
+        /// payments. Payments that Stripe already billed can't change.
         /// </summary>
         [JsonProperty("bill_schedule")]
         [STJS.JsonPropertyName("bill_schedule")]
         public ContractUpdateActionUpdateTermScheduledFeeBillScheduleOptions BillSchedule { get; set; }
 
         /// <summary>
-        /// Informational service period; cannot change historical billing.
+        /// A new service period.
         /// </summary>
         [JsonProperty("service_period")]
         [STJS.JsonPropertyName("service_period")]

@@ -9,22 +9,24 @@ namespace Stripe.V2.Billing
     public class ContractTermScheduledFee : StripeEntity<ContractTermScheduledFee>
     {
         /// <summary>
-        /// Explicit bill dates and amounts, including billed history.
+        /// The payments of the fee, with the amount and bill time of each. Payments that Stripe
+        /// already billed stay in the list.
         /// </summary>
         [JsonProperty("bill_schedule")]
         [STJS.JsonPropertyName("bill_schedule")]
         public ContractTermScheduledFeeBillSchedule BillSchedule { get; set; }
 
         /// <summary>
-        /// The V1 Product being billed.
+        /// The ID of the product that the fee bills, for example <c>prod_123</c>.
         /// </summary>
         [JsonProperty("product")]
         [STJS.JsonPropertyName("product")]
         public string Product { get; set; }
 
         /// <summary>
-        /// Informational invoice and revenue-recognition period with timestamp objects; does not
-        /// affect billing or proration.
+        /// The period that the fee pays for, for example the year of onboarding support that a
+        /// setup fee covers. Stripe shows this period on the invoice and uses it for revenue
+        /// recognition.
         /// </summary>
         [JsonProperty("service_period")]
         [STJS.JsonPropertyName("service_period")]

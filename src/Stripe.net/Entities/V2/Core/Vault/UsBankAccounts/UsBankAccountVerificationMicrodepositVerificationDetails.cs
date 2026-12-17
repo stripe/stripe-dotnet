@@ -17,7 +17,7 @@ namespace Stripe.V2.Core.Vault
         public DateTime Expires { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
-        /// Microdeposit type can be amounts or descriptor_type.
+        /// Microdeposit type can be <c>amounts</c> or <c>descriptor_code</c>.
         /// One of: <c>amounts</c>, or <c>descriptor_code</c>.
         /// </summary>
         [JsonProperty("microdeposit_type")]

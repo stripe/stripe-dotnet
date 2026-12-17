@@ -11,8 +11,9 @@ namespace Stripe.Tax
     {
         /// <summary>
         /// The amount to reverse, in the <a
-        /// href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in
-        /// negative.
+        /// href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+        /// negative integer or zero. At least one of <c>amount</c> or <c>amount_tax</c> must be
+        /// nonzero.
         /// </summary>
         [JsonProperty("amount")]
         [STJS.JsonPropertyName("amount")]
@@ -20,8 +21,9 @@ namespace Stripe.Tax
 
         /// <summary>
         /// The amount of tax to reverse, in the <a
-        /// href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a> in
-        /// negative.
+        /// href="https://docs.stripe.com/currencies#minor-units">smallest currency unit</a>, as a
+        /// negative integer or zero. At least one of <c>amount</c> or <c>amount_tax</c> must be
+        /// nonzero.
         /// </summary>
         [JsonProperty("amount_tax")]
         [STJS.JsonPropertyName("amount_tax")]

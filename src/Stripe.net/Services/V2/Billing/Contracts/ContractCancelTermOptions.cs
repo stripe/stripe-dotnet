@@ -9,7 +9,9 @@ namespace Stripe.V2.Billing
     public class ContractCancelTermOptions : INestedOptions
     {
         /// <summary>
-        /// Falls back to the contract cancellation's top-level proration behavior.
+        /// Whether Stripe prorates charges for partial service periods of this term:
+        /// <c>prorated</c> or <c>none</c>. If you omit it, Stripe uses the top-level
+        /// <c>proration_behavior</c> of the request.
         /// One of: <c>none</c>, or <c>prorated</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
@@ -19,7 +21,7 @@ namespace Stripe.V2.Billing
         public string ProrationBehavior { get; set; }
 
         /// <summary>
-        /// Select a term by ID or its unique lookup key.
+        /// The term that this setting applies to, by ID or <c>lookup_key</c>.
         /// </summary>
         [JsonProperty("term")]
         [STJS.JsonPropertyName("term")]

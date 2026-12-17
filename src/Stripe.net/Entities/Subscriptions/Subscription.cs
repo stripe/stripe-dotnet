@@ -169,6 +169,13 @@ namespace Stripe
         public SubscriptionCancellationDetails CancellationDetails { get; set; }
 
         /// <summary>
+        /// Details about collection issues that require attention on this subscription.
+        /// </summary>
+        [JsonProperty("collection_details")]
+        [STJS.JsonPropertyName("collection_details")]
+        public SubscriptionCollectionDetails CollectionDetails { get; set; }
+
+        /// <summary>
         /// Either <c>charge_automatically</c>, or <c>send_invoice</c>. When charging automatically,
         /// Stripe will attempt to pay this subscription at the end of the cycle using the default
         /// source attached to the customer. When sending an invoice, Stripe will email your

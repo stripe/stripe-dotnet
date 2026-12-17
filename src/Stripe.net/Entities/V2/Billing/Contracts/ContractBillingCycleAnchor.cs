@@ -10,7 +10,9 @@ namespace Stripe.V2.Billing
     public class ContractBillingCycleAnchor : StripeEntity<ContractBillingCycleAnchor>
     {
         /// <summary>
-        /// The billing cycle anchor as a UTC timestamp.
+        /// The anchor time. Recurring prices bill at this time of day, on the same day of each
+        /// interval. For example, a monthly price with an anchor on the 15th bills on the 15th of
+        /// each month.
         /// </summary>
         [JsonProperty("timestamp")]
         [STJS.JsonPropertyName("timestamp")]

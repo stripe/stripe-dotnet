@@ -39,7 +39,8 @@ namespace Stripe
         public DateTime Created { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
-        /// The policy that controls how individual line items are rendered.
+        /// Deprecated: use rendering_settings.line_items.hidden_if_zero. The policy that controls
+        /// how individual line items are rendered.
         /// </summary>
         [JsonProperty("line_item_policy")]
         [STJS.JsonPropertyName("line_item_policy")]
@@ -84,7 +85,8 @@ namespace Stripe
         public string Status { get; set; }
 
         /// <summary>
-        /// The policies that control how line items are grouped into summary items.
+        /// Deprecated: use rendering_settings.line_items.summary_items. The policies that control
+        /// how line items are grouped into summary items.
         /// </summary>
         [JsonProperty("summary_item_policies")]
         [STJS.JsonPropertyName("summary_item_policies")]

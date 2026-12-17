@@ -226,6 +226,13 @@ namespace Stripe.V2.Core
         public AccountUpdateConfigurationMerchantCapabilitiesMobilepayPaymentsOptions MobilepayPayments { get; set; }
 
         /// <summary>
+        /// Allow the merchant to process Momo payments.
+        /// </summary>
+        [JsonProperty("momo_payments")]
+        [STJS.JsonPropertyName("momo_payments")]
+        public AccountUpdateConfigurationMerchantCapabilitiesMomoPaymentsOptions MomoPayments { get; set; }
+
+        /// <summary>
         /// Allow the merchant to process Multibanco payments.
         /// </summary>
         [JsonProperty("multibanco_payments")]

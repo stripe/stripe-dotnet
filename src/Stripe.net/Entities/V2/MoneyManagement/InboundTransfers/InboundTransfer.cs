@@ -83,14 +83,6 @@ namespace Stripe.V2.MoneyManagement
         public InboundTransferNetworkDetails NetworkDetails { get; set; }
 
         /// <summary>
-        /// A hosted transaction receipt URL that is provided when money movement is considered
-        /// regulated under Stripe's money transmission licenses.
-        /// </summary>
-        [JsonProperty("receipt_url")]
-        [STJS.JsonPropertyName("receipt_url")]
-        public string ReceiptUrl { get; set; }
-
-        /// <summary>
         /// The statement descriptor surfaced on the payer's bank statement. Echoes the submitted
         /// value.
         /// </summary>

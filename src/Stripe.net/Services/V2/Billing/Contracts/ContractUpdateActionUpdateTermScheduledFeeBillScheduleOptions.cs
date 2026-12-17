@@ -10,15 +10,15 @@ namespace Stripe.V2.Billing
     public class ContractUpdateActionUpdateTermScheduledFeeBillScheduleOptions : INestedOptions
     {
         /// <summary>
-        /// Full replacement of up to ten unbilled installments. An explicit empty array cancels all
-        /// of them.
+        /// Up to 10 payments that replace all unbilled payments. Payments that Stripe already
+        /// billed stay unchanged. To cancel all unbilled payments, send an empty list.
         /// </summary>
         [JsonProperty("custom")]
         [STJS.JsonPropertyName("custom")]
         public List<ContractUpdateActionUpdateTermScheduledFeeBillScheduleCustomOptions> Custom { get; set; }
 
         /// <summary>
-        /// The type of schedule.
+        /// The kind of schedule. Use <c>custom</c> and list each payment in <c>custom</c>.
         /// One of: <c>custom</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

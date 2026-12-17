@@ -9,14 +9,16 @@ namespace Stripe.V2.Billing
     public class ContractUpdateActionUpdateTermPricingOverrideOptions : INestedOptions
     {
         /// <summary>
-        /// Omission leaves the end unchanged; never requests an open end.
+        /// A new end time. For example, use <c>{type: "now"}</c> to end a pricing override term
+        /// early, or <c>{type: "never"}</c> to remove its end date.
         /// </summary>
         [JsonProperty("ends_at")]
         [STJS.JsonPropertyName("ends_at")]
         public ContractUpdateActionUpdateTermPricingOverrideEndsAtOptions EndsAt { get; set; }
 
         /// <summary>
-        /// Can change only before the override starts. Accepts timestamp or now.
+        /// A new start time: <c>now</c> or <c>timestamp</c>. You can change it only before the
+        /// override starts.
         /// </summary>
         [JsonProperty("starts_at")]
         [STJS.JsonPropertyName("starts_at")]

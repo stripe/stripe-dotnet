@@ -10,28 +10,32 @@ namespace Stripe.V2.Billing
     public class ContractCollectionStatusTransitions : StripeEntity<ContractCollectionStatusTransitions>
     {
         /// <summary>
-        /// The timestamp when the contract's collection status transitioned to blocked.
+        /// Time at which <c>collection_status</c> last changed to <c>blocked</c>, meaning that
+        /// Stripe couldn't finalize an invoice, so payment collection required a manual action.
         /// </summary>
         [JsonProperty("blocked_at")]
         [STJS.JsonPropertyName("blocked_at")]
         public DateTime? BlockedAt { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
-        /// The timestamp when the contract's collection status transitioned to current.
+        /// Time at which <c>collection_status</c> last changed to <c>current</c>, meaning that the
+        /// customer paid all invoices that were due.
         /// </summary>
         [JsonProperty("current_at")]
         [STJS.JsonPropertyName("current_at")]
         public DateTime? CurrentAt { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
-        /// The timestamp when the contract's collection status transitioned to past due.
+        /// Time at which <c>collection_status</c> last changed to <c>past_due</c>, meaning that an
+        /// invoice remained unpaid after a failed payment attempt or after its due date.
         /// </summary>
         [JsonProperty("past_due_at")]
         [STJS.JsonPropertyName("past_due_at")]
         public DateTime? PastDueAt { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
-        /// The timestamp when the contract's collection status transitioned to unpaid.
+        /// Time at which <c>collection_status</c> last changed to <c>unpaid</c>, meaning that all
+        /// attempts to collect an invoice failed.
         /// </summary>
         [JsonProperty("unpaid_at")]
         [STJS.JsonPropertyName("unpaid_at")]

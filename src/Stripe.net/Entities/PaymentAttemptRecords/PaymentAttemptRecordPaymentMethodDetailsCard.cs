@@ -18,8 +18,8 @@ namespace Stripe
 
         /// <summary>
         /// Card brand. Can be <c>amex</c>, <c>cartes_bancaires</c>, <c>diners</c>, <c>discover</c>,
-        /// <c>eftpos_au</c>, <c>jcb</c>, <c>link</c>, <c>mastercard</c>, <c>unionpay</c>,
-        /// <c>visa</c> or <c>unknown</c>.
+        /// <c>eftpos_au</c>, <c>interac</c>, <c>jcb</c>, <c>link</c>, <c>mastercard</c>,
+        /// <c>unionpay</c>, <c>visa</c> or <c>unknown</c>.
         /// One of: <c>amex</c>, <c>cartes_bancaires</c>, <c>diners</c>, <c>discover</c>,
         /// <c>eftpos_au</c>, <c>interac</c>, <c>jcb</c>, <c>link</c>, <c>mastercard</c>,
         /// <c>unionpay</c>, <c>unknown</c>, or <c>visa</c>.
@@ -129,6 +129,14 @@ namespace Stripe
         public string Last4 { get; set; }
 
         /// <summary>
+        /// The merchant category code (MCC) for this payment attempt, as a four-digit string. For
+        /// example, <c>5812</c>.
+        /// </summary>
+        [JsonProperty("mcc")]
+        [STJS.JsonPropertyName("mcc")]
+        public string Mcc { get; set; }
+
+        /// <summary>
         /// True if this payment was marked as MOTO and out of scope for SCA.
         /// </summary>
         [JsonProperty("moto")]
@@ -184,7 +192,7 @@ namespace Stripe
 
         /// <summary>
         /// The transaction type that was passed for an off-session, Merchant-Initiated transaction,
-        /// one of <c>recurring</c> or <c>unscheduled</c>.
+        /// one of <c>recurring</c>, <c>unscheduled</c>, or <c>installment</c>.
         /// One of: <c>installment</c>, <c>recurring</c>, or <c>unscheduled</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

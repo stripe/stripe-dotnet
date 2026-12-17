@@ -9,7 +9,9 @@ namespace Stripe.V2.Billing
     public class ContractCreateTermPricingOverrideMultiplyOptions : INestedOptions
     {
         /// <summary>
-        /// The multiplier, for example 0.85 for a 15% discount.
+        /// The number to multiply the original price by, as a decimal string. For example,
+        /// <c>"0.85"</c> gives 15% off, <c>"1.1"</c> adds 10%, and <c>"0"</c> makes the item free.
+        /// Must not be negative.
         /// </summary>
         [JsonProperty("factor")]
         [JsonConverter(typeof(DecimalStringConverter))]

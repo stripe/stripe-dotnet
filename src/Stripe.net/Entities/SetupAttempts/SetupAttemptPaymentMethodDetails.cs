@@ -144,6 +144,10 @@ namespace Stripe
         [STJS.JsonPropertyName("stripe_balance")]
         public SetupAttemptPaymentMethodDetailsStripeBalance StripeBalance { get; set; }
 
+        [JsonProperty("swish")]
+        [STJS.JsonPropertyName("swish")]
+        public SetupAttemptPaymentMethodDetailsSwish Swish { get; set; }
+
         [JsonProperty("toss_pay")]
         [STJS.JsonPropertyName("toss_pay")]
         public SetupAttemptPaymentMethodDetailsTossPay TossPay { get; set; }
@@ -168,5 +172,9 @@ namespace Stripe
         [JsonProperty("us_bank_account")]
         [STJS.JsonPropertyName("us_bank_account")]
         public SetupAttemptPaymentMethodDetailsUsBankAccount UsBankAccount { get; set; }
+
+        [JsonProperty("vipps")]
+        [STJS.JsonPropertyName("vipps")]
+        public SetupAttemptPaymentMethodDetailsVipps Vipps { get; set; }
     }
 }

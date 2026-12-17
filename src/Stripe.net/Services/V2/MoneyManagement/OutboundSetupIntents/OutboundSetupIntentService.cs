@@ -53,6 +53,38 @@ namespace Stripe.V2.MoneyManagement
         }
 
         /// <summary>
+        /// Create an OutboundSetupIntent object.
+        /// </summary>
+        public virtual OutboundSetupIntent CreateFromFinancialConnections(OutboundSetupIntentCreateFromFinancialConnectionsOptions options = null, RequestOptions requestOptions = null)
+        {
+            return this.Request<OutboundSetupIntent>(BaseAddress.Api, HttpMethod.Post, $"/v2/money_management/outbound_setup_intents/create_from_financial_connections", options, requestOptions);
+        }
+
+        /// <summary>
+        /// Create an OutboundSetupIntent object.
+        /// </summary>
+        public virtual Task<OutboundSetupIntent> CreateFromFinancialConnectionsAsync(OutboundSetupIntentCreateFromFinancialConnectionsOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
+        {
+            return this.RequestAsync<OutboundSetupIntent>(BaseAddress.Api, HttpMethod.Post, $"/v2/money_management/outbound_setup_intents/create_from_financial_connections", options, requestOptions, cancellationToken);
+        }
+
+        /// <summary>
+        /// Create an OutboundSetupIntent object from a bank account token.
+        /// </summary>
+        public virtual OutboundSetupIntent CreateFromToken(OutboundSetupIntentCreateFromTokenOptions options = null, RequestOptions requestOptions = null)
+        {
+            return this.Request<OutboundSetupIntent>(BaseAddress.Api, HttpMethod.Post, $"/v2/money_management/outbound_setup_intents/create_from_token", options, requestOptions);
+        }
+
+        /// <summary>
+        /// Create an OutboundSetupIntent object from a bank account token.
+        /// </summary>
+        public virtual Task<OutboundSetupIntent> CreateFromTokenAsync(OutboundSetupIntentCreateFromTokenOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
+        {
+            return this.RequestAsync<OutboundSetupIntent>(BaseAddress.Api, HttpMethod.Post, $"/v2/money_management/outbound_setup_intents/create_from_token", options, requestOptions, cancellationToken);
+        }
+
+        /// <summary>
         /// Retrieve an OutboundSetupIntent object.
         /// </summary>
         public virtual OutboundSetupIntent Get(string id, OutboundSetupIntentGetOptions options = null, RequestOptions requestOptions = null)

@@ -127,6 +127,13 @@ namespace Stripe
         public PaymentAttemptRecordDisputeDetails DisputeDetails { get; set; }
 
         /// <summary>
+        /// Information about why this payment attempt failed.
+        /// </summary>
+        [JsonProperty("failure_details")]
+        [STJS.JsonPropertyName("failure_details")]
+        public PaymentAttemptRecordFailureDetails FailureDetails { get; set; }
+
+        /// <summary>
         /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
         /// <c>false</c>, including for objects in a sandbox.
         /// </summary>

@@ -45,11 +45,11 @@ namespace Stripe.V2.Payments
         public OffSessionPaymentAmountDetails AmountDetails { get; set; }
 
         /// <summary>
-        /// Amount intended to be collected by this payment.
+        /// The total amount to collect, including tax when applicable.
         /// </summary>
-        [JsonProperty("amount_requested")]
-        [STJS.JsonPropertyName("amount_requested")]
-        public V2.Amount AmountRequested { get; set; }
+        [JsonProperty("amount_total")]
+        [STJS.JsonPropertyName("amount_total")]
+        public V2.Amount AmountTotal { get; set; }
 
         /// <summary>
         /// The application associated with this OffSessionPayment.
@@ -66,14 +66,11 @@ namespace Stripe.V2.Payments
         public V2.Amount ApplicationFeeAmountRequested { get; set; }
 
         /// <summary>
-        /// The frequency of the underlying payment.
-        /// One of: <c>recurring</c>, or <c>unscheduled</c>.
-        ///
-        /// This enum can grow over time; additional values may be added in the future.
+        /// Details about automatic tax calculation.
         /// </summary>
-        [JsonProperty("cadence")]
-        [STJS.JsonPropertyName("cadence")]
-        public string Cadence { get; set; }
+        [JsonProperty("automatic_tax")]
+        [STJS.JsonPropertyName("automatic_tax")]
+        public OffSessionPaymentAutomaticTax AutomaticTax { get; set; }
 
         /// <summary>
         /// Creation time of the OffSessionPayment. Represented as a RFC 3339 date &amp; time UTC
@@ -84,11 +81,26 @@ namespace Stripe.V2.Payments
         public DateTime Created { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
-        /// ID of the Customer to which this OffSessionPayment belongs.
+        /// Three-letter ISO currency code, in lowercase.
+        /// </summary>
+        [JsonProperty("currency")]
+        [STJS.JsonPropertyName("currency")]
+        public string Currency { get; set; }
+
+        /// <summary>
+        /// ID of the Customer to which this OffSessionPayment belongs, if one exists.
         /// </summary>
         [JsonProperty("customer")]
         [STJS.JsonPropertyName("customer")]
         public string Customer { get; set; }
+
+        /// <summary>
+        /// ID of the Account representing the customer to which this OffSessionPayment belongs, if
+        /// one exists.
+        /// </summary>
+        [JsonProperty("customer_account")]
+        [STJS.JsonPropertyName("customer_account")]
+        public string CustomerAccount { get; set; }
 
         /// <summary>
         /// An arbitrary string attached to the object. Often useful for displaying to users.
@@ -99,8 +111,9 @@ namespace Stripe.V2.Payments
 
         /// <summary>
         /// The reason why the OffSessionPayment failed.
-        /// One of: <c>authorization_expired</c>, <c>exceeded_retry_window</c>,
-        /// <c>no_valid_payment_method</c>, <c>rejected_by_partner</c>, or <c>retries_exhausted</c>.
+        /// One of: <c>customer_invalid</c>, <c>exceeded_retry_window</c>,
+        /// <c>no_valid_payment_method</c>, <c>payment_method_currency_invalid</c>,
+        /// <c>rejected_by_partner</c>, or <c>retries_exhausted</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -109,11 +122,19 @@ namespace Stripe.V2.Payments
         public string FailureReason { get; set; }
 
         /// <summary>
-        /// The payment error encountered in the previous attempt to authorize the payment.
+        /// ID of the FuturePaymentContext associated with this OffSessionPayment, if one exists.
         /// </summary>
-        [JsonProperty("last_authorization_attempt_error")]
-        [STJS.JsonPropertyName("last_authorization_attempt_error")]
-        public string LastAuthorizationAttemptError { get; set; }
+        [JsonProperty("future_payment_context")]
+        [STJS.JsonPropertyName("future_payment_context")]
+        public string FuturePaymentContext { get; set; }
+
+        /// <summary>
+        /// The persisted item groups for this OffSessionPayment, in their original order. Null for
+        /// raw-amount payments.
+        /// </summary>
+        [JsonProperty("items")]
+        [STJS.JsonPropertyName("items")]
+        public List<OffSessionPaymentItem> Items { get; set; }
 
         /// <summary>
         /// Payment attempt record for the latest attempt, if one exists.
@@ -184,11 +205,20 @@ namespace Stripe.V2.Payments
         public OffSessionPaymentPaymentsOrchestration PaymentsOrchestration { get; set; }
 
         /// <summary>
-        /// Details about the OffSessionPayment retries.
+        /// Presentment currency configured on the associated FuturePaymentContext, available
+        /// regardless of payment progress. Null when the context has no Adaptive Pricing
+        /// configuration.
         /// </summary>
-        [JsonProperty("retry_details")]
-        [STJS.JsonPropertyName("retry_details")]
-        public OffSessionPaymentRetryDetails RetryDetails { get; set; }
+        [JsonProperty("presentment_details")]
+        [STJS.JsonPropertyName("presentment_details")]
+        public OffSessionPaymentPresentmentDetails PresentmentDetails { get; set; }
+
+        /// <summary>
+        /// Retry configuration and attempts for this OffSessionPayment.
+        /// </summary>
+        [JsonProperty("retries")]
+        [STJS.JsonPropertyName("retries")]
+        public OffSessionPaymentRetries Retries { get; set; }
 
         /// <summary>
         /// Text that appears on the customer's statement as the statement descriptor for a non-card
@@ -212,9 +242,10 @@ namespace Stripe.V2.Payments
         public string StatementDescriptorSuffix { get; set; }
 
         /// <summary>
-        /// Status of this OffSessionPayment, one of <c>pending</c>, <c>pending_retry</c>,
-        /// <c>processing</c>, <c>failed</c>, <c>canceled</c>, or <c>succeeded</c>.
-        /// One of: <c>canceled</c>, <c>failed</c>, <c>paused</c>, <c>pending</c>,
+        /// Status of this OffSessionPayment, one of <c>pending_initial_attempt</c>,
+        /// <c>pending_retry</c>, <c>processing</c>, <c>failed</c>, <c>canceled</c>,
+        /// <c>succeeded</c>, or <c>paused</c>.
+        /// One of: <c>canceled</c>, <c>failed</c>, <c>paused</c>, <c>pending_initial_attempt</c>,
         /// <c>pending_retry</c>, <c>processing</c>, or <c>succeeded</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
@@ -236,6 +267,13 @@ namespace Stripe.V2.Payments
         [JsonProperty("test_clock")]
         [STJS.JsonPropertyName("test_clock")]
         public string TestClock { get; set; }
+
+        /// <summary>
+        /// Subtotal and tax for an itemized OffSessionPayment. Null for raw-amount payments.
+        /// </summary>
+        [JsonProperty("total_details")]
+        [STJS.JsonPropertyName("total_details")]
+        public OffSessionPaymentTotalDetails TotalDetails { get; set; }
 
         /// <summary>
         /// The data that automatically creates a Transfer after the payment finalizes. Learn more

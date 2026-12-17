@@ -10,50 +10,62 @@ namespace Stripe.V2.Billing
     public class ContractUpdateActionAddTermPricingOverrideOptions : INestedOptions
     {
         /// <summary>
-        /// Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override
-        /// applies to all recurring and scheduled_fee terms.
+        /// Rules that choose which terms the override applies to. For example, <c>[{type:
+        /// "include", terms: [{type: "lookup_key", lookup_key: "seats"}]}]</c> applies the override
+        /// to the term with the lookup key <c>seats</c> only. If you omit it, the override applies
+        /// to all <c>recurring_price</c> and <c>scheduled_fee</c> terms on the contract. You can't
+        /// change it after you create the term.
         /// </summary>
         [JsonProperty("criteria")]
         [STJS.JsonPropertyName("criteria")]
         public List<ContractUpdateActionAddTermPricingOverrideCriterionOptions> Criteria { get; set; }
 
         /// <summary>
-        /// The exclusive end. Omitted means open-ended.
+        /// When the override stops changing prices. For example, to give a discount for the first
+        /// three months, set a timestamp three months after <c>starts_at</c>. If you omit it, the
+        /// override has no end date.
         /// </summary>
         [JsonProperty("ends_at")]
         [STJS.JsonPropertyName("ends_at")]
         public ContractUpdateActionAddTermPricingOverrideEndsAtOptions EndsAt { get; set; }
 
         /// <summary>
-        /// Required when type is multiply.
+        /// How much to multiply the price by. Required when <c>type</c> is <c>multiply</c>. You
+        /// can't change it after you create the term.
         /// </summary>
         [JsonProperty("multiply")]
         [STJS.JsonPropertyName("multiply")]
         public ContractUpdateActionAddTermPricingOverrideMultiplyOptions Multiply { get; set; }
 
         /// <summary>
-        /// Required when type is overwrite.
+        /// The new price. Required when <c>type</c> is <c>overwrite</c>. You can't change it after
+        /// you create the term.
         /// </summary>
         [JsonProperty("overwrite")]
         [STJS.JsonPropertyName("overwrite")]
         public ContractUpdateActionAddTermPricingOverrideOverwriteOptions Overwrite { get; set; }
 
         /// <summary>
-        /// Lower numbers win; defaults to 50.
+        /// Decides which override wins when more than one override applies to the same term at the
+        /// same time. Lower numbers win, so <c>1</c> wins over <c>50</c>. Must be from 0 to 100. If
+        /// you omit it, Stripe treats the override as having the lowest priority: it loses to any
+        /// override that has a priority. Overrides don't combine: only the winning override changes
+        /// the price. You can't change it after you create the term.
         /// </summary>
         [JsonProperty("priority")]
         [STJS.JsonPropertyName("priority")]
         public long? Priority { get; set; }
 
         /// <summary>
-        /// The inclusive start of the validity window.
+        /// When the override starts to change prices. Use <c>now</c> or <c>timestamp</c>.
         /// </summary>
         [JsonProperty("starts_at")]
         [STJS.JsonPropertyName("starts_at")]
         public ContractUpdateActionAddTermPricingOverrideStartsAtOptions StartsAt { get; set; }
 
         /// <summary>
-        /// The pricing operation. Exactly one matching pricing payload is required.
+        /// How the override changes the price: <c>multiply</c> or <c>overwrite</c>. You must also
+        /// send the attribute with the same name. You can't change it after you create the term.
         /// One of: <c>multiply</c>, or <c>overwrite</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

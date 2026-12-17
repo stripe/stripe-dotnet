@@ -102,7 +102,7 @@ namespace Stripe.V2.Billing
         /// </summary>
         [JsonProperty("next_billing_date")]
         [STJS.JsonPropertyName("next_billing_date")]
-        public DateTime NextBillingDate { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
+        public DateTime? NextBillingDate { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
         /// The current status of the billing group.

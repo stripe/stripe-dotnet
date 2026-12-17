@@ -17,8 +17,8 @@ namespace Stripe
     /// Create a SetupIntent when you're ready to collect your customer's payment credentials.
     /// Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid. The
     /// SetupIntent transitions through multiple <a
-    /// href="https://docs.stripe.com/payments/intents#intent-statuses">statuses</a> as it
-    /// guides you through the setup process.
+    /// href="https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle">statuses</a>
+    /// as it guides you through the setup process.
     ///
     /// Successful SetupIntents result in payment credentials that are optimized for future
     /// payments. For example, cardholders in <a
@@ -488,13 +488,6 @@ namespace Stripe
         public List<string> PaymentMethodTypes { get; set; }
 
         /// <summary>
-        /// Options to configure Radar.
-        /// </summary>
-        [JsonProperty("radar_options")]
-        [STJS.JsonPropertyName("radar_options")]
-        public SetupIntentRadarOptions RadarOptions { get; set; }
-
-        /// <summary>
         /// Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is
         /// null.
         /// </summary>
@@ -542,9 +535,10 @@ namespace Stripe
         #endregion
 
         /// <summary>
-        /// <a href="https://docs.stripe.com/payments/intents#intent-statuses">Status</a> of this
-        /// SetupIntent, one of <c>requires_payment_method</c>, <c>requires_confirmation</c>,
-        /// <c>requires_action</c>, <c>processing</c>, <c>canceled</c>, or <c>succeeded</c>.
+        /// <a href="https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle">Status</a>
+        /// of this SetupIntent, one of <c>requires_payment_method</c>,
+        /// <c>requires_confirmation</c>, <c>requires_action</c>, <c>processing</c>,
+        /// <c>canceled</c>, or <c>succeeded</c>.
         /// One of: <c>canceled</c>, <c>processing</c>, <c>requires_action</c>,
         /// <c>requires_confirmation</c>, <c>requires_payment_method</c>, or <c>succeeded</c>.
         ///

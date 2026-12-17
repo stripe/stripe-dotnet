@@ -16,13 +16,6 @@ namespace Stripe.Events
         public string Charge { get; set; }
 
         /// <summary>
-        /// The payment error from the failed attempt.
-        /// </summary>
-        [JsonProperty("last_attempt_error")]
-        [STJS.JsonPropertyName("last_attempt_error")]
-        public string LastAttemptError { get; set; }
-
-        /// <summary>
         /// The ID of the payment attempt record associated with this terminal failure. Equal to the
         /// <c>latest_payment_attempt_record</c> on the Off-Session Payment object.
         /// </summary>
