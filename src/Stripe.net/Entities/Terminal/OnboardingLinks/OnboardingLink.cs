@@ -37,7 +37,8 @@ namespace Stripe.Terminal
         public string OnBehalfOf { get; set; }
 
         /// <summary>
-        /// The link passed back to the user for their onboarding.
+        /// The link passed back to the user for their onboarding. This URL expires 30 minutes after
+        /// creation. If it expires, create a new onboarding link.
         /// </summary>
         [JsonProperty("redirect_url")]
         [STJS.JsonPropertyName("redirect_url")]

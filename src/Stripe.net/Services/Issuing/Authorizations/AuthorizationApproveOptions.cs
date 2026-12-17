@@ -13,10 +13,13 @@ namespace Stripe.Issuing
 
         /// <summary>
         /// If the authorization's <c>pending_request.is_amount_controllable</c> property is
-        /// <c>true</c>, you may provide this value to control how much to hold for the
-        /// authorization. Must be positive (use <a
+        /// <c>true</c>, you may provide this value to approve a lower amount than
+        /// <c>pending_request.amount</c>. Must be positive (use <a
         /// href="https://docs.stripe.com/api/issuing/authorizations/decline"><c>decline</c></a> to
-        /// decline an authorization request).
+        /// decline an authorization request). If you provide a higher amount, Stripe approves the
+        /// requested amount, except for <a
+        /// href="https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations">fuel
+        /// dispenser status checks</a>.
         /// </summary>
         [JsonProperty("amount")]
         [STJS.JsonPropertyName("amount")]

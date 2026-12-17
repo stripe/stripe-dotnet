@@ -7,7 +7,7 @@ namespace Stripe.TestHelpers
     using STJS = System.Text.Json.Serialization;
 
     /// <summary>
-    /// A test clock enables deterministic control over objects in testmode. With a test clock,
+    /// A test clock enables deterministic control over objects in a sandbox. With a test clock,
     /// you can create objects at a frozen time in the past or future, and advance to a specific
     /// future time to observe webhooks and state changes. After the clock advances, you can
     /// either validate the current state of your scenario (and test your assumptions), change
@@ -67,8 +67,8 @@ namespace Stripe.TestHelpers
         public DateTime FrozenTime { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

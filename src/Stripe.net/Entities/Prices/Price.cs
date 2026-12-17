@@ -109,8 +109,8 @@ namespace Stripe
         public bool? Deleted { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -184,7 +184,7 @@ namespace Stripe
 
         /// <summary>
         /// Only required if a <a
-        /// href="https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)">default
+        /// href="https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior">default
         /// tax behavior</a> was not provided in the Stripe Tax settings. Specifies whether the
         /// price is considered inclusive of taxes or exclusive of taxes. One of <c>inclusive</c>,
         /// <c>exclusive</c>, or <c>unspecified</c>. Once specified as either <c>inclusive</c> or

@@ -10,7 +10,7 @@ namespace Stripe
     {
         /// <summary>
         /// The client secret of the PaymentIntent. We require it if you use a publishable key to
-        /// retrieve the source.
+        /// retrieve the PaymentIntent.
         /// </summary>
         [JsonProperty("client_secret")]
         [STJS.JsonPropertyName("client_secret")]

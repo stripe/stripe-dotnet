@@ -158,6 +158,13 @@ namespace Stripe
         public SubscriptionCancellationDetails CancellationDetails { get; set; }
 
         /// <summary>
+        /// Details about collection issues that require attention on this subscription.
+        /// </summary>
+        [JsonProperty("collection_details")]
+        [STJS.JsonPropertyName("collection_details")]
+        public SubscriptionCollectionDetails CollectionDetails { get; set; }
+
+        /// <summary>
         /// Either <c>charge_automatically</c>, or <c>send_invoice</c>. When charging automatically,
         /// Stripe will attempt to pay this subscription at the end of the cycle using the default
         /// source attached to the customer. When sending an invoice, Stripe will email your
@@ -443,8 +450,8 @@ namespace Stripe
         #endregion
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

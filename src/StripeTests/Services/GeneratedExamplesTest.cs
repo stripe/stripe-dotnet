@@ -15603,6 +15603,81 @@ namespace StripeTests
         }
 
         [Fact]
+        public void TestV2CoreAccountPost4()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var options = new Stripe.V2.Core.AccountRejectOptions
+            {
+                Reason = "fraud_no_intent_to_fulfill",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = service.Reject("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountPost4Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var options = new Stripe.V2.Core.AccountRejectOptions
+            {
+                Reason = "fraud_no_intent_to_fulfill",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = await service.RejectAsync(
+                "id_123",
+                options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject");
+        }
+
+        [Fact]
+        public void TestV2CoreAccountPost5()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = service.Unreject("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountPost5Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = await service.UnrejectAsync(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject");
+        }
+
+        [Fact]
         public void TestV2CoreAccountsPersonGet()
         {
             this.StubRequest(
@@ -17739,7 +17814,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -17786,7 +17861,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -18174,7 +18249,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -18221,7 +18296,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -19183,6 +19258,386 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/money_management/transaction_entries/id_123");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountActivityPost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_activities",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}");
+            var options = new Stripe.V2.Signals.AccountActivityCreateOptions
+            {
+                Type = "registration_attempt",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.Signals.AccountActivity accountActivity = service.Create(
+                options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_activities");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountActivityPostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_activities",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}");
+            var options = new Stripe.V2.Signals.AccountActivityCreateOptions
+            {
+                Type = "registration_attempt",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.Signals.AccountActivity accountActivity = await service
+                .CreateAsync(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_activities");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountActivityDelete()
+        {
+            this.StubRequest(
+                HttpMethod.Delete,
+                "/v2/signals/account_activities/id_123",
+                (HttpStatusCode)200,
+                "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.DeletedObject deleted = service.Delete("id_123");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/signals/account_activities/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountActivityDeleteAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Delete,
+                "/v2/signals/account_activities/id_123",
+                (HttpStatusCode)200,
+                "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.DeletedObject deleted = await service.DeleteAsync(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/signals/account_activities/id_123");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountActivityGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_activities/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.Signals.AccountActivity accountActivity = service.Get(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_activities/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountActivityGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_activities/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountActivities;
+            Stripe.V2.Signals.AccountActivity accountActivity = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_activities/id_123");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountEvaluationPost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_evaluations",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}");
+            var options = new Stripe.V2.Signals.AccountEvaluationCreateOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                    Data = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataOptions
+                    {
+                        ContactEmail = "contact_email",
+                        Defaults = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataDefaultsOptions
+                        {
+                            Profile = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataDefaultsProfileOptions
+                            {
+                                BusinessUrl = "business_url",
+                                DoingBusinessAs = "doing_business_as",
+                                ProductDescription = "product_description",
+                            },
+                        },
+                        Identity = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataIdentityOptions
+                        {
+                            BusinessDetails = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataIdentityBusinessDetailsOptions
+                            {
+                                RegisteredName = "registered_name",
+                            },
+                        },
+                    },
+                },
+                RequestedSignals = new List<string> { "user_multi_accounting" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountEvaluations;
+            Stripe.V2.Signals.AccountEvaluation accountEvaluation = service
+                .Create(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_evaluations");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountEvaluationPostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_evaluations",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}");
+            var options = new Stripe.V2.Signals.AccountEvaluationCreateOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                    Data = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataOptions
+                    {
+                        ContactEmail = "contact_email",
+                        Defaults = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataDefaultsOptions
+                        {
+                            Profile = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataDefaultsProfileOptions
+                            {
+                                BusinessUrl = "business_url",
+                                DoingBusinessAs = "doing_business_as",
+                                ProductDescription = "product_description",
+                            },
+                        },
+                        Identity = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataIdentityOptions
+                        {
+                            BusinessDetails = new Stripe.V2.Signals.AccountEvaluationCreateAccountDetailsDataIdentityBusinessDetailsOptions
+                            {
+                                RegisteredName = "registered_name",
+                            },
+                        },
+                    },
+                },
+                RequestedSignals = new List<string> { "user_multi_accounting" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountEvaluations;
+            Stripe.V2.Signals.AccountEvaluation accountEvaluation = await service
+                .CreateAsync(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/signals/account_evaluations");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountEvaluationGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_evaluations/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountEvaluations;
+            Stripe.V2.Signals.AccountEvaluation accountEvaluation = service.Get(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_evaluations/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountEvaluationGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_evaluations/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountEvaluations;
+            Stripe.V2.Signals.AccountEvaluation accountEvaluation = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_evaluations/id_123");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountSignalGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+            var options = new Stripe.V2.Signals.AccountSignalListOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
+                Type = new List<string> { "user_account_sharing" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            Stripe.V2.StripeList<Stripe.V2.Signals.AccountSignal> accountSignals = service
+                .List(options);
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountSignalGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+            var options = new Stripe.V2.Signals.AccountSignalListOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
+                Type = new List<string> { "user_account_sharing" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            Stripe.V2.StripeList<Stripe.V2.Signals.AccountSignal> accountSignals = await service
+                .ListAsync(options);
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountSignalGetAutoPaging()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+            var options = new Stripe.V2.Signals.AccountSignalListOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
+                Type = new List<string> { "user_account_sharing" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            var accountSignal = service.ListAutoPaging(options).First();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountSignalGetAutoPagingAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+            var options = new Stripe.V2.Signals.AccountSignalListOptions
+            {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
+                Type = new List<string> { "user_account_sharing" },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            var accountSignal = await service.ListAutoPagingAsync(options)
+                .FirstAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals",
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
+        }
+
+        [Fact]
+        public void TestV2SignalsAccountSignalGet2()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            Stripe.V2.Signals.AccountSignal accountSignal = service.Get(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2SignalsAccountSignalGet2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Signals.AccountSignals;
+            Stripe.V2.Signals.AccountSignal accountSignal = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/signals/account_signals/id_123");
         }
 
         [Fact]

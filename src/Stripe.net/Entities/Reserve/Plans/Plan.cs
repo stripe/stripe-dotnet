@@ -30,6 +30,18 @@ namespace Stripe.Reserve
         public string Object { get; set; }
 
         /// <summary>
+        /// The amount, in the smallest unit of the plan's currency, at or above which the plan
+        /// pauses collection. Stripe compares the threshold with the amount in the plan's
+        /// destination balance in that currency. The plan stays <c>active</c> and resumes
+        /// collection when the balance falls below the threshold. Omitted if no threshold is set.
+        /// The plan may briefly collect above the threshold while the collection status update
+        /// propagates.
+        /// </summary>
+        [JsonProperty("collection_threshold")]
+        [STJS.JsonPropertyName("collection_threshold")]
+        public long CollectionThreshold { get; set; }
+
+        /// <summary>
         /// Time at which the object was created. Measured in seconds since the Unix epoch.
         /// </summary>
         [JsonProperty("created")]
@@ -79,8 +91,8 @@ namespace Stripe.Reserve
         public PlanFixedRelease FixedRelease { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
