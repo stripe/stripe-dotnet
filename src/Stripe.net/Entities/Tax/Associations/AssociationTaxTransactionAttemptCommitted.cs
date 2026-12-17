@@ -9,7 +9,7 @@ namespace Stripe.Tax
     public class AssociationTaxTransactionAttemptCommitted : StripeEntity<AssociationTaxTransactionAttemptCommitted>
     {
         /// <summary>
-        /// The <a href="https://docs.stripe.com/api/tax/transaction/object">Tax Transaction</a>.
+        /// The <a href="https://docs.stripe.com/api/tax/transactions/object">Tax Transaction</a>.
         /// </summary>
         [JsonProperty("transaction")]
         [STJS.JsonPropertyName("transaction")]

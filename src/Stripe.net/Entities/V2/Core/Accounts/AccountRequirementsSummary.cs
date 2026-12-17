@@ -9,9 +9,9 @@ namespace Stripe.V2.Core
     public class AccountRequirementsSummary : StripeEntity<AccountRequirementsSummary>
     {
         /// <summary>
-        /// The soonest date and time a requirement on the Account will become <c>past due</c>.
-        /// Represented as a RFC 3339 date &amp; time UTC value in millisecond precision, for
-        /// example: <c>2022-09-18T13:22:18.123Z</c>.
+        /// The soonest deadline across the Account's requirements: <c>status</c> is the strictest
+        /// current status of all requirements, and <c>time</c> is the soonest time a requirement
+        /// can impact the Account.
         /// </summary>
         [JsonProperty("minimum_deadline")]
         [STJS.JsonPropertyName("minimum_deadline")]

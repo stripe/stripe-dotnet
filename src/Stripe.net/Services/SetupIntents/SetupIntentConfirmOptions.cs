@@ -97,6 +97,13 @@ namespace Stripe
         public SetupIntentPaymentMethodOptionsOptions PaymentMethodOptions { get; set; }
 
         /// <summary>
+        /// Options to configure Radar.
+        /// </summary>
+        [JsonProperty("radar_options")]
+        [STJS.JsonPropertyName("radar_options")]
+        public SetupIntentRadarOptionsOptions RadarOptions { get; set; }
+
+        /// <summary>
         /// The URL to redirect your customer back to after they authenticate on the payment
         /// method's app or site. If you'd prefer to redirect to a mobile application, you can
         /// alternatively supply an application URI scheme. This parameter is only used for cards

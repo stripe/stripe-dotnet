@@ -9,8 +9,8 @@ namespace Stripe
     /// <summary>
     /// Invoice Payments represent payments made against invoices. Invoice Payments can be
     /// accessed in two ways: 1. By expanding the <c>payments</c> field on the <a
-    /// href="https://docs.stripe.com/api#invoice">Invoice</a> resource. 2. By using the Invoice
-    /// Payment retrieve and list endpoints.
+    /// href="https://stripe.com/api/invoices/object#invoice_object-payments">Invoice</a>
+    /// resource. 2. By using the Invoice Payment retrieve and list endpoints.
     ///
     /// Invoice Payments include the mapping between payment objects, such as Payment Intent,
     /// and Invoices. This resource and its endpoints allows you to easily track if a payment is
@@ -113,8 +113,8 @@ namespace Stripe
         public bool IsDefault { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

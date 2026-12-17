@@ -75,9 +75,9 @@ namespace Stripe.Issuing
 
         /// <summary>
         /// Dictates whether authorizations can be approved on this card. May be blocked from
-        /// activating cards depending on past-due Cardholder requirements. Defaults to
-        /// <c>inactive</c>. If this card is being canceled because it was lost or stolen, this
-        /// information should be provided as <c>cancellation_reason</c>.
+        /// activating cards depending on past-due Cardholder requirements. If this card is being
+        /// canceled because it was lost or stolen, this information should be provided as
+        /// <c>cancellation_reason</c>.
         /// One of: <c>active</c>, <c>canceled</c>, or <c>inactive</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

@@ -16,7 +16,7 @@ namespace Stripe
         /// A positive integer representing how much to charge in the <a
         /// href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a> (for
         /// example, 100 cents to charge 1 USD or 100 to charge 100 JPY, a zero-decimal currency).
-        /// The maximum amount is the amount of the PaymentIntent.
+        /// The maximum amount is the amount remaining on the PaymentIntent.
         ///
         /// When you omit the amount, it defaults to the remaining amount requested on the
         /// PaymentIntent.

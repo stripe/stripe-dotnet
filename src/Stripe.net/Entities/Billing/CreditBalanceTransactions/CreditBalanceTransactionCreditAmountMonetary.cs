@@ -18,7 +18,7 @@ namespace Stripe.Billing
         public string Currency { get; set; }
 
         /// <summary>
-        /// A positive integer representing the amount.
+        /// A non-negative integer representing the amount.
         /// </summary>
         [JsonProperty("value")]
         [STJS.JsonPropertyName("value")]

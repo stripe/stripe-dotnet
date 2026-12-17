@@ -10,6 +10,7 @@ namespace Stripe.Terminal
     public class LocationUpdateOptions : BaseOptions, IHasMetadata
     {
         private string configurationOverrides;
+        private List<string> deviceDeployGroups;
         private string displayName;
         private string displayNameKana;
         private string displayNameKanji;
@@ -51,6 +52,22 @@ namespace Stripe.Terminal
             set
             {
                 this.configurationOverrides = value;
+                this.SetTracker.Track();
+            }
+        }
+
+        /// <summary>
+        /// An array of device deploy groups.
+        /// </summary>
+        [JsonProperty("device_deploy_groups", NullValueHandling = NullValueHandling.Ignore)]
+        [STJS.JsonPropertyName("device_deploy_groups")]
+        [STJS.JsonIgnore(Condition = STJS.JsonIgnoreCondition.WhenWritingNull)]
+        public List<string> DeviceDeployGroups
+        {
+            get => this.deviceDeployGroups;
+            set
+            {
+                this.deviceDeployGroups = value;
                 this.SetTracker.Track();
             }
         }
