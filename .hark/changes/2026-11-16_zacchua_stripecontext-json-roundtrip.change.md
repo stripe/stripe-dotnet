@@ -1,5 +1,6 @@
 ---
 title: Keep `StripeContext` segments when serializing it with Newtonsoft.Json or System.Text.Json
+pr_url: https://github.com/stripe/stripe-dotnet/pull/3498
 semver_level: patch
 jira_tickets_closed:
 - RUN_DEVSDK-3730

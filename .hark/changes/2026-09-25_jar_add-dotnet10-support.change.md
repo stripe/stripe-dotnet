@@ -1,5 +1,6 @@
 ---
 title: Add support for .NET 10
+pr_url: https://github.com/stripe/stripe-dotnet/pull/3465
 semver_level: minor
 released_in_version: 53.0.0
 ---
