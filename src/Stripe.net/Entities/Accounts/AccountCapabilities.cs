@@ -710,8 +710,8 @@ namespace Stripe
         public string SequraPayments { get; set; }
 
         /// <summary>
-        /// The status of the ShopeePay capability of the account, or whether the account can
-        /// directly process ShopeePay payments.
+        /// The status of the ShopeePay / SPayLater capability of the account, or whether the
+        /// account can directly process payments with this payment method.
         /// One of: <c>active</c>, <c>inactive</c>, or <c>pending</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
@@ -878,6 +878,17 @@ namespace Stripe
         [JsonProperty("us_bank_transfer_payments")]
         [STJS.JsonPropertyName("us_bank_transfer_payments")]
         public string UsBankTransferPayments { get; set; }
+
+        /// <summary>
+        /// The status of the Vipps capability of the account, or whether the account can directly
+        /// process Vipps payments.
+        /// One of: <c>active</c>, <c>inactive</c>, or <c>pending</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
+        /// </summary>
+        [JsonProperty("vipps_payments")]
+        [STJS.JsonPropertyName("vipps_payments")]
+        public string VippsPayments { get; set; }
 
         /// <summary>
         /// The status of the Wero capability of the account, or whether the account can directly

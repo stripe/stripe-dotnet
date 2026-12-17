@@ -10,7 +10,7 @@ namespace Stripe.V2.MoneyManagement
     public class PayoutMethodBankAccount : StripeEntity<PayoutMethodBankAccount>
     {
         /// <summary>
-        /// The type of bank account (checking or savings).
+        /// The type of bank account. <c>futsu</c> and <c>toza</c> are Japan-specific types.
         /// One of: <c>checking</c>, <c>futsu</c>, <c>savings</c>, or <c>toza</c>.
         /// </summary>
         [JsonProperty("bank_account_type")]

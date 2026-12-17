@@ -16,7 +16,8 @@ namespace Stripe.Treasury
         public string AccountHolderName { get; set; }
 
         /// <summary>
-        /// The account number.
+        /// The account number. If your request doesn't have permission to read full
+        /// FinancialAccount credentials, we will redact the account number on read requests.
         /// </summary>
         [JsonProperty("account_number")]
         [STJS.JsonPropertyName("account_number")]
@@ -37,7 +38,8 @@ namespace Stripe.Treasury
         public string BankName { get; set; }
 
         /// <summary>
-        /// Routing number for the account.
+        /// The routing number for the account. If your request doesn't have permission to read full
+        /// FinancialAccount credentials, we will redact the routing number on read requests.
         /// </summary>
         [JsonProperty("routing_number")]
         [STJS.JsonPropertyName("routing_number")]

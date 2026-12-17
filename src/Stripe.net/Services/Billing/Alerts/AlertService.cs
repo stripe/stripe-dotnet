@@ -44,8 +44,8 @@ namespace Stripe.Billing
         }
 
         /// <summary>
-        /// <p>Archives this alert, removing it from the list view and APIs. This is
-        /// non-reversible.</p>.
+        /// <p>Archives this alert, removing it from the list view and list results. You can still
+        /// retrieve an archived alert, but you can’t reactivate it. This is non-reversible.</p>.
         /// </summary>
         public virtual Alert Archive(string id, AlertArchiveOptions options = null, RequestOptions requestOptions = null)
         {
@@ -53,8 +53,8 @@ namespace Stripe.Billing
         }
 
         /// <summary>
-        /// <p>Archives this alert, removing it from the list view and APIs. This is
-        /// non-reversible.</p>.
+        /// <p>Archives this alert, removing it from the list view and list results. You can still
+        /// retrieve an archived alert, but you can’t reactivate it. This is non-reversible.</p>.
         /// </summary>
         public virtual Task<Alert> ArchiveAsync(string id, AlertArchiveOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

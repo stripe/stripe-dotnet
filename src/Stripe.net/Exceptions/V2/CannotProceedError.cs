@@ -10,5 +10,12 @@ namespace Stripe.V2
         [JsonProperty("reason")]
         [STJS.JsonPropertyName("reason")]
         public string Reason { get; set; }
+
+        /// <summary>
+        /// The test clock that is advancing.
+        /// </summary>
+        [JsonProperty("test_clock")]
+        [STJS.JsonPropertyName("test_clock")]
+        public string TestClock { get; set; }
     }
 }

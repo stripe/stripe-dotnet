@@ -46,7 +46,7 @@ namespace Stripe
 
         /// <summary>
         /// Configuration for the <a
-        /// href="https://stripe.com/connect/supported-embedded-components/financial-reports#balance-report">balance
+        /// href="https://stripe.com/connect/supported-embedded-components/balance-report/">balance
         /// report</a> embedded component.
         /// </summary>
         [JsonProperty("balance_report")]
@@ -190,7 +190,7 @@ namespace Stripe
 
         /// <summary>
         /// Configuration for the <a
-        /// href="https://stripe.com/connect/supported-embedded-components/payment-disputes/">payment
+        /// href="https://stripe.com/connect/supported-embedded-components/disputes-for-a-payment/">payment
         /// disputes</a> embedded component.
         /// </summary>
         [JsonProperty("payment_disputes")]
@@ -226,7 +226,7 @@ namespace Stripe
 
         /// <summary>
         /// Configuration for the <a
-        /// href="https://stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report">payout
+        /// href="https://stripe.com/connect/supported-embedded-components/payout-reconciliation-report/">payout
         /// reconciliation report</a> embedded component.
         /// </summary>
         [JsonProperty("payout_reconciliation_report")]

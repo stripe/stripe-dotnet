@@ -129,7 +129,7 @@ namespace Stripe
         /// <c>revolut_pay</c>, <c>samsung_pay</c>, <c>satispay</c>, <c>scalapay</c>,
         /// <c>sepa_debit</c>, <c>sequra</c>, <c>shopeepay</c>, <c>sofort</c>,
         /// <c>stripe_balance</c>, <c>sunbit</c>, <c>swish</c>, <c>twint</c>, <c>upi</c>,
-        /// <c>us_bank_account</c>, <c>wechat_pay</c>, <c>wero</c>, or <c>zip</c>.
+        /// <c>us_bank_account</c>, <c>vipps</c>, <c>wechat_pay</c>, <c>wero</c>, or <c>zip</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -182,7 +182,7 @@ namespace Stripe
         public Dictionary<string, string> Metadata { get; set; }
 
         /// <summary>
-        /// The Stripe account ID created for this SetupIntent.
+        /// The Stripe account ID for which this SetupIntent is created.
         /// </summary>
         [JsonProperty("on_behalf_of")]
         [STJS.JsonPropertyName("on_behalf_of")]
@@ -221,6 +221,13 @@ namespace Stripe
         public SetupIntentPaymentMethodOptionsOptions PaymentMethodOptions { get; set; }
 
         /// <summary>
+        /// Options to configure Radar.
+        /// </summary>
+        [JsonProperty("radar_options")]
+        [STJS.JsonPropertyName("radar_options")]
+        public SetupIntentRadarOptionsOptions RadarOptions { get; set; }
+
+        /// <summary>
         /// The URL to redirect your customer back to after they authenticate or cancel their
         /// payment on the payment method's app or site. To redirect to a mobile application, you
         /// can alternatively supply an application URI scheme. This parameter can only be used with
@@ -237,7 +244,8 @@ namespace Stripe
         ///
         /// Single-use mandates are only valid for the following payment methods: <c>acss_debit</c>,
         /// <c>alipay</c>, <c>au_becs_debit</c>, <c>bacs_debit</c>, <c>bancontact</c>,
-        /// <c>boleto</c>, <c>ideal</c>, <c>link</c>, <c>sepa_debit</c>, and <c>us_bank_account</c>.
+        /// <c>boleto</c>, <c>ideal</c>, <c>link</c>, <c>nz_bank_account</c>, <c>sepa_debit</c>, and
+        /// <c>us_bank_account</c>.
         /// </summary>
         [JsonProperty("single_use")]
         [STJS.JsonPropertyName("single_use")]

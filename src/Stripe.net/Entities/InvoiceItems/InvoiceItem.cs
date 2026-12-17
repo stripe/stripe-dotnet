@@ -46,8 +46,7 @@ namespace Stripe
         public string Object { get; set; }
 
         /// <summary>
-        /// Amount (in the <c>currency</c> specified) of the invoice item. This should always be
-        /// equal to <c>unit_amount * quantity</c>.
+        /// Amount (in the <c>currency</c> specified) of the invoice item.
         /// </summary>
         [JsonProperty("amount")]
         [STJS.JsonPropertyName("amount")]
@@ -225,8 +224,8 @@ namespace Stripe
         public List<InvoiceItemInvoicingRule> InvoicingRules { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

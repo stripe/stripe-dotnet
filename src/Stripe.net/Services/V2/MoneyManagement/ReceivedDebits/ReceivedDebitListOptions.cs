@@ -14,5 +14,12 @@ namespace Stripe.V2.MoneyManagement
         [JsonProperty("created")]
         [STJS.JsonPropertyName("created")]
         public ReceivedDebitListCreatedOptions Created { get; set; }
+
+        /// <summary>
+        /// Filter by the SpendingMandate ID.
+        /// </summary>
+        [JsonProperty("spending_mandate")]
+        [STJS.JsonPropertyName("spending_mandate")]
+        public string SpendingMandate { get; set; }
     }
 }

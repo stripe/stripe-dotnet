@@ -299,8 +299,10 @@ namespace Stripe
         /// <summary>
         /// Returns a new <see cref="StripeClient"/> with the same configuration as this one, but
         /// scoped to the given <see cref="StripeContext"/>. The returned client's Stripe-Account
-        /// is cleared, since <paramref name="context"/> carries its own account scoping. Useful
-        /// when handling event notifications, where each event may carry its own context.
+        /// is cleared, since <paramref name="context"/> carries its own account scoping. A
+        /// <c>null</c> context yields a client that sends neither Stripe-Account nor
+        /// Stripe-Context. Useful when handling event notifications, where each event may carry
+        /// its own context.
         /// </summary>
         /// <param name="context">The StripeContext to scope the new client to.</param>
         /// <returns>A new StripeClient scoped to <paramref name="context"/>.</returns>

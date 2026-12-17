@@ -373,6 +373,13 @@ namespace Stripe.V2.Core
         public AccountCreateConfigurationMerchantCapabilitiesUsBankTransferPaymentsOptions UsBankTransferPayments { get; set; }
 
         /// <summary>
+        /// Allow the merchant to process Wero payments.
+        /// </summary>
+        [JsonProperty("wero_payments")]
+        [STJS.JsonPropertyName("wero_payments")]
+        public AccountCreateConfigurationMerchantCapabilitiesWeroPaymentsOptions WeroPayments { get; set; }
+
+        /// <summary>
         /// Allow the merchant to process Zip payments.
         /// </summary>
         [JsonProperty("zip_payments")]

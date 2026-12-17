@@ -5,6 +5,9 @@ namespace Stripe
     using Stripe.Infrastructure;
     using STJS = System.Text.Json.Serialization;
 
+    /// <summary>
+    /// A line item of a given PaymentIntent.
+    /// </summary>
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
     public class PaymentIntentAmountDetailsLineItem : StripeEntity<PaymentIntentAmountDetailsLineItem>, IHasId, IHasObject
     {

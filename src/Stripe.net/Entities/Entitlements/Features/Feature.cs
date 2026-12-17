@@ -29,16 +29,16 @@ namespace Stripe.Entitlements
         public string Object { get; set; }
 
         /// <summary>
-        /// Inactive features cannot be attached to new products and will not be returned from the
-        /// features list endpoint.
+        /// Inactive features cannot be attached to new products. The features list endpoint returns
+        /// them unless you set <c>archived</c> to <c>false</c>.
         /// </summary>
         [JsonProperty("active")]
         [STJS.JsonPropertyName("active")]
         public bool Active { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

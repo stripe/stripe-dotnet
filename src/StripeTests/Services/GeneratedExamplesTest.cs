@@ -10716,18 +10716,16 @@ namespace StripeTests
         [Fact]
         public void TestTaxSettingsGet()
         {
-            var options = new Stripe.Tax.SettingsGetOptions();
             var service = new Stripe.Tax.SettingsService(this.StripeClient);
-            Stripe.Tax.Settings settings = service.Get(options);
+            Stripe.Tax.Settings settings = service.Get();
             this.AssertRequest(HttpMethod.Get, "/v1/tax/settings");
         }
 
         [Fact]
         public async Task TestTaxSettingsGetAsync()
         {
-            var options = new Stripe.Tax.SettingsGetOptions();
             var service = new Stripe.Tax.SettingsService(this.StripeClient);
-            Stripe.Tax.Settings settings = await service.GetAsync(options);
+            Stripe.Tax.Settings settings = await service.GetAsync();
             this.AssertRequest(HttpMethod.Get, "/v1/tax/settings");
         }
 
@@ -15139,543 +15137,444 @@ namespace StripeTests
         }
 
         [Fact]
-        public void TestV2BillingBillSettingGet()
+        public void TestV2BillingContractGet()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/bill_settings",
+                "/v2/billing/contracts",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            Stripe.V2.StripeList<Stripe.V2.Billing.BillSetting> billSettings = service
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.StripeList<Stripe.V2.Billing.Contract> contracts = service
                 .List();
-            this.AssertRequest(HttpMethod.Get, "/v2/billing/bill_settings");
+            this.AssertRequest(HttpMethod.Get, "/v2/billing/contracts");
         }
 
         [Fact]
-        public async Task TestV2BillingBillSettingGetAsync()
+        public async Task TestV2BillingContractGetAsync()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/bill_settings",
+                "/v2/billing/contracts",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            Stripe.V2.StripeList<Stripe.V2.Billing.BillSetting> billSettings = await service
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.StripeList<Stripe.V2.Billing.Contract> contracts = await service
                 .ListAsync();
-            this.AssertRequest(HttpMethod.Get, "/v2/billing/bill_settings");
+            this.AssertRequest(HttpMethod.Get, "/v2/billing/contracts");
         }
 
         [Fact]
-        public void TestV2BillingBillSettingGetAutoPaging()
+        public void TestV2BillingContractGetAutoPaging()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/bill_settings",
+                "/v2/billing/contracts",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            var billSetting = service.ListAutoPaging().First();
-            this.AssertRequest(HttpMethod.Get, "/v2/billing/bill_settings");
+            var service = client.V2.Billing.Contracts;
+            var contract = service.ListAutoPaging().First();
+            this.AssertRequest(HttpMethod.Get, "/v2/billing/contracts");
         }
 
         [Fact]
-        public async Task TestV2BillingBillSettingGetAutoPagingAsync()
+        public async Task TestV2BillingContractGetAutoPagingAsync()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/bill_settings",
+                "/v2/billing/contracts",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            var billSetting = await service.ListAutoPagingAsync().FirstAsync();
-            this.AssertRequest(HttpMethod.Get, "/v2/billing/bill_settings");
+            var service = client.V2.Billing.Contracts;
+            var contract = await service.ListAutoPagingAsync().FirstAsync();
+            this.AssertRequest(HttpMethod.Get, "/v2/billing/contracts");
         }
 
         [Fact]
-        public void TestV2BillingBillSettingPost()
+        public void TestV2BillingContractPost()
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/billing/bill_settings",
+                "/v2/billing/contracts",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var options = new Stripe.V2.Billing.BillSettingCreateOptions();
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
+            var options = new Stripe.V2.Billing.ContractCreateOptions
+            {
+                ContractNumber = "contract_number",
+                Currency = "usd",
+                Customer = "customer",
+            };
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            Stripe.V2.Billing.BillSetting billSetting = service.Create(options);
-            this.AssertRequest(HttpMethod.Post, "/v2/billing/bill_settings");
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = service.Create(options);
+            this.AssertRequest(HttpMethod.Post, "/v2/billing/contracts");
         }
 
         [Fact]
-        public async Task TestV2BillingBillSettingPostAsync()
+        public async Task TestV2BillingContractPostAsync()
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/billing/bill_settings",
+                "/v2/billing/contracts",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var options = new Stripe.V2.Billing.BillSettingCreateOptions();
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
+            var options = new Stripe.V2.Billing.ContractCreateOptions
+            {
+                ContractNumber = "contract_number",
+                Currency = "usd",
+                Customer = "customer",
+            };
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            Stripe.V2.Billing.BillSetting billSetting = await service
-                .CreateAsync(options);
-            this.AssertRequest(HttpMethod.Post, "/v2/billing/bill_settings");
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = await service.CreateAsync(
+                options);
+            this.AssertRequest(HttpMethod.Post, "/v2/billing/contracts");
         }
 
         [Fact]
-        public void TestV2BillingBillSettingGet2()
+        public void TestV2BillingContractDelete()
         {
             this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/id_123",
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
+                "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            Stripe.V2.Billing.BillSetting billSetting = service.Get("id_123");
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.DeletedObject deleted = service.Delete("id_123");
             this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/id_123");
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123");
         }
 
         [Fact]
-        public async Task TestV2BillingBillSettingGet2Async()
+        public async Task TestV2BillingContractDeleteAsync()
         {
             this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/id_123",
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
+                "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            Stripe.V2.Billing.BillSetting billSetting = await service.GetAsync(
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.DeletedObject deleted = await service.DeleteAsync(
                 "id_123");
             this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/id_123");
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123");
         }
 
         [Fact]
-        public void TestV2BillingBillSettingPost2()
+        public void TestV2BillingContractGet2()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = service.Get("id_123");
+            this.AssertRequest(HttpMethod.Get, "/v2/billing/contracts/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2BillingContractGet2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = await service.GetAsync(
+                "id_123");
+            this.AssertRequest(HttpMethod.Get, "/v2/billing/contracts/id_123");
+        }
+
+        [Fact]
+        public void TestV2BillingContractPost2()
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/billing/bill_settings/id_123",
+                "/v2/billing/contracts/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var options = new Stripe.V2.Billing.BillSettingUpdateOptions();
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
+            var options = new Stripe.V2.Billing.ContractUpdateOptions();
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            Stripe.V2.Billing.BillSetting billSetting = service.Update(
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = service.Update(
                 "id_123",
                 options);
-            this.AssertRequest(
-                HttpMethod.Post,
-                "/v2/billing/bill_settings/id_123");
+            this.AssertRequest(HttpMethod.Post, "/v2/billing/contracts/id_123");
         }
 
         [Fact]
-        public async Task TestV2BillingBillSettingPost2Async()
+        public async Task TestV2BillingContractPost2Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/billing/bill_settings/id_123",
+                "/v2/billing/contracts/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var options = new Stripe.V2.Billing.BillSettingUpdateOptions();
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
+            var options = new Stripe.V2.Billing.ContractUpdateOptions();
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings;
-            Stripe.V2.Billing.BillSetting billSetting = await service
-                .UpdateAsync("id_123", options);
-            this.AssertRequest(
-                HttpMethod.Post,
-                "/v2/billing/bill_settings/id_123");
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = await service.UpdateAsync(
+                "id_123",
+                options);
+            this.AssertRequest(HttpMethod.Post, "/v2/billing/contracts/id_123");
         }
 
         [Fact]
-        public void TestV2BillingBillSettingsVersionGet()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings.Versions;
-            Stripe.V2.StripeList<Stripe.V2.Billing.BillSettingVersion> billSettingVersions = service
-                .List("bill_setting_id_123");
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions");
-        }
-
-        [Fact]
-        public async Task TestV2BillingBillSettingsVersionGetAsync()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings.Versions;
-            Stripe.V2.StripeList<Stripe.V2.Billing.BillSettingVersion> billSettingVersions = await service
-                .ListAsync("bill_setting_id_123");
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions");
-        }
-
-        [Fact]
-        public void TestV2BillingBillSettingsVersionGetAutoPaging()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings.Versions;
-            var billSettingVersion = service.ListAutoPaging(
-                "bill_setting_id_123")
-                .First();
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions");
-        }
-
-        [Fact]
-        public async Task TestV2BillingBillSettingsVersionGetAutoPagingAsync()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings.Versions;
-            var billSettingVersion = await service.ListAutoPagingAsync(
-                "bill_setting_id_123")
-                .FirstAsync();
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions");
-        }
-
-        [Fact]
-        public void TestV2BillingBillSettingsVersionGet2()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions/id_123",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings.Versions;
-            Stripe.V2.Billing.BillSettingVersion billSettingVersion = service
-                .Get("bill_setting_id_123", "id_123");
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions/id_123");
-        }
-
-        [Fact]
-        public async Task TestV2BillingBillSettingsVersionGet2Async()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions/id_123",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.BillSettings.Versions;
-            Stripe.V2.Billing.BillSettingVersion billSettingVersion = await service
-                .GetAsync("bill_setting_id_123", "id_123");
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/bill_settings/bill_setting_id_123/versions/id_123");
-        }
-
-        [Fact]
-        public void TestV2BillingCollectionSettingGet()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            Stripe.V2.StripeList<Stripe.V2.Billing.CollectionSetting> collectionSettings = service
-                .List();
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings");
-        }
-
-        [Fact]
-        public async Task TestV2BillingCollectionSettingGetAsync()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            Stripe.V2.StripeList<Stripe.V2.Billing.CollectionSetting> collectionSettings = await service
-                .ListAsync();
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings");
-        }
-
-        [Fact]
-        public void TestV2BillingCollectionSettingGetAutoPaging()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            var collectionSetting = service.ListAutoPaging().First();
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings");
-        }
-
-        [Fact]
-        public async Task TestV2BillingCollectionSettingGetAutoPagingAsync()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            var collectionSetting = await service.ListAutoPagingAsync()
-                .FirstAsync();
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings");
-        }
-
-        [Fact]
-        public void TestV2BillingCollectionSettingPost()
+        public void TestV2BillingContractPost3()
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/billing/collection_settings",
+                "/v2/billing/contracts/id_123/activate",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var options = new Stripe.V2.Billing.CollectionSettingCreateOptions();
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            Stripe.V2.Billing.CollectionSetting collectionSetting = service
-                .Create(options);
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = service.Activate("id_123");
             this.AssertRequest(
                 HttpMethod.Post,
-                "/v2/billing/collection_settings");
+                "/v2/billing/contracts/id_123/activate");
         }
 
         [Fact]
-        public async Task TestV2BillingCollectionSettingPostAsync()
+        public async Task TestV2BillingContractPost3Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/billing/collection_settings",
+                "/v2/billing/contracts/id_123/activate",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var options = new Stripe.V2.Billing.CollectionSettingCreateOptions();
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            Stripe.V2.Billing.CollectionSetting collectionSetting = await service
-                .CreateAsync(options);
-            this.AssertRequest(
-                HttpMethod.Post,
-                "/v2/billing/collection_settings");
-        }
-
-        [Fact]
-        public void TestV2BillingCollectionSettingGet2()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings/id_123",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            Stripe.V2.Billing.CollectionSetting collectionSetting = service.Get(
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = await service.ActivateAsync(
                 "id_123");
             this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings/id_123");
+                HttpMethod.Post,
+                "/v2/billing/contracts/id_123/activate");
         }
 
         [Fact]
-        public async Task TestV2BillingCollectionSettingGet2Async()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings/id_123",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            Stripe.V2.Billing.CollectionSetting collectionSetting = await service
-                .GetAsync("id_123");
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/collection_settings/id_123");
-        }
-
-        [Fact]
-        public void TestV2BillingCollectionSettingPost2()
+        public void TestV2BillingContractPost4()
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/billing/collection_settings/id_123",
+                "/v2/billing/contracts/id_123/cancel",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var options = new Stripe.V2.Billing.CollectionSettingUpdateOptions();
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            Stripe.V2.Billing.CollectionSetting collectionSetting = service
-                .Update("id_123", options);
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = service.Cancel("id_123");
             this.AssertRequest(
                 HttpMethod.Post,
-                "/v2/billing/collection_settings/id_123");
+                "/v2/billing/contracts/id_123/cancel");
         }
 
         [Fact]
-        public async Task TestV2BillingCollectionSettingPost2Async()
+        public async Task TestV2BillingContractPost4Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/billing/collection_settings/id_123",
+                "/v2/billing/contracts/id_123/cancel",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}");
-            var options = new Stripe.V2.Billing.CollectionSettingUpdateOptions();
+                "{\"object\":\"v2.billing.contract\",\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings;
-            Stripe.V2.Billing.CollectionSetting collectionSetting = await service
-                .UpdateAsync("id_123", options);
+            var service = client.V2.Billing.Contracts;
+            Stripe.V2.Billing.Contract contract = await service.CancelAsync(
+                "id_123");
             this.AssertRequest(
                 HttpMethod.Post,
-                "/v2/billing/collection_settings/id_123");
+                "/v2/billing/contracts/id_123/cancel");
         }
 
         [Fact]
-        public void TestV2BillingCollectionSettingsVersionGet()
+        public void TestV2BillingContractsTermGet()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions",
+                "/v2/billing/contracts/contract_id_123/terms",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"pricing_override\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings.Versions;
-            Stripe.V2.StripeList<Stripe.V2.Billing.CollectionSettingVersion> collectionSettingVersions = service
-                .List("collection_setting_id_123");
+            var service = client.V2.Billing.Contracts.Terms;
+            Stripe.V2.StripeList<Stripe.V2.Billing.ContractTerm> contractTerms = service
+                .ListContractTerms("contract_id_123");
             this.AssertRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions");
+                "/v2/billing/contracts/contract_id_123/terms");
         }
 
         [Fact]
-        public async Task TestV2BillingCollectionSettingsVersionGetAsync()
+        public async Task TestV2BillingContractsTermGetAsync()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions",
+                "/v2/billing/contracts/contract_id_123/terms",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"pricing_override\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings.Versions;
-            Stripe.V2.StripeList<Stripe.V2.Billing.CollectionSettingVersion> collectionSettingVersions = await service
-                .ListAsync("collection_setting_id_123");
+            var service = client.V2.Billing.Contracts.Terms;
+            Stripe.V2.StripeList<Stripe.V2.Billing.ContractTerm> contractTerms = await service
+                .ListContractTermsAsync("contract_id_123");
             this.AssertRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions");
+                "/v2/billing/contracts/contract_id_123/terms");
         }
 
         [Fact]
-        public void TestV2BillingCollectionSettingsVersionGetAutoPaging()
+        public void TestV2BillingContractsTermGetAutoPaging()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions",
+                "/v2/billing/contracts/contract_id_123/terms",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"pricing_override\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings.Versions;
-            var collectionSettingVersion = service.ListAutoPaging(
-                "collection_setting_id_123")
+            var service = client.V2.Billing.Contracts.Terms;
+            var contractTerm = service.ListContractTermsAutoPaging(
+                "contract_id_123")
                 .First();
             this.AssertRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions");
+                "/v2/billing/contracts/contract_id_123/terms");
         }
 
         [Fact]
-        public async Task TestV2BillingCollectionSettingsVersionGetAutoPagingAsync()
+        public async Task TestV2BillingContractsTermGetAutoPagingAsync()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions",
+                "/v2/billing/contracts/contract_id_123/terms",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"pricing_override\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings.Versions;
-            var collectionSettingVersion = await service.ListAutoPagingAsync(
-                "collection_setting_id_123")
+            var service = client.V2.Billing.Contracts.Terms;
+            var contractTerm = await service.ListContractTermsAutoPagingAsync(
+                "contract_id_123")
                 .FirstAsync();
             this.AssertRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions");
+                "/v2/billing/contracts/contract_id_123/terms");
         }
 
         [Fact]
-        public void TestV2BillingCollectionSettingsVersionGet2()
+        public void TestV2BillingContractsTermGet2()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions/id_123",
+                "/v2/billing/contracts/contract_id_123/terms/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+                "{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"pricing_override\"}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings.Versions;
-            Stripe.V2.Billing.CollectionSettingVersion collectionSettingVersion = service
-                .Get("collection_setting_id_123", "id_123");
+            var service = client.V2.Billing.Contracts.Terms;
+            Stripe.V2.Billing.ContractTerm contractTerm = service
+                .RetrieveContractTerm("contract_id_123", "id_123");
             this.AssertRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions/id_123");
+                "/v2/billing/contracts/contract_id_123/terms/id_123");
         }
 
         [Fact]
-        public async Task TestV2BillingCollectionSettingsVersionGet2Async()
+        public async Task TestV2BillingContractsTermGet2Async()
         {
             this.StubRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions/id_123",
+                "/v2/billing/contracts/contract_id_123/terms/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+                "{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"pricing_override\"}");
             var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.CollectionSettings.Versions;
-            Stripe.V2.Billing.CollectionSettingVersion collectionSettingVersion = await service
-                .GetAsync("collection_setting_id_123", "id_123");
+            var service = client.V2.Billing.Contracts.Terms;
+            Stripe.V2.Billing.ContractTerm contractTerm = await service
+                .RetrieveContractTermAsync("contract_id_123", "id_123");
             this.AssertRequest(
                 HttpMethod.Get,
-                "/v2/billing/collection_settings/collection_setting_id_123/versions/id_123");
+                "/v2/billing/contracts/contract_id_123/terms/id_123");
+        }
+
+        [Fact]
+        public void TestV2BillingContractsTermsQuantityChangeGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.billing.contract_term_quantity_change\",\"contract\":\"contract\",\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"quantity\":\"856669432.6666666\",\"term\":\"term\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Billing.Contracts.Terms.QuantityChanges;
+            Stripe.V2.StripeList<Stripe.V2.Billing.ContractTermQuantityChange> contractTermQuantityChanges = service
+                .ListContractTermQuantityChanges("contract_id_123", "term_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes");
+        }
+
+        [Fact]
+        public async Task TestV2BillingContractsTermsQuantityChangeGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.billing.contract_term_quantity_change\",\"contract\":\"contract\",\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"quantity\":\"856669432.6666666\",\"term\":\"term\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Billing.Contracts.Terms.QuantityChanges;
+            Stripe.V2.StripeList<Stripe.V2.Billing.ContractTermQuantityChange> contractTermQuantityChanges = await service
+                .ListContractTermQuantityChangesAsync(
+                "contract_id_123",
+                "term_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes");
+        }
+
+        [Fact]
+        public void TestV2BillingContractsTermsQuantityChangeGetAutoPaging()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.billing.contract_term_quantity_change\",\"contract\":\"contract\",\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"quantity\":\"856669432.6666666\",\"term\":\"term\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Billing.Contracts.Terms.QuantityChanges;
+            var contractTermQuantityChange = service
+                .ListContractTermQuantityChangesAutoPaging(
+                "contract_id_123",
+                "term_123")
+                .First();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes");
+        }
+
+        [Fact]
+        public async Task TestV2BillingContractsTermsQuantityChangeGetAutoPagingAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.billing.contract_term_quantity_change\",\"contract\":\"contract\",\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"quantity\":\"856669432.6666666\",\"term\":\"term\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Billing.Contracts.Terms.QuantityChanges;
+            var contractTermQuantityChange = await service
+                .ListContractTermQuantityChangesAutoPagingAsync(
+                "contract_id_123",
+                "term_123")
+                .FirstAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes");
         }
 
         [Fact]
@@ -15877,197 +15776,6 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Post,
                 "/v2/billing/meter_event_stream");
-        }
-
-        [Fact]
-        public void TestV2BillingProfileGet()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "lookup_keys[0]=lookup_keys");
-            var options = new Stripe.V2.Billing.ProfileListOptions
-            {
-                LookupKeys = new List<string> { "lookup_keys" },
-            };
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            Stripe.V2.StripeList<Stripe.V2.Billing.Profile> profiles = service
-                .List(options);
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles",
-                "lookup_keys[0]=lookup_keys");
-        }
-
-        [Fact]
-        public async Task TestV2BillingProfileGetAsync()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "lookup_keys[0]=lookup_keys");
-            var options = new Stripe.V2.Billing.ProfileListOptions
-            {
-                LookupKeys = new List<string> { "lookup_keys" },
-            };
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            Stripe.V2.StripeList<Stripe.V2.Billing.Profile> profiles = await service
-                .ListAsync(options);
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles",
-                "lookup_keys[0]=lookup_keys");
-        }
-
-        [Fact]
-        public void TestV2BillingProfileGetAutoPaging()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "lookup_keys[0]=lookup_keys");
-            var options = new Stripe.V2.Billing.ProfileListOptions
-            {
-                LookupKeys = new List<string> { "lookup_keys" },
-            };
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            var profile = service.ListAutoPaging(options).First();
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles",
-                "lookup_keys[0]=lookup_keys");
-        }
-
-        [Fact]
-        public async Task TestV2BillingProfileGetAutoPagingAsync()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles",
-                (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "lookup_keys[0]=lookup_keys");
-            var options = new Stripe.V2.Billing.ProfileListOptions
-            {
-                LookupKeys = new List<string> { "lookup_keys" },
-            };
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            var profile = await service.ListAutoPagingAsync(options)
-                .FirstAsync();
-            this.AssertRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles",
-                "lookup_keys[0]=lookup_keys");
-        }
-
-        [Fact]
-        public void TestV2BillingProfilePost()
-        {
-            this.StubRequest(
-                HttpMethod.Post,
-                "/v2/billing/profiles",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}");
-            var options = new Stripe.V2.Billing.ProfileCreateOptions
-            {
-                Customer = "customer",
-            };
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            Stripe.V2.Billing.Profile profile = service.Create(options);
-            this.AssertRequest(HttpMethod.Post, "/v2/billing/profiles");
-        }
-
-        [Fact]
-        public async Task TestV2BillingProfilePostAsync()
-        {
-            this.StubRequest(
-                HttpMethod.Post,
-                "/v2/billing/profiles",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}");
-            var options = new Stripe.V2.Billing.ProfileCreateOptions
-            {
-                Customer = "customer",
-            };
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            Stripe.V2.Billing.Profile profile = await service.CreateAsync(
-                options);
-            this.AssertRequest(HttpMethod.Post, "/v2/billing/profiles");
-        }
-
-        [Fact]
-        public void TestV2BillingProfileGet2()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles/id_123",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            Stripe.V2.Billing.Profile profile = service.Get("id_123");
-            this.AssertRequest(HttpMethod.Get, "/v2/billing/profiles/id_123");
-        }
-
-        [Fact]
-        public async Task TestV2BillingProfileGet2Async()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/billing/profiles/id_123",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}");
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            Stripe.V2.Billing.Profile profile = await service.GetAsync(
-                "id_123");
-            this.AssertRequest(HttpMethod.Get, "/v2/billing/profiles/id_123");
-        }
-
-        [Fact]
-        public void TestV2BillingProfilePost2()
-        {
-            this.StubRequest(
-                HttpMethod.Post,
-                "/v2/billing/profiles/id_123",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}");
-            var options = new Stripe.V2.Billing.ProfileUpdateOptions();
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            Stripe.V2.Billing.Profile profile = service.Update(
-                "id_123",
-                options);
-            this.AssertRequest(HttpMethod.Post, "/v2/billing/profiles/id_123");
-        }
-
-        [Fact]
-        public async Task TestV2BillingProfilePost2Async()
-        {
-            this.StubRequest(
-                HttpMethod.Post,
-                "/v2/billing/profiles/id_123",
-                (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}");
-            var options = new Stripe.V2.Billing.ProfileUpdateOptions();
-            var client = new StripeClient(this.Requestor);
-            var service = client.V2.Billing.Profiles;
-            Stripe.V2.Billing.Profile profile = await service.UpdateAsync(
-                "id_123",
-                options);
-            this.AssertRequest(HttpMethod.Post, "/v2/billing/profiles/id_123");
         }
 
         [Fact]
@@ -16401,6 +16109,81 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Post,
                 "/v2/core/accounts/id_123/close");
+        }
+
+        [Fact]
+        public void TestV2CoreAccountPost4()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"money_manager\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var options = new Stripe.V2.Core.AccountRejectOptions
+            {
+                Reason = "fraud_no_intent_to_fulfill",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = service.Reject("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountPost4Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"money_manager\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var options = new Stripe.V2.Core.AccountRejectOptions
+            {
+                Reason = "fraud_no_intent_to_fulfill",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = await service.RejectAsync(
+                "id_123",
+                options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/reject");
+        }
+
+        [Fact]
+        public void TestV2CoreAccountPost5()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"money_manager\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = service.Unreject("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject");
+        }
+
+        [Fact]
+        public async Task TestV2CoreAccountPost5Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"money_manager\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Core.Accounts;
+            Stripe.V2.Core.Account account = await service.UnrejectAsync(
+                "id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/core/accounts/id_123/unreject");
         }
 
         [Fact]
@@ -19033,6 +18816,183 @@ namespace StripeTests
         }
 
         [Fact]
+        public void TestV2MoneyManagementCurrencyConversionGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.CurrencyConversions;
+            Stripe.V2.StripeList<Stripe.V2.MoneyManagement.CurrencyConversion> currencyConversions = service
+                .List();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementCurrencyConversionGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.CurrencyConversions;
+            Stripe.V2.StripeList<Stripe.V2.MoneyManagement.CurrencyConversion> currencyConversions = await service
+                .ListAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementCurrencyConversionGetAutoPaging()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.CurrencyConversions;
+            var currencyConversion = service.ListAutoPaging().First();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementCurrencyConversionGetAutoPagingAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.CurrencyConversions;
+            var currencyConversion = await service.ListAutoPagingAsync()
+                .FirstAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementCurrencyConversionPost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/currency_conversions",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+            var options = new Stripe.V2.MoneyManagement.CurrencyConversionCreateOptions
+            {
+                From = new Stripe.V2.MoneyManagement.CurrencyConversionCreateFromOptions
+                {
+                    Amount = new Stripe.V2.Amount
+                    {
+                        Value = 96,
+                        Currency = "USD",
+                    },
+                    Currency = "usd",
+                },
+                To = new Stripe.V2.MoneyManagement.CurrencyConversionCreateToOptions
+                {
+                    Amount = new Stripe.V2.Amount
+                    {
+                        Value = 96,
+                        Currency = "USD",
+                    },
+                    Currency = "usd",
+                },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.CurrencyConversions;
+            Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = service
+                .Create(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/currency_conversions");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementCurrencyConversionPostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/currency_conversions",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+            var options = new Stripe.V2.MoneyManagement.CurrencyConversionCreateOptions
+            {
+                From = new Stripe.V2.MoneyManagement.CurrencyConversionCreateFromOptions
+                {
+                    Amount = new Stripe.V2.Amount
+                    {
+                        Value = 96,
+                        Currency = "USD",
+                    },
+                    Currency = "usd",
+                },
+                To = new Stripe.V2.MoneyManagement.CurrencyConversionCreateToOptions
+                {
+                    Amount = new Stripe.V2.Amount
+                    {
+                        Value = 96,
+                        Currency = "USD",
+                    },
+                    Currency = "usd",
+                },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.CurrencyConversions;
+            Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = await service
+                .CreateAsync(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/currency_conversions");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementCurrencyConversionGet2()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.CurrencyConversions;
+            Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = service
+                .Get("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementCurrencyConversionGet2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.CurrencyConversions;
+            Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/currency_conversions/id_123");
+        }
+
+        [Fact]
         public void TestV2MoneyManagementFinancialAccountGet()
         {
             this.StubRequest(
@@ -19652,7 +19612,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -19699,7 +19659,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -19814,7 +19774,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -19861,7 +19821,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -20014,6 +19974,40 @@ namespace StripeTests
         }
 
         [Fact]
+        public void TestV2MoneyManagementOutboundSetupIntentPost2()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.OutboundSetupIntents;
+            Stripe.V2.MoneyManagement.OutboundSetupIntent outboundSetupIntent = service
+                .CreateFromFinancialConnections();
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_financial_connections");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementOutboundSetupIntentPost2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.OutboundSetupIntents;
+            Stripe.V2.MoneyManagement.OutboundSetupIntent outboundSetupIntent = await service
+                .CreateFromFinancialConnectionsAsync();
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_financial_connections");
+        }
+
+        [Fact]
         public void TestV2MoneyManagementOutboundSetupIntentGet2()
         {
             this.StubRequest(
@@ -20048,7 +20042,7 @@ namespace StripeTests
         }
 
         [Fact]
-        public void TestV2MoneyManagementOutboundSetupIntentPost2()
+        public void TestV2MoneyManagementOutboundSetupIntentPost3()
         {
             this.StubRequest(
                 HttpMethod.Post,
@@ -20066,7 +20060,7 @@ namespace StripeTests
         }
 
         [Fact]
-        public async Task TestV2MoneyManagementOutboundSetupIntentPost2Async()
+        public async Task TestV2MoneyManagementOutboundSetupIntentPost3Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
@@ -20084,7 +20078,7 @@ namespace StripeTests
         }
 
         [Fact]
-        public void TestV2MoneyManagementOutboundSetupIntentPost3()
+        public void TestV2MoneyManagementOutboundSetupIntentPost4()
         {
             this.StubRequest(
                 HttpMethod.Post,
@@ -20101,7 +20095,7 @@ namespace StripeTests
         }
 
         [Fact]
-        public async Task TestV2MoneyManagementOutboundSetupIntentPost3Async()
+        public async Task TestV2MoneyManagementOutboundSetupIntentPost4Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
@@ -20212,7 +20206,7 @@ namespace StripeTests
                             {
                                 Ach = new Stripe.V2.MoneyManagement.OutboundTransferCreateToPayoutMethodOptionsBankAccountPreferredNetworkOptionsAchOptions(),
                             },
-                            PreferredNetworks = new List<string> { "fps" },
+                            PreferredNetworks = new List<string> { "sepa" },
                         },
                     },
                 },
@@ -20254,7 +20248,7 @@ namespace StripeTests
                             {
                                 Ach = new Stripe.V2.MoneyManagement.OutboundTransferCreateToPayoutMethodOptionsBankAccountPreferredNetworkOptionsAchOptions(),
                             },
-                            PreferredNetworks = new List<string> { "fps" },
+                            PreferredNetworks = new List<string> { "sepa" },
                         },
                     },
                 },
@@ -20434,7 +20428,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -20481,7 +20475,7 @@ namespace StripeTests
                                     TransactionPurpose = "payroll",
                                 },
                             },
-                            PreferredNetworks = new List<string> { "rtp" },
+                            PreferredNetworks = new List<string> { "swift" },
                         },
                     },
                     Recipient = "recipient",
@@ -21257,6 +21251,221 @@ namespace StripeTests
         }
 
         [Fact]
+        public void TestV2MoneyManagementSpendingMandateGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.StripeList<Stripe.V2.MoneyManagement.SpendingMandate> spendingMandates = service
+                .List();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementSpendingMandateGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.StripeList<Stripe.V2.MoneyManagement.SpendingMandate> spendingMandates = await service
+                .ListAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementSpendingMandateGetAutoPaging()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            var spendingMandate = service.ListAutoPaging().First();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementSpendingMandateGetAutoPagingAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            var spendingMandate = await service.ListAutoPagingAsync()
+                .FirstAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementSpendingMandatePost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}");
+            var options = new Stripe.V2.MoneyManagement.SpendingMandateCreateOptions
+            {
+                FinancialAccount = "financial_account",
+                Type = "bank_transfer",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.MoneyManagement.SpendingMandate spendingMandate = service
+                .Create(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementSpendingMandatePostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}");
+            var options = new Stripe.V2.MoneyManagement.SpendingMandateCreateOptions
+            {
+                FinancialAccount = "financial_account",
+                Type = "bank_transfer",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.MoneyManagement.SpendingMandate spendingMandate = await service
+                .CreateAsync(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementSpendingMandateGet2()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.MoneyManagement.SpendingMandate spendingMandate = service
+                .Get("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementSpendingMandateGet2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.MoneyManagement.SpendingMandate spendingMandate = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/money_management/spending_mandates/id_123");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementSpendingMandatePost2()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}");
+            var options = new Stripe.V2.MoneyManagement.SpendingMandateUpdateOptions();
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.MoneyManagement.SpendingMandate spendingMandate = service
+                .Update("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementSpendingMandatePost2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}");
+            var options = new Stripe.V2.MoneyManagement.SpendingMandateUpdateOptions();
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.MoneyManagement.SpendingMandate spendingMandate = await service
+                .UpdateAsync("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates/id_123");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementSpendingMandatePost3()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates/id_123/cancel",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.MoneyManagement.SpendingMandate spendingMandate = service
+                .Cancel("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates/id_123/cancel");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementSpendingMandatePost3Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates/id_123/cancel",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.SpendingMandates;
+            Stripe.V2.MoneyManagement.SpendingMandate spendingMandate = await service
+                .CancelAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/spending_mandates/id_123/cancel");
+        }
+
+        [Fact]
         public void TestV2MoneyManagementTestHelpersFinancialAddressPost()
         {
             this.StubRequest(
@@ -21313,6 +21522,58 @@ namespace StripeTests
         {
             this.StubRequest(
                 HttpMethod.Post,
+                "/v2/money_management/test_helpers/financial_addresses/id_123/debit",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.financial_address_debit_simulation\",\"livemode\":true,\"status\":\"status\"}");
+            var options = new Stripe.V2.MoneyManagement.TestHelpers.FinancialAddressDebitOptions
+            {
+                Amount = new Stripe.V2.Amount { Value = 96, Currency = "USD" },
+                Network = "ach",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client
+                .V2
+                .MoneyManagement
+                .TestHelpers
+                .FinancialAddresses;
+            Stripe.V2.MoneyManagement.FinancialAddressDebitSimulation financialAddressDebitSimulation = service
+                .Debit("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/test_helpers/financial_addresses/id_123/debit");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementTestHelpersFinancialAddressPost2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/test_helpers/financial_addresses/id_123/debit",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.financial_address_debit_simulation\",\"livemode\":true,\"status\":\"status\"}");
+            var options = new Stripe.V2.MoneyManagement.TestHelpers.FinancialAddressDebitOptions
+            {
+                Amount = new Stripe.V2.Amount { Value = 96, Currency = "USD" },
+                Network = "ach",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client
+                .V2
+                .MoneyManagement
+                .TestHelpers
+                .FinancialAddresses;
+            Stripe.V2.MoneyManagement.FinancialAddressDebitSimulation financialAddressDebitSimulation = await service
+                .DebitAsync("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/test_helpers/financial_addresses/id_123/debit");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementTestHelpersFinancialAddressPost3()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
                 "/v2/money_management/test_helpers/financial_addresses/id_123/generate_microdeposits",
                 (HttpStatusCode)200,
                 "{\"object\":\"v2.money_management.financial_address_generated_microdeposits\",\"amounts\":[{\"currency\":\"USD\",\"value\":1}],\"livemode\":true,\"status\":\"accepted\"}");
@@ -21330,7 +21591,7 @@ namespace StripeTests
         }
 
         [Fact]
-        public async Task TestV2MoneyManagementTestHelpersFinancialAddressPost2Async()
+        public async Task TestV2MoneyManagementTestHelpersFinancialAddressPost3Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
@@ -21900,6 +22161,293 @@ namespace StripeTests
         }
 
         [Fact]
+        public void TestV2PaymentsOffSessionPaymentGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.StripeList<Stripe.V2.Payments.OffSessionPayment> offSessionPayments = service
+                .List();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments");
+        }
+
+        [Fact]
+        public async Task TestV2PaymentsOffSessionPaymentGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.StripeList<Stripe.V2.Payments.OffSessionPayment> offSessionPayments = await service
+                .ListAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments");
+        }
+
+        [Fact]
+        public void TestV2PaymentsOffSessionPaymentGetAutoPaging()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            var offSessionPayment = service.ListAutoPaging().First();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments");
+        }
+
+        [Fact]
+        public async Task TestV2PaymentsOffSessionPaymentGetAutoPagingAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            var offSessionPayment = await service.ListAutoPagingAsync()
+                .FirstAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments");
+        }
+
+        [Fact]
+        public void TestV2PaymentsOffSessionPaymentPost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var options = new Stripe.V2.Payments.OffSessionPaymentCreateOptions
+            {
+                Retries = new Stripe.V2.Payments.OffSessionPaymentCreateRetriesOptions
+                {
+                    Enabled = true,
+                },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
+                .Create(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments");
+        }
+
+        [Fact]
+        public async Task TestV2PaymentsOffSessionPaymentPostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var options = new Stripe.V2.Payments.OffSessionPaymentCreateOptions
+            {
+                Retries = new Stripe.V2.Payments.OffSessionPaymentCreateRetriesOptions
+                {
+                    Enabled = true,
+                },
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
+                .CreateAsync(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments");
+        }
+
+        [Fact]
+        public void TestV2PaymentsOffSessionPaymentGet2()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
+                .Get("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2PaymentsOffSessionPaymentGet2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
+                .GetAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/payments/off_session_payments/id_123");
+        }
+
+        [Fact]
+        public void TestV2PaymentsOffSessionPaymentPost2()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var options = new Stripe.V2.Payments.OffSessionPaymentUpdateOptions();
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
+                .Update("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2PaymentsOffSessionPaymentPost2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var options = new Stripe.V2.Payments.OffSessionPaymentUpdateOptions();
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
+                .UpdateAsync("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123");
+        }
+
+        [Fact]
+        public void TestV2PaymentsOffSessionPaymentPost3()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/cancel",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
+                .Cancel("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/cancel");
+        }
+
+        [Fact]
+        public async Task TestV2PaymentsOffSessionPaymentPost3Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/cancel",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
+                .CancelAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/cancel");
+        }
+
+        [Fact]
+        public void TestV2PaymentsOffSessionPaymentPost4()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/pause",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
+                .Pause("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/pause");
+        }
+
+        [Fact]
+        public async Task TestV2PaymentsOffSessionPaymentPost4Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/pause",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
+                .PauseAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/pause");
+        }
+
+        [Fact]
+        public void TestV2PaymentsOffSessionPaymentPost5()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/resume",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
+                .Resume("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/resume");
+        }
+
+        [Fact]
+        public async Task TestV2PaymentsOffSessionPaymentPost5Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/resume",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
+                .ResumeAsync("id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123/resume");
+        }
+
+        [Fact]
         public void TestV2SignalsAccountActivityPost()
         {
             this.StubRequest(
@@ -22142,9 +22690,14 @@ namespace StripeTests
                 "/v2/signals/account_signals",
                 (HttpStatusCode)200,
                 "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "type[0]=user_account_sharing");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
             var options = new Stripe.V2.Signals.AccountSignalListOptions
             {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
                 Type = new List<string> { "user_account_sharing" },
             };
             var client = new StripeClient(this.Requestor);
@@ -22154,7 +22707,7 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/signals/account_signals",
-                "type[0]=user_account_sharing");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
         }
 
         [Fact]
@@ -22165,9 +22718,14 @@ namespace StripeTests
                 "/v2/signals/account_signals",
                 (HttpStatusCode)200,
                 "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "type[0]=user_account_sharing");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
             var options = new Stripe.V2.Signals.AccountSignalListOptions
             {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
                 Type = new List<string> { "user_account_sharing" },
             };
             var client = new StripeClient(this.Requestor);
@@ -22177,7 +22735,7 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/signals/account_signals",
-                "type[0]=user_account_sharing");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
         }
 
         [Fact]
@@ -22188,9 +22746,14 @@ namespace StripeTests
                 "/v2/signals/account_signals",
                 (HttpStatusCode)200,
                 "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "type[0]=user_account_sharing");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
             var options = new Stripe.V2.Signals.AccountSignalListOptions
             {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
                 Type = new List<string> { "user_account_sharing" },
             };
             var client = new StripeClient(this.Requestor);
@@ -22199,7 +22762,7 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/signals/account_signals",
-                "type[0]=user_account_sharing");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
         }
 
         [Fact]
@@ -22210,9 +22773,14 @@ namespace StripeTests
                 "/v2/signals/account_signals",
                 (HttpStatusCode)200,
                 "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "type[0]=user_account_sharing");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
             var options = new Stripe.V2.Signals.AccountSignalListOptions
             {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
                 Type = new List<string> { "user_account_sharing" },
             };
             var client = new StripeClient(this.Requestor);
@@ -22222,7 +22790,7 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/signals/account_signals",
-                "type[0]=user_account_sharing");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing");
         }
 
         [Fact]
@@ -22350,24 +22918,23 @@ namespace StripeTests
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/money_management/financial_accounts",
+                "/v2/billing/contracts",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"already_exists\",\"code\":\"already_exists\"}}");
             var exception = Assert.Throws<Stripe.V2.AlreadyExistsException>(
             () =>
             {
-                var options = new Stripe.V2.MoneyManagement.FinancialAccountCreateOptions
+                var options = new Stripe.V2.Billing.ContractCreateOptions
                 {
-                    Type = "storage",
+                    ContractNumber = "contract_number",
+                    Currency = "usd",
+                    Customer = "customer",
                 };
                 var client = new StripeClient(this.Requestor);
-                var service = client.V2.MoneyManagement.FinancialAccounts;
-                Stripe.V2.MoneyManagement.FinancialAccount financialAccount = service
-                    .Create(options);
+                var service = client.V2.Billing.Contracts;
+                Stripe.V2.Billing.Contract contract = service.Create(options);
             });
-            this.AssertRequest(
-                HttpMethod.Post,
-                "/v2/money_management/financial_accounts");
+            this.AssertRequest(HttpMethod.Post, "/v2/billing/contracts");
         }
 
         [Fact]
@@ -22375,24 +22942,24 @@ namespace StripeTests
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/money_management/financial_accounts",
+                "/v2/billing/contracts",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"already_exists\",\"code\":\"already_exists\"}}");
             var exception = await Assert.ThrowsAsync<Stripe.V2.AlreadyExistsException>(
             async () =>
             {
-                var options = new Stripe.V2.MoneyManagement.FinancialAccountCreateOptions
+                var options = new Stripe.V2.Billing.ContractCreateOptions
                 {
-                    Type = "storage",
+                    ContractNumber = "contract_number",
+                    Currency = "usd",
+                    Customer = "customer",
                 };
                 var client = new StripeClient(this.Requestor);
-                var service = client.V2.MoneyManagement.FinancialAccounts;
-                Stripe.V2.MoneyManagement.FinancialAccount financialAccount = await service
-                    .CreateAsync(options);
+                var service = client.V2.Billing.Contracts;
+                Stripe.V2.Billing.Contract contract = await service.CreateAsync(
+                    options);
             });
-            this.AssertRequest(
-                HttpMethod.Post,
-                "/v2/money_management/financial_accounts");
+            this.AssertRequest(HttpMethod.Post, "/v2/billing/contracts");
         }
 
         [Fact]
@@ -22449,50 +23016,41 @@ namespace StripeTests
         public void TestCannotProceedError()
         {
             this.StubRequest(
-                HttpMethod.Post,
-                "/v2/core/vault/gb_bank_accounts",
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123",
                 (HttpStatusCode)400,
-                "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"default_gb_bank_account_cannot_be_archived\"}}");
+                "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"contract_test_clock_advancing\"}}");
             var exception = Assert.Throws<Stripe.V2.CannotProceedException>(
             () =>
             {
-                var options = new Stripe.V2.Core.Vault.GbBankAccountCreateOptions
-                {
-                    Currency = "usd",
-                };
                 var client = new StripeClient(this.Requestor);
-                var service = client.V2.Core.Vault.GbBankAccounts;
-                Stripe.V2.Core.Vault.GbBankAccount gbBankAccount = service.Create(
-                    options);
+                var service = client.V2.Billing.Contracts;
+                Stripe.V2.DeletedObject deleted = service.Delete("id_123");
             });
             this.AssertRequest(
-                HttpMethod.Post,
-                "/v2/core/vault/gb_bank_accounts");
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123");
         }
 
         [Fact]
         public async Task TestCannotProceedErrorAsync()
         {
             this.StubRequest(
-                HttpMethod.Post,
-                "/v2/core/vault/gb_bank_accounts",
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123",
                 (HttpStatusCode)400,
-                "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"default_gb_bank_account_cannot_be_archived\"}}");
+                "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"contract_test_clock_advancing\"}}");
             var exception = await Assert.ThrowsAsync<Stripe.V2.CannotProceedException>(
             async () =>
             {
-                var options = new Stripe.V2.Core.Vault.GbBankAccountCreateOptions
-                {
-                    Currency = "usd",
-                };
                 var client = new StripeClient(this.Requestor);
-                var service = client.V2.Core.Vault.GbBankAccounts;
-                Stripe.V2.Core.Vault.GbBankAccount gbBankAccount = await service
-                    .CreateAsync(options);
+                var service = client.V2.Billing.Contracts;
+                Stripe.V2.DeletedObject deleted = await service.DeleteAsync(
+                    "id_123");
             });
             this.AssertRequest(
-                HttpMethod.Post,
-                "/v2/core/vault/gb_bank_accounts");
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123");
         }
 
         [Fact]
@@ -22705,6 +23263,58 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Post,
                 "/v2/money_management/financial_addresses");
+        }
+
+        [Fact]
+        public void TestFxQuoteExpiredError()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/currency_conversions",
+                (HttpStatusCode)400,
+                "{\"error\":{\"type\":\"fx_quote_expired\",\"code\":\"currency_conversion_fx_quote_expired\"}}");
+            var exception = Assert.Throws<Stripe.V2.FxQuoteExpiredException>(
+            () =>
+            {
+                var options = new Stripe.V2.MoneyManagement.CurrencyConversionCreateOptions
+                {
+                    From = new Stripe.V2.MoneyManagement.CurrencyConversionCreateFromOptions(),
+                    To = new Stripe.V2.MoneyManagement.CurrencyConversionCreateToOptions(),
+                };
+                var client = new StripeClient(this.Requestor);
+                var service = client.V2.MoneyManagement.CurrencyConversions;
+                Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = service
+                    .Create(options);
+            });
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/currency_conversions");
+        }
+
+        [Fact]
+        public async Task TestFxQuoteExpiredErrorAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/currency_conversions",
+                (HttpStatusCode)400,
+                "{\"error\":{\"type\":\"fx_quote_expired\",\"code\":\"currency_conversion_fx_quote_expired\"}}");
+            var exception = await Assert.ThrowsAsync<Stripe.V2.FxQuoteExpiredException>(
+            async () =>
+            {
+                var options = new Stripe.V2.MoneyManagement.CurrencyConversionCreateOptions
+                {
+                    From = new Stripe.V2.MoneyManagement.CurrencyConversionCreateFromOptions(),
+                    To = new Stripe.V2.MoneyManagement.CurrencyConversionCreateToOptions(),
+                };
+                var client = new StripeClient(this.Requestor);
+                var service = client.V2.MoneyManagement.CurrencyConversions;
+                Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = await service
+                    .CreateAsync(options);
+            });
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/currency_conversions");
         }
 
         [Fact]
@@ -23101,74 +23711,41 @@ namespace StripeTests
         public void TestRateLimitError()
         {
             this.StubRequest(
-                HttpMethod.Get,
-                "/v2/core/accounts",
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"rate_limit\",\"code\":\"account_rate_limit_exceeded\"}}");
             var exception = Assert.Throws<Stripe.V2.RateLimitException>(
             () =>
             {
                 var client = new StripeClient(this.Requestor);
-                var service = client.V2.Core.Accounts;
-                Stripe.V2.StripeList<Stripe.V2.Core.Account> accounts = service
-                    .List();
+                var service = client.V2.Billing.Contracts;
+                Stripe.V2.DeletedObject deleted = service.Delete("id_123");
             });
-            this.AssertRequest(HttpMethod.Get, "/v2/core/accounts");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123");
         }
 
         [Fact]
         public async Task TestRateLimitErrorAsync()
         {
             this.StubRequest(
-                HttpMethod.Get,
-                "/v2/core/accounts",
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"rate_limit\",\"code\":\"account_rate_limit_exceeded\"}}");
             var exception = await Assert.ThrowsAsync<Stripe.V2.RateLimitException>(
             async () =>
             {
                 var client = new StripeClient(this.Requestor);
-                var service = client.V2.Core.Accounts;
-                Stripe.V2.StripeList<Stripe.V2.Core.Account> accounts = await service
-                    .ListAsync();
+                var service = client.V2.Billing.Contracts;
+                Stripe.V2.DeletedObject deleted = await service.DeleteAsync(
+                    "id_123");
             });
-            this.AssertRequest(HttpMethod.Get, "/v2/core/accounts");
-        }
-
-        [Fact]
-        public void TestRateLimitErrorAutoPaging()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/core/accounts",
-                (HttpStatusCode)400,
-                "{\"error\":{\"type\":\"rate_limit\",\"code\":\"account_rate_limit_exceeded\"}}");
-            var exception = Assert.Throws<Stripe.V2.RateLimitException>(
-            () =>
-            {
-                var client = new StripeClient(this.Requestor);
-                var service = client.V2.Core.Accounts;
-                var account = service.ListAutoPaging().First();
-            });
-            this.AssertRequest(HttpMethod.Get, "/v2/core/accounts");
-        }
-
-        [Fact]
-        public async Task TestRateLimitErrorAutoPagingAsync()
-        {
-            this.StubRequest(
-                HttpMethod.Get,
-                "/v2/core/accounts",
-                (HttpStatusCode)400,
-                "{\"error\":{\"type\":\"rate_limit\",\"code\":\"account_rate_limit_exceeded\"}}");
-            var exception = await Assert.ThrowsAsync<Stripe.V2.RateLimitException>(
-            async () =>
-            {
-                var client = new StripeClient(this.Requestor);
-                var service = client.V2.Core.Accounts;
-                var account = await service.ListAutoPagingAsync().FirstAsync();
-            });
-            this.AssertRequest(HttpMethod.Get, "/v2/core/accounts");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123");
         }
 
         [Fact]

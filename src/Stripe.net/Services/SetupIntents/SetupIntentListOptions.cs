@@ -41,7 +41,8 @@ namespace Stripe
         public string Customer { get; set; }
 
         /// <summary>
-        /// Only return SetupIntents for the account specified by this customer ID.
+        /// Only return SetupIntents for the account representing the customer that this ID
+        /// specifies.
         /// </summary>
         [JsonProperty("customer_account")]
         [STJS.JsonPropertyName("customer_account")]

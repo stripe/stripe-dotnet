@@ -13,6 +13,7 @@ namespace Stripe
         private string customerReference;
         private List<PaymentIntentPaymentDetailsFlightDatumOptions> flightData;
         private List<PaymentIntentPaymentDetailsLodgingDatumOptions> lodgingData;
+        private PaymentIntentPaymentDetailsMoneyServicesOptions moneyServices;
         private string orderReference;
 
         [JsonIgnore]
@@ -110,6 +111,22 @@ namespace Stripe
             set
             {
                 this.lodgingData = value;
+                this.SetTracker.Track();
+            }
+        }
+
+        /// <summary>
+        /// Money services details for this PaymentIntent.
+        /// </summary>
+        [JsonProperty("money_services", NullValueHandling = NullValueHandling.Ignore)]
+        [STJS.JsonPropertyName("money_services")]
+        [STJS.JsonIgnore(Condition = STJS.JsonIgnoreCondition.WhenWritingNull)]
+        public PaymentIntentPaymentDetailsMoneyServicesOptions MoneyServices
+        {
+            get => this.moneyServices;
+            set
+            {
+                this.moneyServices = value;
                 this.SetTracker.Track();
             }
         }
