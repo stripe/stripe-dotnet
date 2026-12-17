@@ -2,6 +2,7 @@
 namespace Stripe.Issuing
 {
     using System;
+    using System.Collections.Generic;
     using Newtonsoft.Json;
     using Stripe.Infrastructure;
     using STJS = System.Text.Json.Serialization;
@@ -92,9 +93,9 @@ namespace Stripe.Issuing
 
         /// <summary>
         /// Whether a signature is required for card delivery. This feature is only supported for US
-        /// users. Standard shipping service does not support signature on delivery. The default
-        /// value for standard shipping service is false and for express and priority services is
-        /// true.
+        /// users. Standard shipping service does not support signature on delivery. Defaults to
+        /// <c>false</c> for <c>standard</c>, <c>express</c>, and <c>priority</c> shipping; set it
+        /// to <c>true</c> to require a signature for <c>express</c> or <c>priority</c> shipments.
         /// </summary>
         [JsonProperty("require_signature")]
         [STJS.JsonPropertyName("require_signature")]
@@ -130,6 +131,14 @@ namespace Stripe.Issuing
         [JsonProperty("status")]
         [STJS.JsonPropertyName("status")]
         public string Status { get; set; }
+
+        /// <summary>
+        /// Up to 50 of the most recent tracking events the carrier reported for the current
+        /// shipment, newest first. Null when there are none. Only returned when expanded.
+        /// </summary>
+        [JsonProperty("tracking_events")]
+        [STJS.JsonPropertyName("tracking_events")]
+        public List<CardShippingTrackingEvent> TrackingEvents { get; set; }
 
         /// <summary>
         /// A tracking number for a card shipment.

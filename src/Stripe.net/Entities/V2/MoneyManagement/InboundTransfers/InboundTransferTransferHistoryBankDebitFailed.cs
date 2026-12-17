@@ -19,5 +19,12 @@ namespace Stripe.V2.MoneyManagement
         [JsonProperty("failure_reason")]
         [STJS.JsonPropertyName("failure_reason")]
         public string FailureReason { get; set; }
+
+        /// <summary>
+        /// The return code reported by the bank, such as <c>R01</c>.
+        /// </summary>
+        [JsonProperty("return_code")]
+        [STJS.JsonPropertyName("return_code")]
+        public string ReturnCode { get; set; }
     }
 }

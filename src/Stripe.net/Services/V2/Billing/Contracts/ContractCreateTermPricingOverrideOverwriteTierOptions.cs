@@ -9,7 +9,10 @@ namespace Stripe.V2.Billing
     public class ContractCreateTermPricingOverrideOverwriteTierOptions : INestedOptions
     {
         /// <summary>
-        /// Flat amount in minor currency units.
+        /// A fixed amount for the tier in the smallest currency unit, as a decimal string. With
+        /// <c>graduated</c>, Stripe adds the flat amount of each tier that the quantity reaches.
+        /// With <c>volume</c>, Stripe adds only the flat amount of the selected tier. Must not be
+        /// negative.
         /// </summary>
         [JsonProperty("flat_amount_decimal")]
         [JsonConverter(typeof(DecimalStringConverter))]
@@ -18,7 +21,8 @@ namespace Stripe.V2.Billing
         public decimal? FlatAmountDecimal { get; set; }
 
         /// <summary>
-        /// Per-unit amount in minor currency units.
+        /// The price of each unit in this tier in the smallest currency unit, as a decimal string.
+        /// Must not be negative.
         /// </summary>
         [JsonProperty("unit_amount_decimal")]
         [JsonConverter(typeof(DecimalStringConverter))]
@@ -27,7 +31,8 @@ namespace Stripe.V2.Billing
         public decimal? UnitAmountDecimal { get; set; }
 
         /// <summary>
-        /// Inclusive whole-number upper bound. Omitted for an unbounded final tier.
+        /// The largest quantity in this tier, as a positive whole number. The tier includes this
+        /// quantity. Leave it out on the last tier, which has no upper limit.
         /// </summary>
         [JsonProperty("up_to")]
         [JsonConverter(typeof(Int64StringConverter))]

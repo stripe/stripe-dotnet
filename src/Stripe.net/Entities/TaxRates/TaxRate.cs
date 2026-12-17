@@ -148,9 +148,9 @@ namespace Stripe
         public decimal Percentage { get; set; }
 
         /// <summary>
-        /// Indicates the type of tax rate applied to the taxable amount. This value can be
-        /// <c>null</c> when no tax applies to the location. This field is only present for TaxRates
-        /// created by Stripe Tax.
+        /// Indicates the type of tax rate applied to the taxable amount. For tax rates created by
+        /// Stripe Tax, this value can be <c>null</c> when no tax applies to the location. For all
+        /// other tax rates, the value is always <c>percentage</c>.
         /// One of: <c>flat_amount</c>, or <c>percentage</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

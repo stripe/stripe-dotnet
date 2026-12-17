@@ -117,6 +117,13 @@ namespace Stripe
         public string Network { get; set; }
 
         /// <summary>
+        /// Network Token specific transaction options.
+        /// </summary>
+        [JsonProperty("network_token")]
+        [STJS.JsonPropertyName("network_token")]
+        public PaymentIntentPaymentMethodOptionsCardNetworkTokenOptions NetworkToken { get; set; }
+
+        /// <summary>
         /// Payment details for payment method specific funding fields.
         /// </summary>
         [JsonProperty("payment_details")]

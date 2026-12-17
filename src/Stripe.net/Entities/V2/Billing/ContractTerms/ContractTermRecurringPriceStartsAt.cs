@@ -10,7 +10,7 @@ namespace Stripe.V2.Billing
     public class ContractTermRecurringPriceStartsAt : StripeEntity<ContractTermRecurringPriceStartsAt>
     {
         /// <summary>
-        /// The timestamp when the item starts.
+        /// The start time. The period includes this exact time.
         /// </summary>
         [JsonProperty("timestamp")]
         [STJS.JsonPropertyName("timestamp")]

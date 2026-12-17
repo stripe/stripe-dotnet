@@ -20,7 +20,7 @@ namespace Stripe
         /// <summary>
         /// The customer-facing code. Regardless of case, this code must be unique across all active
         /// promotion codes for a specific customer. Valid characters are lower case letters (a-z),
-        /// upper case letters (A-Z), digits (0-9), and dashes (-).
+        /// upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
         ///
         /// If left blank, we will generate one automatically.
         /// </summary>
@@ -46,7 +46,7 @@ namespace Stripe
 
         /// <summary>
         /// The timestamp at which this promotion code will expire. If the coupon has specified a
-        /// <c>redeems_by</c>, then this value cannot be after the coupon's <c>redeems_by</c>.
+        /// <c>redeem_by</c>, then this value cannot be after the coupon's <c>redeem_by</c>.
         /// </summary>
         [JsonProperty("expires_at")]
         [JsonConverter(typeof(UnixDateTimeConverter))]

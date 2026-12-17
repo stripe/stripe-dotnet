@@ -134,5 +134,12 @@ namespace Stripe
         [JsonProperty("us_bank_account")]
         [STJS.JsonPropertyName("us_bank_account")]
         public SetupIntentPaymentMethodOptionsUsBankAccountOptions UsBankAccount { get; set; }
+
+        /// <summary>
+        /// Details of the Vipps agreement to create.
+        /// </summary>
+        [JsonProperty("vipps")]
+        [STJS.JsonPropertyName("vipps")]
+        public SetupIntentPaymentMethodOptionsVippsOptions Vipps { get; set; }
     }
 }

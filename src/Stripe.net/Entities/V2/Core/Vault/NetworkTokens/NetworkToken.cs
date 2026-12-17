@@ -89,5 +89,13 @@ namespace Stripe.V2.Core.Vault
         [JsonProperty("status")]
         [STJS.JsonPropertyName("status")]
         public string Status { get; set; }
+
+        /// <summary>
+        /// The card underlying this network token. Present when the card network has reported at
+        /// least one of its fields.
+        /// </summary>
+        [JsonProperty("underlying_card")]
+        [STJS.JsonPropertyName("underlying_card")]
+        public NetworkTokenUnderlyingCard UnderlyingCard { get; set; }
     }
 }

@@ -27,8 +27,8 @@ namespace Stripe.V2.MoneyManagement
         public FinancialAccountUpdateFlowSettingsOptions FlowSettings { get; set; }
 
         /// <summary>
-        /// Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not
-        /// yet implemented.
+        /// Forwarding settings to update after the FinancialAccount is closed. Settings omitted
+        /// from the request retain their current values.
         /// </summary>
         [JsonProperty("forwarding_settings")]
         [STJS.JsonPropertyName("forwarding_settings")]

@@ -9,21 +9,22 @@ namespace Stripe.V2.Billing
     public class ContractUpdateActionUpdateTermTermOptions : INestedOptions, IHasId
     {
         /// <summary>
-        /// Select this term by its stable ID.
+        /// The ID of the term, for example <c>ctrm_123</c>. Required when <c>type</c> is <c>id</c>.
         /// </summary>
         [JsonProperty("id")]
         [STJS.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
-        /// Select this term by its unique lookup key.
+        /// The <c>lookup_key</c> of the term, for example <c>seats</c>. Required when <c>type</c>
+        /// is <c>lookup_key</c>.
         /// </summary>
         [JsonProperty("lookup_key")]
         [STJS.JsonPropertyName("lookup_key")]
         public string LookupKey { get; set; }
 
         /// <summary>
-        /// Whether the selector uses a term ID or lookup key.
+        /// How you identify the term: <c>id</c> or <c>lookup_key</c>.
         /// One of: <c>id</c>, or <c>lookup_key</c>.
         /// </summary>
         [JsonProperty("type")]

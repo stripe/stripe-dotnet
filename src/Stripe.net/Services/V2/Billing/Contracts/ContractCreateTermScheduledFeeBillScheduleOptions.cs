@@ -10,14 +10,14 @@ namespace Stripe.V2.Billing
     public class ContractCreateTermScheduledFeeBillScheduleOptions : INestedOptions
     {
         /// <summary>
-        /// Between one and ten installments. Empty schedules are allowed only on update.
+        /// The payments, from 1 to 10. Each payment has an amount and a bill time.
         /// </summary>
         [JsonProperty("custom")]
         [STJS.JsonPropertyName("custom")]
         public List<ContractCreateTermScheduledFeeBillScheduleCustomOptions> Custom { get; set; }
 
         /// <summary>
-        /// The type of schedule.
+        /// The kind of schedule. Use <c>custom</c> and list each payment in <c>custom</c>.
         /// One of: <c>custom</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

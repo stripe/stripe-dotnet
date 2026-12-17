@@ -110,12 +110,15 @@ namespace Stripe
         /// Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can
         /// attach to an object. This can be useful for storing additional information about the
         /// object in a structured format. Individual keys can be unset by posting an empty value to
-        /// them. All keys can be unset by posting an empty value to <c>metadata</c>. For <a
-        /// href="https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-type">type=subscription</a>
-        /// line items, the incoming metadata specified on the request is directly used to set this
-        /// value, in contrast to <a
-        /// href="api/invoices/line_item#invoice_line_item_object-type">type=invoiceitem</a> line
-        /// items, where any existing metadata on the invoice line is merged with the incoming data.
+        /// them. All keys can be unset by posting an empty value to <c>metadata</c>. For line items
+        /// whose <a
+        /// href="https://stripe.com/api/invoice-line-item/object#invoice_line_item_object-parent-type">parent.type</a>
+        /// is <c>subscription_item_details</c> and that weren't generated from an invoice item, the
+        /// incoming metadata specified on the request is directly used to set this value, in
+        /// contrast to line items generated from an invoice item (<c>parent.type</c> is
+        /// <c>invoice_item_details</c>, or <c>parent.subscription_item_details.invoice_item</c> is
+        /// set, as for prorations), where any existing metadata on the invoice line is merged with
+        /// the incoming data.
         /// </summary>
         [JsonProperty("metadata", NullValueHandling = NullValueHandling.Ignore)]
         [STJS.JsonPropertyName("metadata")]
@@ -180,7 +183,7 @@ namespace Stripe
         /// A list of up to 20 tax amounts for this line item. This can be useful if you calculate
         /// taxes on your own or use a third-party to calculate them. You cannot set tax amounts if
         /// any line item has <a
-        /// href="https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates">tax_rates</a>
+        /// href="https://stripe.com/api/invoice-line-item/bulk#bulk_add_lines-lines-tax_rates">tax_rates</a>
         /// or if the invoice has <a
         /// href="https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates">default_tax_rates</a>
         /// or uses <a href="https://docs.stripe.com/tax/invoicing">automatic tax</a>. Pass an empty

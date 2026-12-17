@@ -46,8 +46,10 @@ namespace Stripe
         /// <summary>
         /// Configures how the quantity per period should be determined. Can be either
         /// <c>metered</c> or <c>licensed</c>. <c>licensed</c> automatically bills the
-        /// <c>quantity</c> set when adding it to a subscription. <c>metered</c> aggregates the
-        /// total usage based on usage records. Defaults to <c>licensed</c>.
+        /// <c>quantity</c> set when adding it to a subscription. <c>metered</c> bills the total
+        /// usage reported for the period, such as meter events sent to the <a
+        /// href="https://docs.stripe.com/api/billing/meter">meter</a> attached to the price.
+        /// Defaults to <c>licensed</c>.
         /// One of: <c>licensed</c>, or <c>metered</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

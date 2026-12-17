@@ -34,7 +34,7 @@ namespace Stripe.Billing
 
         /// <summary>
         /// Aggregated value of all the events within <c>start_time</c> (inclusive) and
-        /// <c>end_time</c> (inclusive). The aggregation strategy is defined on meter via
+        /// <c>end_time</c> (exclusive). The aggregation strategy is defined on meter via
         /// <c>default_aggregation</c>.
         /// </summary>
         [JsonProperty("aggregated_value")]

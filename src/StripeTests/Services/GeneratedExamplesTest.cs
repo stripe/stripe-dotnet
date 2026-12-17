@@ -10648,18 +10648,16 @@ namespace StripeTests
         [Fact]
         public void TestTaxSettingsGet()
         {
-            var options = new Stripe.Tax.SettingsGetOptions();
             var service = new Stripe.Tax.SettingsService(this.StripeClient);
-            Stripe.Tax.Settings settings = service.Get(options);
+            Stripe.Tax.Settings settings = service.Get();
             this.AssertRequest(HttpMethod.Get, "/v1/tax/settings");
         }
 
         [Fact]
         public async Task TestTaxSettingsGetAsync()
         {
-            var options = new Stripe.Tax.SettingsGetOptions();
             var service = new Stripe.Tax.SettingsService(this.StripeClient);
-            Stripe.Tax.Settings settings = await service.GetAsync(options);
+            Stripe.Tax.Settings settings = await service.GetAsync();
             this.AssertRequest(HttpMethod.Get, "/v1/tax/settings");
         }
 
@@ -15680,6 +15678,7 @@ namespace StripeTests
             {
                 ContractNumber = "contract_number",
                 Currency = "usd",
+                Customer = "customer",
             };
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Contracts;
@@ -15699,6 +15698,7 @@ namespace StripeTests
             {
                 ContractNumber = "contract_number",
                 Currency = "usd",
+                Customer = "customer",
             };
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Contracts;
@@ -16235,7 +16235,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/billing/groups",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
             Stripe.V2.StripeList<Stripe.V2.Billing.Group> groups = service
@@ -16250,7 +16250,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/billing/groups",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
             Stripe.V2.StripeList<Stripe.V2.Billing.Group> groups = await service
@@ -16265,7 +16265,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/billing/groups",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
             var group = service.ListAutoPaging().First();
@@ -16279,7 +16279,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/billing/groups",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
             var group = await service.ListAutoPagingAsync().FirstAsync();
@@ -16293,7 +16293,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/billing/groups",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
             var options = new Stripe.V2.Billing.GroupCreateOptions
             {
                 Customer = "customer",
@@ -16311,7 +16311,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/billing/groups",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
             var options = new Stripe.V2.Billing.GroupCreateOptions
             {
                 Customer = "customer",
@@ -16329,7 +16329,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/billing/groups/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
             Stripe.V2.Billing.Group group = service.Get("id_123");
@@ -16343,7 +16343,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/billing/groups/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
             Stripe.V2.Billing.Group group = await service.GetAsync("id_123");
@@ -16357,7 +16357,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/billing/groups/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
             var options = new Stripe.V2.Billing.GroupUpdateOptions();
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
@@ -16372,7 +16372,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/billing/groups/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
             var options = new Stripe.V2.Billing.GroupUpdateOptions();
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
@@ -16389,7 +16389,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/billing/groups/id_123/cancel",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
             Stripe.V2.Billing.Group group = service.Cancel("id_123");
@@ -16405,7 +16405,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/billing/groups/id_123/cancel",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"next_billing_date\":\"1970-01-15T21:07:23.454Z\",\"status\":\"active\",\"status_transitions\":{}}");
+                "{\"object\":\"v2.billing.group\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"grouping_behavior\":{\"type\":\"by_cadence\"},\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"status_transitions\":{}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Billing.Groups;
             Stripe.V2.Billing.Group group = await service.CancelAsync("id_123");
@@ -16814,13 +16814,12 @@ namespace StripeTests
                                 PricingPlan = "pricing_plan",
                                 PricingPlanVersion = "pricing_plan_version",
                             },
-                            Type = "pricing_plan_subscription_details",
-                            V1SubscriptionDetails = new Stripe.V2.Billing.IntentCreateActionSubscribeV1SubscriptionDetailsOptions
+                            SubscriptionDetails = new Stripe.V2.Billing.IntentCreateActionSubscribeSubscriptionDetailsOptions
                             {
                                 Description = "description",
-                                Items = new List<Stripe.V2.Billing.IntentCreateActionSubscribeV1SubscriptionDetailsItemOptions>
+                                Items = new List<Stripe.V2.Billing.IntentCreateActionSubscribeSubscriptionDetailsItemOptions>
                                 {
-                                    new Stripe.V2.Billing.IntentCreateActionSubscribeV1SubscriptionDetailsItemOptions
+                                    new Stripe.V2.Billing.IntentCreateActionSubscribeSubscriptionDetailsItemOptions
                                     {
                                         Metadata = new Dictionary<string, string>
                                         {
@@ -16835,6 +16834,7 @@ namespace StripeTests
                                     { "key", "metadata" },
                                 },
                             },
+                            Type = "pricing_plan_subscription_details",
                         },
                         Type = "apply",
                     },
@@ -17049,13 +17049,12 @@ namespace StripeTests
                                 PricingPlan = "pricing_plan",
                                 PricingPlanVersion = "pricing_plan_version",
                             },
-                            Type = "pricing_plan_subscription_details",
-                            V1SubscriptionDetails = new Stripe.V2.Billing.IntentCreateActionSubscribeV1SubscriptionDetailsOptions
+                            SubscriptionDetails = new Stripe.V2.Billing.IntentCreateActionSubscribeSubscriptionDetailsOptions
                             {
                                 Description = "description",
-                                Items = new List<Stripe.V2.Billing.IntentCreateActionSubscribeV1SubscriptionDetailsItemOptions>
+                                Items = new List<Stripe.V2.Billing.IntentCreateActionSubscribeSubscriptionDetailsItemOptions>
                                 {
-                                    new Stripe.V2.Billing.IntentCreateActionSubscribeV1SubscriptionDetailsItemOptions
+                                    new Stripe.V2.Billing.IntentCreateActionSubscribeSubscriptionDetailsItemOptions
                                     {
                                         Metadata = new Dictionary<string, string>
                                         {
@@ -17070,6 +17069,7 @@ namespace StripeTests
                                     { "key", "metadata" },
                                 },
                             },
+                            Type = "pricing_plan_subscription_details",
                         },
                         Type = "apply",
                     },
@@ -22342,7 +22342,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/event_destinations",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             Stripe.V2.StripeList<Stripe.V2.Core.EventDestination> eventDestinations = service
@@ -22357,7 +22357,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/event_destinations",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             Stripe.V2.StripeList<Stripe.V2.Core.EventDestination> eventDestinations = await service
@@ -22372,7 +22372,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/event_destinations",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             var eventDestination = service.ListAutoPaging().First();
@@ -22386,7 +22386,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/event_destinations",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             var eventDestination = await service.ListAutoPagingAsync()
@@ -22401,7 +22401,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/event_destinations",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var options = new Stripe.V2.Core.EventDestinationCreateOptions
             {
                 EnabledEvents = new List<string> { "enabled_events" },
@@ -22423,7 +22423,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/event_destinations",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var options = new Stripe.V2.Core.EventDestinationCreateOptions
             {
                 EnabledEvents = new List<string> { "enabled_events" },
@@ -22478,7 +22478,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/event_destinations/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             Stripe.V2.Core.EventDestination eventDestination = service.Get(
@@ -22495,7 +22495,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/event_destinations/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             Stripe.V2.Core.EventDestination eventDestination = await service
@@ -22512,7 +22512,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/event_destinations/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var options = new Stripe.V2.Core.EventDestinationUpdateOptions();
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
@@ -22531,7 +22531,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/event_destinations/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var options = new Stripe.V2.Core.EventDestinationUpdateOptions();
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
@@ -22549,7 +22549,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/event_destinations/id_123/disable",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             Stripe.V2.Core.EventDestination eventDestination = service.Disable(
@@ -22566,7 +22566,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/event_destinations/id_123/disable",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             Stripe.V2.Core.EventDestination eventDestination = await service
@@ -22583,7 +22583,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/event_destinations/id_123/enable",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             Stripe.V2.Core.EventDestination eventDestination = service.Enable(
@@ -22600,7 +22600,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/event_destinations/id_123/enable",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
+                "{\"object\":\"v2.core.event_destination\",\"created\":\"1970-01-12T21:42:34.472Z\",\"description\":\"description\",\"enabled_events\":[\"enabled_events\"],\"event_filters\":{\"key\":{\"language\":\"typescript\",\"typescript\":{\"source\":\"source\"}}},\"event_payload\":\"thin\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"status\":\"disabled\",\"type\":\"amazon_eventbridge\",\"updated\":\"1970-01-03T17:07:10.277Z\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.EventDestinations;
             Stripe.V2.Core.EventDestination eventDestination = await service
@@ -24451,6 +24451,237 @@ namespace StripeTests
         }
 
         [Fact]
+        public void TestV2ExtendExtensionGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.extend.extension\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"in_use\":true,\"interface_id\":\"interface_id\",\"livemode\":true,\"name\":\"name\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions;
+            Stripe.V2.StripeList<Stripe.V2.Extend.Extension> extensions = service
+                .List();
+            this.AssertRequest(HttpMethod.Get, "/v2/extend/extensions");
+        }
+
+        [Fact]
+        public async Task TestV2ExtendExtensionGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.extend.extension\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"in_use\":true,\"interface_id\":\"interface_id\",\"livemode\":true,\"name\":\"name\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions;
+            Stripe.V2.StripeList<Stripe.V2.Extend.Extension> extensions = await service
+                .ListAsync();
+            this.AssertRequest(HttpMethod.Get, "/v2/extend/extensions");
+        }
+
+        [Fact]
+        public void TestV2ExtendExtensionGetAutoPaging()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.extend.extension\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"in_use\":true,\"interface_id\":\"interface_id\",\"livemode\":true,\"name\":\"name\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions;
+            var extension = service.ListAutoPaging().First();
+            this.AssertRequest(HttpMethod.Get, "/v2/extend/extensions");
+        }
+
+        [Fact]
+        public async Task TestV2ExtendExtensionGetAutoPagingAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.extend.extension\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"in_use\":true,\"interface_id\":\"interface_id\",\"livemode\":true,\"name\":\"name\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions;
+            var extension = await service.ListAutoPagingAsync().FirstAsync();
+            this.AssertRequest(HttpMethod.Get, "/v2/extend/extensions");
+        }
+
+        [Fact]
+        public void TestV2ExtendExtensionGet2()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.extend.extension\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"in_use\":true,\"interface_id\":\"interface_id\",\"livemode\":true,\"name\":\"name\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions;
+            Stripe.V2.Extend.Extension extension = service.Get(
+                "extension_id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123");
+        }
+
+        [Fact]
+        public async Task TestV2ExtendExtensionGet2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.extend.extension\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"in_use\":true,\"interface_id\":\"interface_id\",\"livemode\":true,\"name\":\"name\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions;
+            Stripe.V2.Extend.Extension extension = await service.GetAsync(
+                "extension_id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123");
+        }
+
+        [Fact]
+        public void TestV2ExtendExtensionsVersionGet()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.extend.extension_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension\":\"extension\",\"id\":\"obj_123\",\"in_use\":true,\"livemode\":true,\"parent_details\":{\"id\":\"obj_123\",\"interface_id\":\"interface_id\",\"name\":\"name\"},\"schemas\":{\"configuration\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"input\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"output\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"}},\"status\":\"archived\",\"version\":\"version\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions.Versions;
+            Stripe.V2.StripeList<Stripe.V2.Extend.ExtensionVersion> extensionVersions = service
+                .List("extension_id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions");
+        }
+
+        [Fact]
+        public async Task TestV2ExtendExtensionsVersionGetAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.extend.extension_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension\":\"extension\",\"id\":\"obj_123\",\"in_use\":true,\"livemode\":true,\"parent_details\":{\"id\":\"obj_123\",\"interface_id\":\"interface_id\",\"name\":\"name\"},\"schemas\":{\"configuration\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"input\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"output\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"}},\"status\":\"archived\",\"version\":\"version\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions.Versions;
+            Stripe.V2.StripeList<Stripe.V2.Extend.ExtensionVersion> extensionVersions = await service
+                .ListAsync("extension_id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions");
+        }
+
+        [Fact]
+        public void TestV2ExtendExtensionsVersionGetAutoPaging()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.extend.extension_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension\":\"extension\",\"id\":\"obj_123\",\"in_use\":true,\"livemode\":true,\"parent_details\":{\"id\":\"obj_123\",\"interface_id\":\"interface_id\",\"name\":\"name\"},\"schemas\":{\"configuration\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"input\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"output\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"}},\"status\":\"archived\",\"version\":\"version\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions.Versions;
+            var extensionVersion = service.ListAutoPaging("extension_id_123")
+                .First();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions");
+        }
+
+        [Fact]
+        public async Task TestV2ExtendExtensionsVersionGetAutoPagingAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions",
+                (HttpStatusCode)200,
+                "{\"data\":[{\"object\":\"v2.extend.extension_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension\":\"extension\",\"id\":\"obj_123\",\"in_use\":true,\"livemode\":true,\"parent_details\":{\"id\":\"obj_123\",\"interface_id\":\"interface_id\",\"name\":\"name\"},\"schemas\":{\"configuration\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"input\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"output\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"}},\"status\":\"archived\",\"version\":\"version\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions.Versions;
+            var extensionVersion = await service.ListAutoPagingAsync(
+                "extension_id_123")
+                .FirstAsync();
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions");
+        }
+
+        [Fact]
+        public void TestV2ExtendExtensionsVersionGet2()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.extend.extension_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension\":\"extension\",\"id\":\"obj_123\",\"in_use\":true,\"livemode\":true,\"parent_details\":{\"id\":\"obj_123\",\"interface_id\":\"interface_id\",\"name\":\"name\"},\"schemas\":{\"configuration\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"input\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"output\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"}},\"status\":\"archived\",\"version\":\"version\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions.Versions;
+            Stripe.V2.Extend.ExtensionVersion extensionVersion = service.Get(
+                "extension_id_123",
+                "extension_version_id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123");
+        }
+
+        [Fact]
+        public async Task TestV2ExtendExtensionsVersionGet2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.extend.extension_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension\":\"extension\",\"id\":\"obj_123\",\"in_use\":true,\"livemode\":true,\"parent_details\":{\"id\":\"obj_123\",\"interface_id\":\"interface_id\",\"name\":\"name\"},\"schemas\":{\"configuration\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"input\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"},\"output\":{\"json_schema\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"type\":\"json_schema\"}},\"status\":\"archived\",\"version\":\"version\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions.Versions;
+            Stripe.V2.Extend.ExtensionVersion extensionVersion = await service
+                .GetAsync("extension_id_123", "extension_version_id_123");
+            this.AssertRequest(
+                HttpMethod.Get,
+                "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123");
+        }
+
+        [Fact]
+        public void TestV2ExtendExtensionsVersionPost()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.extend.extension_run\",\"account\":\"account\",\"completed_at\":\"1970-01-05T17:45:46.073Z\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension_version\":\"extension_version\",\"id\":\"obj_123\",\"input\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"livemode\":true,\"started_at\":\"1970-01-19T03:34:50.959Z\",\"status\":\"failed\",\"status_details\":{}}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions.Versions;
+            Stripe.V2.Extend.ExtensionRun extensionRun = service.Invoke(
+                "extension_id_123",
+                "extension_version_id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke");
+        }
+
+        [Fact]
+        public async Task TestV2ExtendExtensionsVersionPostAsync()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.extend.extension_run\",\"account\":\"account\",\"completed_at\":\"1970-01-05T17:45:46.073Z\",\"created\":\"1970-01-12T21:42:34.472Z\",\"extension_version\":\"extension_version\",\"id\":\"obj_123\",\"input\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"livemode\":true,\"started_at\":\"1970-01-19T03:34:50.959Z\",\"status\":\"failed\",\"status_details\":{}}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Extend.Extensions.Versions;
+            Stripe.V2.Extend.ExtensionRun extensionRun = await service
+                .InvokeAsync("extension_id_123", "extension_version_id_123");
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke");
+        }
+
+        [Fact]
         public void TestV2ExtendObjectDefinitionGet()
         {
             this.StubRequest(
@@ -25307,7 +25538,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/currency_conversions",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.CurrencyConversions;
             Stripe.V2.StripeList<Stripe.V2.MoneyManagement.CurrencyConversion> currencyConversions = service
@@ -25324,7 +25555,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/currency_conversions",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.CurrencyConversions;
             Stripe.V2.StripeList<Stripe.V2.MoneyManagement.CurrencyConversion> currencyConversions = await service
@@ -25341,7 +25572,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/currency_conversions",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.CurrencyConversions;
             var currencyConversion = service.ListAutoPaging().First();
@@ -25357,7 +25588,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/currency_conversions",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.CurrencyConversions;
             var currencyConversion = await service.ListAutoPagingAsync()
@@ -25374,7 +25605,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/money_management/currency_conversions",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+                "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
             var options = new Stripe.V2.MoneyManagement.CurrencyConversionCreateOptions
             {
                 From = new Stripe.V2.MoneyManagement.CurrencyConversionCreateFromOptions
@@ -25412,7 +25643,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/money_management/currency_conversions",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+                "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
             var options = new Stripe.V2.MoneyManagement.CurrencyConversionCreateOptions
             {
                 From = new Stripe.V2.MoneyManagement.CurrencyConversionCreateFromOptions
@@ -25450,7 +25681,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/currency_conversions/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+                "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.CurrencyConversions;
             Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = service
@@ -25467,7 +25698,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/money_management/currency_conversions/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.money_management.currency_conversion\",\"created\":\"1970-01-12T21:42:34.472Z\",\"exchange_rate\":\"exchange_rate\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
+                "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.MoneyManagement.CurrencyConversions;
             Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = await service
@@ -27803,6 +28034,82 @@ namespace StripeTests
         }
 
         [Fact]
+        public void TestV2MoneyManagementOutboundSetupIntentPost2()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.OutboundSetupIntents;
+            Stripe.V2.MoneyManagement.OutboundSetupIntent outboundSetupIntent = service
+                .CreateFromFinancialConnections();
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_financial_connections");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementOutboundSetupIntentPost2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}");
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.OutboundSetupIntents;
+            Stripe.V2.MoneyManagement.OutboundSetupIntent outboundSetupIntent = await service
+                .CreateFromFinancialConnectionsAsync();
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_financial_connections");
+        }
+
+        [Fact]
+        public void TestV2MoneyManagementOutboundSetupIntentPost3()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_token",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}");
+            var options = new Stripe.V2.MoneyManagement.OutboundSetupIntentCreateFromTokenOptions
+            {
+                Token = "token",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.OutboundSetupIntents;
+            Stripe.V2.MoneyManagement.OutboundSetupIntent outboundSetupIntent = service
+                .CreateFromToken(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_token");
+        }
+
+        [Fact]
+        public async Task TestV2MoneyManagementOutboundSetupIntentPost3Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_token",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}");
+            var options = new Stripe.V2.MoneyManagement.OutboundSetupIntentCreateFromTokenOptions
+            {
+                Token = "token",
+            };
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.MoneyManagement.OutboundSetupIntents;
+            Stripe.V2.MoneyManagement.OutboundSetupIntent outboundSetupIntent = await service
+                .CreateFromTokenAsync(options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/money_management/outbound_setup_intents/create_from_token");
+        }
+
+        [Fact]
         public void TestV2MoneyManagementOutboundSetupIntentGet2()
         {
             this.StubRequest(
@@ -27837,7 +28144,7 @@ namespace StripeTests
         }
 
         [Fact]
-        public void TestV2MoneyManagementOutboundSetupIntentPost2()
+        public void TestV2MoneyManagementOutboundSetupIntentPost4()
         {
             this.StubRequest(
                 HttpMethod.Post,
@@ -27855,7 +28162,7 @@ namespace StripeTests
         }
 
         [Fact]
-        public async Task TestV2MoneyManagementOutboundSetupIntentPost2Async()
+        public async Task TestV2MoneyManagementOutboundSetupIntentPost4Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
@@ -27873,7 +28180,7 @@ namespace StripeTests
         }
 
         [Fact]
-        public void TestV2MoneyManagementOutboundSetupIntentPost3()
+        public void TestV2MoneyManagementOutboundSetupIntentPost5()
         {
             this.StubRequest(
                 HttpMethod.Post,
@@ -27890,7 +28197,7 @@ namespace StripeTests
         }
 
         [Fact]
-        public async Task TestV2MoneyManagementOutboundSetupIntentPost3Async()
+        public async Task TestV2MoneyManagementOutboundSetupIntentPost5Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
@@ -30911,7 +31218,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/payments/off_session_payments",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.StripeList<Stripe.V2.Payments.OffSessionPayment> offSessionPayments = service
@@ -30928,7 +31235,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/payments/off_session_payments",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.StripeList<Stripe.V2.Payments.OffSessionPayment> offSessionPayments = await service
@@ -30945,7 +31252,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/payments/off_session_payments",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             var offSessionPayment = service.ListAutoPaging().First();
@@ -30961,7 +31268,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/payments/off_session_payments",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             var offSessionPayment = await service.ListAutoPagingAsync()
@@ -30978,12 +31285,14 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/payments/off_session_payments",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var options = new Stripe.V2.Payments.OffSessionPaymentCreateOptions
             {
-                Amount = new Stripe.V2.Amount { Value = 96, Currency = "USD" },
-                Cadence = "unscheduled",
-                Customer = "customer",
+                Retries = new Stripe.V2.Payments.OffSessionPaymentCreateRetriesOptions
+                {
+                    Enabled = true,
+                    RetryPolicy = "retry_policy",
+                },
             };
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
@@ -31001,12 +31310,14 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/payments/off_session_payments",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var options = new Stripe.V2.Payments.OffSessionPaymentCreateOptions
             {
-                Amount = new Stripe.V2.Amount { Value = 96, Currency = "USD" },
-                Cadence = "unscheduled",
-                Customer = "customer",
+                Retries = new Stripe.V2.Payments.OffSessionPaymentCreateRetriesOptions
+                {
+                    Enabled = true,
+                    RetryPolicy = "retry_policy",
+                },
             };
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
@@ -31024,7 +31335,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/payments/off_session_payments/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
@@ -31041,7 +31352,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/payments/off_session_payments/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
@@ -31056,9 +31367,45 @@ namespace StripeTests
         {
             this.StubRequest(
                 HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var options = new Stripe.V2.Payments.OffSessionPaymentUpdateOptions();
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
+                .Update("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123");
+        }
+
+        [Fact]
+        public async Task TestV2PaymentsOffSessionPaymentPost2Async()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123",
+                (HttpStatusCode)200,
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
+            var options = new Stripe.V2.Payments.OffSessionPaymentUpdateOptions();
+            var client = new StripeClient(this.Requestor);
+            var service = client.V2.Payments.OffSessionPayments;
+            Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
+                .UpdateAsync("id_123", options);
+            this.AssertRequest(
+                HttpMethod.Post,
+                "/v2/payments/off_session_payments/id_123");
+        }
+
+        [Fact]
+        public void TestV2PaymentsOffSessionPaymentPost3()
+        {
+            this.StubRequest(
+                HttpMethod.Post,
                 "/v2/payments/off_session_payments/id_123/cancel",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
@@ -31069,13 +31416,13 @@ namespace StripeTests
         }
 
         [Fact]
-        public async Task TestV2PaymentsOffSessionPaymentPost2Async()
+        public async Task TestV2PaymentsOffSessionPaymentPost3Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
                 "/v2/payments/off_session_payments/id_123/cancel",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
@@ -31086,13 +31433,13 @@ namespace StripeTests
         }
 
         [Fact]
-        public void TestV2PaymentsOffSessionPaymentPost3()
+        public void TestV2PaymentsOffSessionPaymentPost4()
         {
             this.StubRequest(
                 HttpMethod.Post,
                 "/v2/payments/off_session_payments/id_123/pause",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
@@ -31103,13 +31450,13 @@ namespace StripeTests
         }
 
         [Fact]
-        public async Task TestV2PaymentsOffSessionPaymentPost3Async()
+        public async Task TestV2PaymentsOffSessionPaymentPost4Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
                 "/v2/payments/off_session_payments/id_123/pause",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
@@ -31120,13 +31467,13 @@ namespace StripeTests
         }
 
         [Fact]
-        public void TestV2PaymentsOffSessionPaymentPost4()
+        public void TestV2PaymentsOffSessionPaymentPost5()
         {
             this.StubRequest(
                 HttpMethod.Post,
                 "/v2/payments/off_session_payments/id_123/resume",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.Payments.OffSessionPayment offSessionPayment = service
@@ -31137,13 +31484,13 @@ namespace StripeTests
         }
 
         [Fact]
-        public async Task TestV2PaymentsOffSessionPaymentPost4Async()
+        public async Task TestV2PaymentsOffSessionPaymentPost5Async()
         {
             this.StubRequest(
                 HttpMethod.Post,
                 "/v2/payments/off_session_payments/id_123/resume",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.payments.off_session_payment\",\"amount_requested\":{\"currency\":\"USD\",\"value\":47},\"cadence\":\"unscheduled\",\"created\":\"1970-01-12T21:42:34.472Z\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retry_details\":{\"attempts\":542738246,\"retry_strategy\":\"scheduled\"},\"status\":\"paused\"}");
+                "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"payments_orchestration\":{\"enabled\":true},\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Payments.OffSessionPayments;
             Stripe.V2.Payments.OffSessionPayment offSessionPayment = await service
@@ -33145,9 +33492,14 @@ namespace StripeTests
                 "/v2/signals/account_signals",
                 (HttpStatusCode)200,
                 "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"account_takeover\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "type[0]=account_takeover");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover");
             var options = new Stripe.V2.Signals.AccountSignalListOptions
             {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
                 Type = new List<string> { "account_takeover" },
             };
             var client = new StripeClient(this.Requestor);
@@ -33157,7 +33509,7 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/signals/account_signals",
-                "type[0]=account_takeover");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover");
         }
 
         [Fact]
@@ -33168,9 +33520,14 @@ namespace StripeTests
                 "/v2/signals/account_signals",
                 (HttpStatusCode)200,
                 "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"account_takeover\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "type[0]=account_takeover");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover");
             var options = new Stripe.V2.Signals.AccountSignalListOptions
             {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
                 Type = new List<string> { "account_takeover" },
             };
             var client = new StripeClient(this.Requestor);
@@ -33180,7 +33537,7 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/signals/account_signals",
-                "type[0]=account_takeover");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover");
         }
 
         [Fact]
@@ -33191,9 +33548,14 @@ namespace StripeTests
                 "/v2/signals/account_signals",
                 (HttpStatusCode)200,
                 "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"account_takeover\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "type[0]=account_takeover");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover");
             var options = new Stripe.V2.Signals.AccountSignalListOptions
             {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
                 Type = new List<string> { "account_takeover" },
             };
             var client = new StripeClient(this.Requestor);
@@ -33202,7 +33564,7 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/signals/account_signals",
-                "type[0]=account_takeover");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover");
         }
 
         [Fact]
@@ -33213,9 +33575,14 @@ namespace StripeTests
                 "/v2/signals/account_signals",
                 (HttpStatusCode)200,
                 "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"account_takeover\"}],\"next_page_url\":null,\"previous_page_url\":null}",
-                "type[0]=account_takeover");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover");
             var options = new Stripe.V2.Signals.AccountSignalListOptions
             {
+                AccountDetails = new Stripe.V2.Signals.AccountSignalListAccountDetailsOptions
+                {
+                    Account = "account",
+                    Customer = "customer",
+                },
                 Type = new List<string> { "account_takeover" },
             };
             var client = new StripeClient(this.Requestor);
@@ -33225,7 +33592,7 @@ namespace StripeTests
             this.AssertRequest(
                 HttpMethod.Get,
                 "/v2/signals/account_signals",
-                "type[0]=account_takeover");
+                "account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover");
         }
 
         [Fact]
@@ -34072,6 +34439,7 @@ namespace StripeTests
                 {
                     ContractNumber = "contract_number",
                     Currency = "usd",
+                    Customer = "customer",
                 };
                 var client = new StripeClient(this.Requestor);
                 var service = client.V2.Billing.Contracts;
@@ -34095,6 +34463,7 @@ namespace StripeTests
                 {
                     ContractNumber = "contract_number",
                     Currency = "usd",
+                    Customer = "customer",
                 };
                 var client = new StripeClient(this.Requestor);
                 var service = client.V2.Billing.Contracts;
@@ -34158,42 +34527,41 @@ namespace StripeTests
         public void TestCannotProceedError()
         {
             this.StubRequest(
-                HttpMethod.Post,
+                HttpMethod.Delete,
                 "/v2/billing/contracts/id_123",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"card_brand_not_supported\"}}");
             var exception = Assert.Throws<Stripe.V2.CannotProceedException>(
             () =>
             {
-                var options = new Stripe.V2.Billing.ContractUpdateOptions();
                 var client = new StripeClient(this.Requestor);
                 var service = client.V2.Billing.Contracts;
-                Stripe.V2.Billing.Contract contract = service.Update(
-                    "id_123",
-                    options);
+                Stripe.V2.DeletedObject deleted = service.Delete("id_123");
             });
-            this.AssertRequest(HttpMethod.Post, "/v2/billing/contracts/id_123");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123");
         }
 
         [Fact]
         public async Task TestCannotProceedErrorAsync()
         {
             this.StubRequest(
-                HttpMethod.Post,
+                HttpMethod.Delete,
                 "/v2/billing/contracts/id_123",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"card_brand_not_supported\"}}");
             var exception = await Assert.ThrowsAsync<Stripe.V2.CannotProceedException>(
             async () =>
             {
-                var options = new Stripe.V2.Billing.ContractUpdateOptions();
                 var client = new StripeClient(this.Requestor);
                 var service = client.V2.Billing.Contracts;
-                Stripe.V2.Billing.Contract contract = await service.UpdateAsync(
-                    "id_123",
-                    options);
+                Stripe.V2.DeletedObject deleted = await service.DeleteAsync(
+                    "id_123");
             });
-            this.AssertRequest(HttpMethod.Post, "/v2/billing/contracts/id_123");
+            this.AssertRequest(
+                HttpMethod.Delete,
+                "/v2/billing/contracts/id_123");
         }
 
         [Fact]
@@ -34305,25 +34673,24 @@ namespace StripeTests
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/money_management/currency_conversions",
+                "/v2/money_management/financial_accounts",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"feature_not_enabled\",\"code\":\"funding_intent_settlement_timing_not_available_for_account_type\"}}");
             var exception = Assert.Throws<Stripe.V2.FeatureNotEnabledException>(
             () =>
             {
-                var options = new Stripe.V2.MoneyManagement.CurrencyConversionCreateOptions
+                var options = new Stripe.V2.MoneyManagement.FinancialAccountCreateOptions
                 {
-                    From = new Stripe.V2.MoneyManagement.CurrencyConversionCreateFromOptions(),
-                    To = new Stripe.V2.MoneyManagement.CurrencyConversionCreateToOptions(),
+                    Type = "credit",
                 };
                 var client = new StripeClient(this.Requestor);
-                var service = client.V2.MoneyManagement.CurrencyConversions;
-                Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = service
+                var service = client.V2.MoneyManagement.FinancialAccounts;
+                Stripe.V2.MoneyManagement.FinancialAccount financialAccount = service
                     .Create(options);
             });
             this.AssertRequest(
                 HttpMethod.Post,
-                "/v2/money_management/currency_conversions");
+                "/v2/money_management/financial_accounts");
         }
 
         [Fact]
@@ -34331,25 +34698,24 @@ namespace StripeTests
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/money_management/currency_conversions",
+                "/v2/money_management/financial_accounts",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"feature_not_enabled\",\"code\":\"funding_intent_settlement_timing_not_available_for_account_type\"}}");
             var exception = await Assert.ThrowsAsync<Stripe.V2.FeatureNotEnabledException>(
             async () =>
             {
-                var options = new Stripe.V2.MoneyManagement.CurrencyConversionCreateOptions
+                var options = new Stripe.V2.MoneyManagement.FinancialAccountCreateOptions
                 {
-                    From = new Stripe.V2.MoneyManagement.CurrencyConversionCreateFromOptions(),
-                    To = new Stripe.V2.MoneyManagement.CurrencyConversionCreateToOptions(),
+                    Type = "credit",
                 };
                 var client = new StripeClient(this.Requestor);
-                var service = client.V2.MoneyManagement.CurrencyConversions;
-                Stripe.V2.MoneyManagement.CurrencyConversion currencyConversion = await service
+                var service = client.V2.MoneyManagement.FinancialAccounts;
+                Stripe.V2.MoneyManagement.FinancialAccount financialAccount = await service
                     .CreateAsync(options);
             });
             this.AssertRequest(
                 HttpMethod.Post,
-                "/v2/money_management/currency_conversions");
+                "/v2/money_management/financial_accounts");
         }
 
         [Fact]
@@ -35010,32 +35376,24 @@ namespace StripeTests
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials",
+                "/v2/core/vault/network_tokens",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"service_unavailable\",\"code\":\"financial_account_wallet_export_temporarily_unavailable\"}}");
             var exception = Assert.Throws<Stripe.V2.ServiceUnavailableException>(
             () =>
             {
-                var options = new Stripe.V2.MoneyManagement.FinancialAccounts.WalletExportExportCredentialsOptions
+                var options = new Stripe.V2.Core.Vault.NetworkTokenCreateOptions
                 {
-                    Encryption = new Stripe.V2.MoneyManagement.FinancialAccounts.WalletExportExportCredentialsEncryptionOptions
-                    {
-                        RecipientPublicKey = "recipient_public_key",
-                        Type = "hpke",
-                    },
+                    Type = "card",
                 };
                 var client = new StripeClient(this.Requestor);
-                var service = client
-                    .V2
-                    .MoneyManagement
-                    .FinancialAccounts
-                    .WalletExport;
-                Stripe.V2.MoneyManagement.FinancialAccountWalletExportCredentials financialAccountWalletExportCredentials = service
-                    .ExportCredentials("id_123", options);
+                var service = client.V2.Core.Vault.NetworkTokens;
+                Stripe.V2.Core.Vault.NetworkToken networkToken = service.Create(
+                    options);
             });
             this.AssertRequest(
                 HttpMethod.Post,
-                "/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials");
+                "/v2/core/vault/network_tokens");
         }
 
         [Fact]
@@ -35043,32 +35401,24 @@ namespace StripeTests
         {
             this.StubRequest(
                 HttpMethod.Post,
-                "/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials",
+                "/v2/core/vault/network_tokens",
                 (HttpStatusCode)400,
                 "{\"error\":{\"type\":\"service_unavailable\",\"code\":\"financial_account_wallet_export_temporarily_unavailable\"}}");
             var exception = await Assert.ThrowsAsync<Stripe.V2.ServiceUnavailableException>(
             async () =>
             {
-                var options = new Stripe.V2.MoneyManagement.FinancialAccounts.WalletExportExportCredentialsOptions
+                var options = new Stripe.V2.Core.Vault.NetworkTokenCreateOptions
                 {
-                    Encryption = new Stripe.V2.MoneyManagement.FinancialAccounts.WalletExportExportCredentialsEncryptionOptions
-                    {
-                        RecipientPublicKey = "recipient_public_key",
-                        Type = "hpke",
-                    },
+                    Type = "card",
                 };
                 var client = new StripeClient(this.Requestor);
-                var service = client
-                    .V2
-                    .MoneyManagement
-                    .FinancialAccounts
-                    .WalletExport;
-                Stripe.V2.MoneyManagement.FinancialAccountWalletExportCredentials financialAccountWalletExportCredentials = await service
-                    .ExportCredentialsAsync("id_123", options);
+                var service = client.V2.Core.Vault.NetworkTokens;
+                Stripe.V2.Core.Vault.NetworkToken networkToken = await service
+                    .CreateAsync(options);
             });
             this.AssertRequest(
                 HttpMethod.Post,
-                "/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials");
+                "/v2/core/vault/network_tokens");
         }
 
         [Fact]

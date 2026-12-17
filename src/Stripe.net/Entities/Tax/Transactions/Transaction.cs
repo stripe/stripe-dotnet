@@ -10,8 +10,9 @@ namespace Stripe.Tax
     /// <summary>
     /// A Tax Transaction records the tax collected from or refunded to your customer.
     ///
-    /// Related guide: <a href="https://docs.stripe.com/tax/custom#tax-transaction">Calculate
-    /// tax in your custom payment flow</a>.
+    /// Related guide: <a
+    /// href="https://docs.stripe.com/tax/payment-intent/custom#tax-transaction">Calculate tax
+    /// in your custom payment flow</a>.
     /// </summary>
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
     public class Transaction : StripeEntity<Transaction>, IHasId, IHasMetadata, IHasObject

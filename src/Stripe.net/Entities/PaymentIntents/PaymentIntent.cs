@@ -633,13 +633,6 @@ namespace Stripe
         public PaymentIntentProcessing Processing { get; set; }
 
         /// <summary>
-        /// Options to configure Radar.
-        /// </summary>
-        [JsonProperty("radar_options")]
-        [STJS.JsonPropertyName("radar_options")]
-        public PaymentIntentRadarOptions RadarOptions { get; set; }
-
-        /// <summary>
         /// Email address that the receipt for the resulting payment will be sent to. If
         /// <c>receipt_email</c> is specified for a payment in live mode, a receipt will be sent
         /// regardless of your <a href="https://dashboard.stripe.com/account/emails">email
@@ -804,7 +797,7 @@ namespace Stripe
         /// <c>requires_confirmation</c>, <c>requires_action</c>, <c>processing</c>,
         /// <c>requires_capture</c>, <c>canceled</c>, or <c>succeeded</c>. Read more about each
         /// PaymentIntent <a
-        /// href="https://docs.stripe.com/payments/intents#intent-statuses">status</a>.
+        /// href="https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle">status</a>.
         /// One of: <c>canceled</c>, <c>expired</c>, <c>processing</c>, <c>requires_action</c>,
         /// <c>requires_capture</c>, <c>requires_confirmation</c>, <c>requires_payment_method</c>,
         /// <c>requires_reauthorization</c>, or <c>succeeded</c>.

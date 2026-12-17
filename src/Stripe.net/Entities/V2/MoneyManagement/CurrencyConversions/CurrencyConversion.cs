@@ -30,18 +30,26 @@ namespace Stripe.V2.MoneyManagement
         public string Object { get; set; }
 
         /// <summary>
+        /// The type of balance used for the conversion.
+        /// One of: <c>financial_account</c>, or <c>payments</c>.
+        /// </summary>
+        [JsonProperty("balance_type")]
+        [STJS.JsonPropertyName("balance_type")]
+        public string BalanceType { get; set; }
+
+        /// <summary>
+        /// The exchange rate used, excluding applicable fees.
+        /// </summary>
+        [JsonProperty("base_rate")]
+        [STJS.JsonPropertyName("base_rate")]
+        public string BaseRate { get; set; }
+
+        /// <summary>
         /// The time the Currency Conversion was created at.
         /// </summary>
         [JsonProperty("created")]
         [STJS.JsonPropertyName("created")]
         public DateTime Created { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
-
-        /// <summary>
-        /// The exchange rate used, excluding applicable fees.
-        /// </summary>
-        [JsonProperty("exchange_rate")]
-        [STJS.JsonPropertyName("exchange_rate")]
-        public string ExchangeRate { get; set; }
 
         /// <summary>
         /// The ID of the Financial Account the Currency Conversion was created in. If <c>null</c>,

@@ -71,26 +71,23 @@ namespace Stripe.Risk
         ///
         /// <p>Invalid values use <c>invalid_field_for_form_type</c> and include <c>violations</c>.
         /// Each violation has a public dotted <c>field</c> path and a <c>reason</c> of
-        /// <c>missing_value</c> or <c>invalid_value</c>. Reviewed-field violations include a
-        /// corrective <c>message</c>; corrective messages for other Form types are omitted. For an
-        /// array member, <c>target</c> identifies the member’s field path. For a scalar value,
-        /// <c>target</c> is explicitly null.</p>.
+        /// <c>missing_value</c> or <c>invalid_value</c>. Violations include a corrective
+        /// <c>message</c>. For an array member, <c>target</c> identifies the member’s field path.
+        /// For a scalar value or unsupported property, <c>target</c> is explicitly null.</p>.
         ///
-        /// <p>For example, a reviewed-fields submission with an out-of-date timestamp and an
-        /// omitted requested member returns both violations:</p>.
+        /// <p>An out-of-date timestamp with an unsupported <c>appeal.explanation</c> property
+        /// returns both violations:</p>.
         ///
         /// <p><c>json { "error": { "type": "invalid_request_error", "code":
         /// "invalid_field_for_form_type", "message": "Submitted fields are invalid for Form type
         /// reviewed_fields. See violations for details and corrective actions for these fields:
-        /// ’reviewed_fields.attestation.attested_at’, ’reviewed_fields.attestation.fields’.",
-        /// "violations": [ { "field": "reviewed_fields.attestation.attested_at", "reason":
-        /// "invalid_value", "message": "The attestation timestamp is out of date. Review and attest
-        /// the requested information again, then provide the new attestation timestamp.", "target":
-        /// null }, { "field": "reviewed_fields.attestation.fields", "reason": "missing_value",
-        /// "message": "’defaults.profile.product_description’ is required by
-        /// subject.fields_to_review but is missing from reviewed_fields.attestation.fields. Review
-        /// this information, then include its path in the attestation.", "target":
-        /// "defaults.profile.product_description" } ] } } </c></p>.
+        /// ’reviewed_fields.attestation.attested_at’, ’appeal.explanation’.", "violations": [ {
+        /// "field": "reviewed_fields.attestation.attested_at", "reason": "invalid_value",
+        /// "message": "The attestation timestamp is out of date. Review and attest the requested
+        /// information again, then provide the new attestation timestamp.", "target": null }, {
+        /// "field": "appeal.explanation", "reason": "invalid_value", "message": "The property
+        /// ’appeal.explanation’ is not supported for Form type ’reviewed_fields’. Remove this
+        /// property from your submission.", "target": null } ] } } </c></p>.
         ///
         /// <p>A v1 request with no extracted field submissions is rejected before the Form is
         /// loaded, including for reviewed-fields Forms. This early error uses
@@ -123,26 +120,23 @@ namespace Stripe.Risk
         ///
         /// <p>Invalid values use <c>invalid_field_for_form_type</c> and include <c>violations</c>.
         /// Each violation has a public dotted <c>field</c> path and a <c>reason</c> of
-        /// <c>missing_value</c> or <c>invalid_value</c>. Reviewed-field violations include a
-        /// corrective <c>message</c>; corrective messages for other Form types are omitted. For an
-        /// array member, <c>target</c> identifies the member’s field path. For a scalar value,
-        /// <c>target</c> is explicitly null.</p>.
+        /// <c>missing_value</c> or <c>invalid_value</c>. Violations include a corrective
+        /// <c>message</c>. For an array member, <c>target</c> identifies the member’s field path.
+        /// For a scalar value or unsupported property, <c>target</c> is explicitly null.</p>.
         ///
-        /// <p>For example, a reviewed-fields submission with an out-of-date timestamp and an
-        /// omitted requested member returns both violations:</p>.
+        /// <p>An out-of-date timestamp with an unsupported <c>appeal.explanation</c> property
+        /// returns both violations:</p>.
         ///
         /// <p><c>json { "error": { "type": "invalid_request_error", "code":
         /// "invalid_field_for_form_type", "message": "Submitted fields are invalid for Form type
         /// reviewed_fields. See violations for details and corrective actions for these fields:
-        /// ’reviewed_fields.attestation.attested_at’, ’reviewed_fields.attestation.fields’.",
-        /// "violations": [ { "field": "reviewed_fields.attestation.attested_at", "reason":
-        /// "invalid_value", "message": "The attestation timestamp is out of date. Review and attest
-        /// the requested information again, then provide the new attestation timestamp.", "target":
-        /// null }, { "field": "reviewed_fields.attestation.fields", "reason": "missing_value",
-        /// "message": "’defaults.profile.product_description’ is required by
-        /// subject.fields_to_review but is missing from reviewed_fields.attestation.fields. Review
-        /// this information, then include its path in the attestation.", "target":
-        /// "defaults.profile.product_description" } ] } } </c></p>.
+        /// ’reviewed_fields.attestation.attested_at’, ’appeal.explanation’.", "violations": [ {
+        /// "field": "reviewed_fields.attestation.attested_at", "reason": "invalid_value",
+        /// "message": "The attestation timestamp is out of date. Review and attest the requested
+        /// information again, then provide the new attestation timestamp.", "target": null }, {
+        /// "field": "appeal.explanation", "reason": "invalid_value", "message": "The property
+        /// ’appeal.explanation’ is not supported for Form type ’reviewed_fields’. Remove this
+        /// property from your submission.", "target": null } ] } } </c></p>.
         ///
         /// <p>A v1 request with no extracted field submissions is rejected before the Form is
         /// loaded, including for reviewed-fields Forms. This early error uses

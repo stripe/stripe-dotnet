@@ -10,7 +10,7 @@ namespace Stripe.V2.Billing
     public class ContractTermScheduledFeeServicePeriodEndsAt : StripeEntity<ContractTermScheduledFeeServicePeriodEndsAt>
     {
         /// <summary>
-        /// The timestamp when the item ends.
+        /// The exclusive end time.
         /// </summary>
         [JsonProperty("timestamp")]
         [STJS.JsonPropertyName("timestamp")]

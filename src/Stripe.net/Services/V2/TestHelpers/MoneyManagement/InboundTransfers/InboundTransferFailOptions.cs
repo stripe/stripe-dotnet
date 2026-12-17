@@ -19,5 +19,13 @@ namespace Stripe.V2.TestHelpers.MoneyManagement
         [JsonProperty("failure_reason")]
         [STJS.JsonPropertyName("failure_reason")]
         public string FailureReason { get; set; }
+
+        /// <summary>
+        /// The ACH return code to simulate, such as <c>R01</c>. Supported only for ACH
+        /// InboundTransfers. When <c>failure_reason</c> is omitted, it's derived from this code.
+        /// </summary>
+        [JsonProperty("return_code")]
+        [STJS.JsonPropertyName("return_code")]
+        public string ReturnCode { get; set; }
     }
 }

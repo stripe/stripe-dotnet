@@ -7,6 +7,7 @@ namespace Stripe.V2
 
     public class ExtendService : Service
     {
+        private V2.Extend.ExtensionService extensions;
         private V2.Extend.ObjectDefinitionService objectDefinitions;
         private V2.Extend.WorkflowService workflows;
         private V2.Extend.WorkflowRunService workflowRuns;
@@ -20,6 +21,9 @@ namespace Stripe.V2
             : base(client)
         {
         }
+
+        public virtual V2.Extend.ExtensionService Extensions => this.extensions ??= new V2.Extend.ExtensionService(
+            this.Requestor);
 
         public virtual V2.Extend.ObjectDefinitionService ObjectDefinitions => this.objectDefinitions ??= new V2.Extend.ObjectDefinitionService(
             this.Requestor);

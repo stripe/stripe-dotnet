@@ -10,14 +10,16 @@ namespace Stripe.V2.Billing
     public class ContractUpdateActionAddTermPricingOverrideEndsAtOptions : INestedOptions
     {
         /// <summary>
-        /// The timestamp when the item ends. Required if <c>type</c> is <c>timestamp</c>.
+        /// The end time. The term stops immediately before this time. Required when <c>type</c> is
+        /// <c>timestamp</c>.
         /// </summary>
         [JsonProperty("timestamp")]
         [STJS.JsonPropertyName("timestamp")]
         public DateTime? Timestamp { get; set; }
 
         /// <summary>
-        /// The type of the ends_at.
+        /// How to set the end time. Use <c>timestamp</c> to end at a specific time, <c>now</c> to
+        /// end at the current time, or <c>never</c> for no end date.
         /// One of: <c>never</c>, <c>now</c>, or <c>timestamp</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

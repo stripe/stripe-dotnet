@@ -10,7 +10,7 @@ namespace Stripe.V2.Billing
     public class ContractTermScheduledFeeBillScheduleCustomBillAt : StripeEntity<ContractTermScheduledFeeBillScheduleCustomBillAt>
     {
         /// <summary>
-        /// The timestamp at which the fee will be billed.
+        /// The time at which Stripe bills the amount.
         /// </summary>
         [JsonProperty("timestamp")]
         [STJS.JsonPropertyName("timestamp")]

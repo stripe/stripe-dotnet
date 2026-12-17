@@ -16,7 +16,9 @@ namespace Stripe.V2.Billing
         internal SetTracker SetTracker { get; } = new SetTracker();
 
         /// <summary>
-        /// Metadata changes to apply immediately.
+        /// Set of <a href="https://stripe.com/docs/api/metadata">key-value pairs</a> that you can
+        /// attach to an object. To remove a key, set its value to <c>null</c>. Omitted keys stay
+        /// unchanged.
         /// </summary>
         [JsonProperty("metadata", NullValueHandling = NullValueHandling.Ignore)]
         [STJS.JsonPropertyName("metadata")]
@@ -33,28 +35,31 @@ namespace Stripe.V2.Billing
         }
 
         /// <summary>
-        /// Only validity dates can change; pricing, criteria, and priority are immutable.
+        /// Changes to a <c>pricing_override</c> term. You can change only its dates. To change the
+        /// price, criteria, or priority of an override that hasn't started, remove it and add a new
+        /// one. For an override that has started, set its <c>ends_at</c> to <c>{type: "now"}</c>
+        /// and add a new override.
         /// </summary>
         [JsonProperty("pricing_override")]
         [STJS.JsonPropertyName("pricing_override")]
         public ContractUpdateActionUpdateTermPricingOverrideOptions PricingOverride { get; set; }
 
         /// <summary>
-        /// Must match the existing term's type.
+        /// Changes to a <c>recurring_price</c> term.
         /// </summary>
         [JsonProperty("recurring_price")]
         [STJS.JsonPropertyName("recurring_price")]
         public ContractUpdateActionUpdateTermRecurringPriceOptions RecurringPrice { get; set; }
 
         /// <summary>
-        /// Must match the existing term's type.
+        /// Changes to a <c>scheduled_fee</c> term.
         /// </summary>
         [JsonProperty("scheduled_fee")]
         [STJS.JsonPropertyName("scheduled_fee")]
         public ContractUpdateActionUpdateTermScheduledFeeOptions ScheduledFee { get; set; }
 
         /// <summary>
-        /// Select a term by ID or its unique lookup key.
+        /// The term to update, by ID or <c>lookup_key</c>.
         /// </summary>
         [JsonProperty("term")]
         [STJS.JsonPropertyName("term")]

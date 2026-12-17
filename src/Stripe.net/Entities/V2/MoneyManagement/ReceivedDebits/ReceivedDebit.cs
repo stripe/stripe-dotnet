@@ -112,13 +112,6 @@ namespace Stripe.V2.MoneyManagement
         public bool Livemode { get; set; }
 
         /// <summary>
-        /// A link to the Stripe-hosted receipt for this ReceivedDebit.
-        /// </summary>
-        [JsonProperty("receipt_url")]
-        [STJS.JsonPropertyName("receipt_url")]
-        public string ReceiptUrl { get; set; }
-
-        /// <summary>
         /// The time at which the scheduled ReceivedDebit is expected to settle. Represented as a
         /// RFC 3339 date &amp; time UTC value in millisecond precision, for example:
         /// <c>2022-09-18T13:22:18.123Z</c>. Only present when status is <c>scheduled</c>.

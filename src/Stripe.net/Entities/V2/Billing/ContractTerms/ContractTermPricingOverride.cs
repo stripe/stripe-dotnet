@@ -10,50 +10,57 @@ namespace Stripe.V2.Billing
     public class ContractTermPricingOverride : StripeEntity<ContractTermPricingOverride>
     {
         /// <summary>
-        /// Recurring or scheduled_fee terms selected by this override. An override without criteria
-        /// applies to all recurring and scheduled_fee terms.
+        /// Rules that choose which terms the override applies to. If this is empty, the override
+        /// applies to all <c>recurring_price</c> and <c>scheduled_fee</c> terms on the contract.
         /// </summary>
         [JsonProperty("criteria")]
         [STJS.JsonPropertyName("criteria")]
         public List<ContractTermPricingOverrideCriterion> Criteria { get; set; }
 
         /// <summary>
-        /// The exclusive end of the validity window. Null for an open end.
+        /// When the override stops changing prices. Empty if the override is open-ended.
         /// </summary>
         [JsonProperty("ends_at")]
         [STJS.JsonPropertyName("ends_at")]
         public ContractTermPricingOverrideEndsAt EndsAt { get; set; }
 
         /// <summary>
-        /// Present when type is multiply.
+        /// How much to multiply the price by. Present when <c>type</c> is <c>multiply</c>.
         /// </summary>
         [JsonProperty("multiply")]
         [STJS.JsonPropertyName("multiply")]
         public ContractTermPricingOverrideMultiply Multiply { get; set; }
 
         /// <summary>
-        /// Present when type is overwrite.
+        /// The new price. Present when <c>type</c> is <c>overwrite</c>.
         /// </summary>
         [JsonProperty("overwrite")]
         [STJS.JsonPropertyName("overwrite")]
         public ContractTermPricingOverrideOverwrite Overwrite { get; set; }
 
         /// <summary>
-        /// Lower numbers win. Equal priorities resolve by display order; overrides do not stack.
+        /// Decides which override wins when more than one override applies to the same term at the
+        /// same time. Lower numbers win. An override without a priority loses to any override that
+        /// has one. If two overrides have the same priority, or neither has one, an
+        /// <c>overwrite</c> override wins over a <c>multiply</c> override. If they're also the same
+        /// type, the override that comes first in the contract's list of terms wins. Overrides
+        /// don't combine: only the winning override changes the price.
         /// </summary>
         [JsonProperty("priority")]
         [STJS.JsonPropertyName("priority")]
-        public long Priority { get; set; }
+        public long? Priority { get; set; }
 
         /// <summary>
-        /// The inclusive start of the override's validity window.
+        /// When the override starts to change prices.
         /// </summary>
         [JsonProperty("starts_at")]
         [STJS.JsonPropertyName("starts_at")]
         public ContractTermPricingOverrideStartsAt StartsAt { get; set; }
 
         /// <summary>
-        /// The pricing operation.
+        /// How the override changes the price. With <c>multiply</c>, Stripe multiplies the original
+        /// price by a factor, for example <c>0.8</c> for 20% off. With <c>overwrite</c>, Stripe
+        /// replaces the original price with a new price.
         /// One of: <c>multiply</c>, or <c>overwrite</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

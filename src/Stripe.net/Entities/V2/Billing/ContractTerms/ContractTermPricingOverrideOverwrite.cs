@@ -10,7 +10,9 @@ namespace Stripe.V2.Billing
     public class ContractTermPricingOverrideOverwrite : StripeEntity<ContractTermPricingOverrideOverwrite>
     {
         /// <summary>
-        /// Whether the replacement pricing is per unit or tiered.
+        /// How the new price calculates the amount. With <c>per_unit</c>, each unit costs
+        /// <c>unit_amount_decimal</c>. With <c>tiered</c>, the price depends on the quantity, as
+        /// set in <c>tiers</c>.
         /// One of: <c>per_unit</c>, or <c>tiered</c>.
         /// </summary>
         [JsonProperty("billing_scheme")]
@@ -18,14 +20,16 @@ namespace Stripe.V2.Billing
         public string BillingScheme { get; set; }
 
         /// <summary>
-        /// Replacement pricing tiers.
+        /// The price tiers, from the lowest quantity to the highest.
         /// </summary>
         [JsonProperty("tiers")]
         [STJS.JsonPropertyName("tiers")]
         public List<ContractTermPricingOverrideOverwriteTier> Tiers { get; set; }
 
         /// <summary>
-        /// How the pricing tiers are applied.
+        /// How Stripe uses <c>tiers</c>: <c>graduated</c> or <c>volume</c>. For more information,
+        /// see <a href="https://stripe.com/docs/subscriptions/pricing-models/tiered-pricing">tiered
+        /// pricing</a>.
         /// One of: <c>graduated</c>, or <c>volume</c>.
         /// </summary>
         [JsonProperty("tiers_mode")]
@@ -33,7 +37,8 @@ namespace Stripe.V2.Billing
         public string TiersMode { get; set; }
 
         /// <summary>
-        /// The replacement per-unit amount in minor currency units.
+        /// The new price of one unit in the smallest currency unit, as a decimal string. For
+        /// example, <c>"1500"</c> in <c>usd</c> is $15.00 per unit.
         /// </summary>
         [JsonProperty("unit_amount_decimal")]
         [JsonConverter(typeof(DecimalStringConverter))]

@@ -10,13 +10,6 @@ namespace Stripe.V2.Payments
     public class OffSessionPaymentCreateOptions : BaseOptions, IHasMetadata
     {
         /// <summary>
-        /// Amount intended to be collected by this payment.
-        /// </summary>
-        [JsonProperty("amount")]
-        [STJS.JsonPropertyName("amount")]
-        public V2.Amount Amount { get; set; }
-
-        /// <summary>
         /// Provides industry-specific information about the amount.
         /// </summary>
         [JsonProperty("amount_details")]
@@ -32,21 +25,36 @@ namespace Stripe.V2.Payments
         public V2.Amount ApplicationFeeAmount { get; set; }
 
         /// <summary>
-        /// The frequency of the underlying payment.
-        /// One of: <c>recurring</c>, or <c>unscheduled</c>.
-        ///
-        /// This enum can grow over time; additional values may be added in the future.
+        /// Settings for automatic tax calculation. You can only use this parameter with
+        /// <c>items</c>.
         /// </summary>
-        [JsonProperty("cadence")]
-        [STJS.JsonPropertyName("cadence")]
-        public string Cadence { get; set; }
+        [JsonProperty("automatic_tax")]
+        [STJS.JsonPropertyName("automatic_tax")]
+        public OffSessionPaymentCreateAutomaticTaxOptions AutomaticTax { get; set; }
 
         /// <summary>
-        /// ID of the Customer to which this OffSessionPayment belongs.
+        /// Three-letter ISO currency code, in lowercase.
+        /// </summary>
+        [JsonProperty("currency")]
+        [STJS.JsonPropertyName("currency")]
+        public string Currency { get; set; }
+
+        /// <summary>
+        /// ID of the Customer to which this OffSessionPayment belongs. Provide exactly one of
+        /// customer or customer_account.
         /// </summary>
         [JsonProperty("customer")]
         [STJS.JsonPropertyName("customer")]
         public string Customer { get; set; }
+
+        /// <summary>
+        /// ID of the Account representing the customer to which this OffSessionPayment belongs.
+        /// Provide exactly one of customer or customer_account. Payment methods attached to other
+        /// Accounts cannot be used with this OffSessionPayment.
+        /// </summary>
+        [JsonProperty("customer_account")]
+        [STJS.JsonPropertyName("customer_account")]
+        public string CustomerAccount { get; set; }
 
         /// <summary>
         /// An arbitrary string attached to the object. Often useful for displaying to users.
@@ -56,11 +64,27 @@ namespace Stripe.V2.Payments
         public string Description { get; set; }
 
         /// <summary>
+        /// ID of the FuturePaymentContext associated with this OffSessionPayment. Provide
+        /// <c>items</c> when you set this parameter.
+        /// </summary>
+        [JsonProperty("future_payment_context")]
+        [STJS.JsonPropertyName("future_payment_context")]
+        public string FuturePaymentContext { get; set; }
+
+        /// <summary>
         /// Additional fields to include in the response.
         /// </summary>
         [JsonProperty("include")]
         [STJS.JsonPropertyName("include")]
         public List<string> Include { get; set; }
+
+        /// <summary>
+        /// A list of items the customer will purchase. Provide exactly one of <c>raw_amount</c> or
+        /// <c>items</c>.
+        /// </summary>
+        [JsonProperty("items")]
+        [STJS.JsonPropertyName("items")]
+        public List<OffSessionPaymentCreateItemOptions> Items { get; set; }
 
         /// <summary>
         /// Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can
@@ -117,11 +141,19 @@ namespace Stripe.V2.Payments
         public OffSessionPaymentCreatePaymentsOrchestrationOptions PaymentsOrchestration { get; set; }
 
         /// <summary>
-        /// Details about the OffSessionPayment retries.
+        /// The amount to collect without itemization. Provide exactly one of <c>raw_amount</c> or
+        /// <c>items</c>.
         /// </summary>
-        [JsonProperty("retry_details")]
-        [STJS.JsonPropertyName("retry_details")]
-        public OffSessionPaymentCreateRetryDetailsOptions RetryDetails { get; set; }
+        [JsonProperty("raw_amount")]
+        [STJS.JsonPropertyName("raw_amount")]
+        public OffSessionPaymentCreateRawAmountOptions RawAmount { get; set; }
+
+        /// <summary>
+        /// Retry configuration for this OffSessionPayment.
+        /// </summary>
+        [JsonProperty("retries")]
+        [STJS.JsonPropertyName("retries")]
+        public OffSessionPaymentCreateRetriesOptions Retries { get; set; }
 
         /// <summary>
         /// Text that appears on the customer's statement as the statement descriptor for a non-card

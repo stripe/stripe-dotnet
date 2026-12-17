@@ -54,7 +54,7 @@ namespace Stripe.V2.MoneyManagement
 
         /// <summary>
         /// Retrieves the details of an existing OutboundTransfer by passing the unique
-        /// OutboundTransfer ID from either the OutboundPayment create or list response.
+        /// OutboundTransfer ID from either the OutboundTransfer create or list response.
         /// </summary>
         public virtual OutboundTransfer Get(string id, OutboundTransferGetOptions options = null, RequestOptions requestOptions = null)
         {
@@ -63,7 +63,7 @@ namespace Stripe.V2.MoneyManagement
 
         /// <summary>
         /// Retrieves the details of an existing OutboundTransfer by passing the unique
-        /// OutboundTransfer ID from either the OutboundPayment create or list response.
+        /// OutboundTransfer ID from either the OutboundTransfer create or list response.
         /// </summary>
         public virtual Task<OutboundTransfer> GetAsync(string id, OutboundTransferGetOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

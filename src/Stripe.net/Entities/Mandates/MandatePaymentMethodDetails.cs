@@ -100,6 +100,10 @@ namespace Stripe
         [STJS.JsonPropertyName("sepa_debit")]
         public MandatePaymentMethodDetailsSepaDebit SepaDebit { get; set; }
 
+        [JsonProperty("swish")]
+        [STJS.JsonPropertyName("swish")]
+        public MandatePaymentMethodDetailsSwish Swish { get; set; }
+
         [JsonProperty("toss_pay")]
         [STJS.JsonPropertyName("toss_pay")]
         public MandatePaymentMethodDetailsTossPay TossPay { get; set; }
@@ -124,5 +128,9 @@ namespace Stripe
         [JsonProperty("us_bank_account")]
         [STJS.JsonPropertyName("us_bank_account")]
         public MandatePaymentMethodDetailsUsBankAccount UsBankAccount { get; set; }
+
+        [JsonProperty("vipps")]
+        [STJS.JsonPropertyName("vipps")]
+        public MandatePaymentMethodDetailsVipps Vipps { get; set; }
     }
 }

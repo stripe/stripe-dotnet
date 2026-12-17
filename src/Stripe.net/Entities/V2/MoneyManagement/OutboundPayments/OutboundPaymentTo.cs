@@ -9,7 +9,7 @@ namespace Stripe.V2.MoneyManagement
     public class OutboundPaymentTo : StripeEntity<OutboundPaymentTo>
     {
         /// <summary>
-        /// The monetary amount being credited to the destination.
+        /// The monetary amount being credited to the payout method.
         /// </summary>
         [JsonProperty("credited")]
         [STJS.JsonPropertyName("credited")]

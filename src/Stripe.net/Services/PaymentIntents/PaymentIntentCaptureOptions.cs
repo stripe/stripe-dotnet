@@ -93,15 +93,15 @@ namespace Stripe
         }
 
         /// <summary>
-        /// Text that appears on the customer's statement as the statement descriptor for a non-card
-        /// charge. This value overrides the account's default statement descriptor. For information
-        /// about requirements, including the 22-character limit, see <a
+        /// For a non-card charge, text that appears on the customer's statement as the statement
+        /// descriptor. This value overrides the account's default statement descriptor. For
+        /// information about requirements, including the 22-character limit, see <a
         /// href="https://docs.stripe.com/get-started/account/statement-descriptors">the Statement
         /// Descriptor docs</a>.
         ///
-        /// Setting this value for a card charge returns an error. For card charges, set the <a
-        /// href="https://docs.stripe.com/get-started/account/statement-descriptors#dynamic">statement_descriptor_suffix</a>
-        /// instead.
+        /// For a card charge, this value is ignored unless neither this request nor the
+        /// PaymentIntent specifies a <c>statement_descriptor_suffix</c>, in which case this value
+        /// is used as the suffix.
         /// </summary>
         [JsonProperty("statement_descriptor")]
         [STJS.JsonPropertyName("statement_descriptor")]

@@ -186,7 +186,7 @@ namespace Stripe
         public Dictionary<string, string> Metadata { get; set; }
 
         /// <summary>
-        /// The Stripe account ID created for this SetupIntent.
+        /// The Stripe account ID for which this SetupIntent is created.
         /// </summary>
         [JsonProperty("on_behalf_of")]
         [STJS.JsonPropertyName("on_behalf_of")]
@@ -255,7 +255,8 @@ namespace Stripe
         ///
         /// Single-use mandates are only valid for the following payment methods: <c>acss_debit</c>,
         /// <c>alipay</c>, <c>au_becs_debit</c>, <c>bacs_debit</c>, <c>bancontact</c>,
-        /// <c>boleto</c>, <c>ideal</c>, <c>link</c>, <c>sepa_debit</c>, and <c>us_bank_account</c>.
+        /// <c>boleto</c>, <c>ideal</c>, <c>link</c>, <c>nz_bank_account</c>, <c>sepa_debit</c>, and
+        /// <c>us_bank_account</c>.
         /// </summary>
         [JsonProperty("single_use")]
         [STJS.JsonPropertyName("single_use")]

@@ -356,12 +356,40 @@ namespace Stripe
         internal ExpandableField<PaymentMethod> InternalPaymentMethod { get; set; }
         #endregion
 
+        #region Expandable PaymentRecord
+
         /// <summary>
+        /// (ID of the PaymentRecord)
         /// ID of the PaymentRecord associated with the payment that has been refunded.
         /// </summary>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
+        public string PaymentRecordId
+        {
+            get => this.InternalPaymentRecord?.Id;
+            set => this.InternalPaymentRecord = SetExpandableFieldId(value, this.InternalPaymentRecord);
+        }
+
+        /// <summary>
+        /// (Expanded)
+        /// ID of the PaymentRecord associated with the payment that has been refunded.
+        ///
+        /// For more information, see the <a href="https://stripe.com/docs/expand">expand documentation</a>.
+        /// </summary>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
+        public PaymentRecord PaymentRecord
+        {
+            get => this.InternalPaymentRecord?.ExpandedObject;
+            set => this.InternalPaymentRecord = SetExpandableFieldObject(value, this.InternalPaymentRecord);
+        }
+
         [JsonProperty("payment_record")]
+        [JsonConverter(typeof(ExpandableFieldConverter<PaymentRecord>))]
         [STJS.JsonPropertyName("payment_record")]
-        public string PaymentRecord { get; set; }
+        [STJS.JsonConverter(typeof(STJExpandableFieldConverter<PaymentRecord>))]
+        internal ExpandableField<PaymentRecord> InternalPaymentRecord { get; set; }
+        #endregion
 
         /// <summary>
         /// Provides the reason for why the refund is pending. Possible values are:

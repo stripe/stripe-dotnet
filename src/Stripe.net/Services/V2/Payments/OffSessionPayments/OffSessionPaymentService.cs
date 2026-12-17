@@ -21,7 +21,8 @@ namespace Stripe.V2.Payments
         }
 
         /// <summary>
-        /// Cancel an OffSessionPayment that has previously been created.
+        /// Cancels an OffSessionPayment in <c>pending_initial_attempt</c>, <c>pending_retry</c>, or
+        /// <c>paused</c> status.
         /// </summary>
         public virtual OffSessionPayment Cancel(string id, OffSessionPaymentCancelOptions options = null, RequestOptions requestOptions = null)
         {
@@ -29,7 +30,8 @@ namespace Stripe.V2.Payments
         }
 
         /// <summary>
-        /// Cancel an OffSessionPayment that has previously been created.
+        /// Cancels an OffSessionPayment in <c>pending_initial_attempt</c>, <c>pending_retry</c>, or
+        /// <c>paused</c> status.
         /// </summary>
         public virtual Task<OffSessionPayment> CancelAsync(string id, OffSessionPaymentCancelOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -130,6 +132,22 @@ namespace Stripe.V2.Payments
         public virtual Task<OffSessionPayment> ResumeAsync(string id, OffSessionPaymentResumeOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
             return this.RequestAsync<OffSessionPayment>(BaseAddress.Api, HttpMethod.Post, $"/v2/payments/off_session_payments/{WebUtility.UrlEncode(id)}/resume", options, requestOptions, cancellationToken);
+        }
+
+        /// <summary>
+        /// Updates the metadata and description of an OffSessionPayment in any status.
+        /// </summary>
+        public virtual OffSessionPayment Update(string id, OffSessionPaymentUpdateOptions options, RequestOptions requestOptions = null)
+        {
+            return this.Request<OffSessionPayment>(BaseAddress.Api, HttpMethod.Post, $"/v2/payments/off_session_payments/{WebUtility.UrlEncode(id)}", options, requestOptions);
+        }
+
+        /// <summary>
+        /// Updates the metadata and description of an OffSessionPayment in any status.
+        /// </summary>
+        public virtual Task<OffSessionPayment> UpdateAsync(string id, OffSessionPaymentUpdateOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
+        {
+            return this.RequestAsync<OffSessionPayment>(BaseAddress.Api, HttpMethod.Post, $"/v2/payments/off_session_payments/{WebUtility.UrlEncode(id)}", options, requestOptions, cancellationToken);
         }
     }
 }

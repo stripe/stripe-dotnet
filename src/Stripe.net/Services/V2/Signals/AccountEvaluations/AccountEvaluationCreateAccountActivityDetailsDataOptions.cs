@@ -71,15 +71,10 @@ namespace Stripe.V2.Signals
         public AccountEvaluationCreateAccountActivityDetailsDataRegistrationAttemptOptions RegistrationAttempt { get; set; }
 
         /// <summary>
-        /// The type of activity. Supports registration_attempt, login_attempt, mfa_addition,
-        /// mfa_removal, credential_change, account_takeover_report, account_takeover_confirmation,
-        /// or account_takeover_mitigation.
-        /// One of: <c>account_restricted</c>, <c>account_reviewed</c>, <c>account_suspended</c>,
-        /// <c>account_takeover_confirmation</c>, <c>account_takeover_mitigation</c>,
-        /// <c>account_takeover_report</c>, <c>credential_change</c>,
-        /// <c>custom_marketing_action</c>, <c>login_attempt</c>, <c>login_decision</c>,
-        /// <c>mfa_addition</c>, <c>mfa_removal</c>, <c>registration_attempt</c>, or
-        /// <c>registration_decision</c>.
+        /// The type of activity reported inline.
+        /// One of: <c>account_takeover_confirmation</c>, <c>account_takeover_mitigation</c>,
+        /// <c>account_takeover_report</c>, <c>credential_change</c>, <c>login_attempt</c>,
+        /// <c>mfa_addition</c>, <c>mfa_removal</c>, or <c>registration_attempt</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

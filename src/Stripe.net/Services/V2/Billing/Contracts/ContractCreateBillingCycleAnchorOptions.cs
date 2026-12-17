@@ -10,21 +10,24 @@ namespace Stripe.V2.Billing
     public class ContractCreateBillingCycleAnchorOptions : INestedOptions
     {
         /// <summary>
-        /// Configuration for determining the billing cycle anchor by calendar fields.
+        /// Calendar values for the anchor, for example <c>{day_of_month: 1}</c> to bill on the
+        /// first day of each month. Required when <c>type</c> is <c>config</c>.
         /// </summary>
         [JsonProperty("config")]
         [STJS.JsonPropertyName("config")]
         public ContractCreateBillingCycleAnchorConfigOptions Config { get; set; }
 
         /// <summary>
-        /// A specific timestamp to use as the billing cycle anchor.
+        /// The exact anchor time. It must be within one billing interval of the contract's start.
+        /// Required when <c>type</c> is <c>timestamp</c>.
         /// </summary>
         [JsonProperty("timestamp")]
         [STJS.JsonPropertyName("timestamp")]
         public DateTime? Timestamp { get; set; }
 
         /// <summary>
-        /// The type of billing cycle anchor.
+        /// How you set the anchor: <c>timestamp</c> for an exact time, or <c>config</c> for
+        /// calendar values.
         /// One of: <c>config</c>, or <c>timestamp</c>.
         /// </summary>
         [JsonProperty("type")]

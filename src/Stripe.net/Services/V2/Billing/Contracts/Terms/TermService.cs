@@ -26,7 +26,9 @@ namespace Stripe.V2.Billing.Contracts
             this.Requestor);
 
         /// <summary>
-        /// List the terms on a contract, optionally filtered by type.
+        /// Returns the terms of a contract. To list only one kind of term, set <c>type</c>. For
+        /// example, set <c>type</c> to <c>pricing_override</c> to list only the pricing override
+        /// terms.
         /// </summary>
         public virtual V2.StripeList<V2.Billing.ContractTerm> ListContractTerms(string id, TermListContractTermsOptions options = null, RequestOptions requestOptions = null)
         {
@@ -34,7 +36,9 @@ namespace Stripe.V2.Billing.Contracts
         }
 
         /// <summary>
-        /// List the terms on a contract, optionally filtered by type.
+        /// Returns the terms of a contract. To list only one kind of term, set <c>type</c>. For
+        /// example, set <c>type</c> to <c>pricing_override</c> to list only the pricing override
+        /// terms.
         /// </summary>
         public virtual Task<V2.StripeList<V2.Billing.ContractTerm>> ListContractTermsAsync(string id, TermListContractTermsOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -42,7 +46,9 @@ namespace Stripe.V2.Billing.Contracts
         }
 
         /// <summary>
-        /// List the terms on a contract, optionally filtered by type.
+        /// Returns the terms of a contract. To list only one kind of term, set <c>type</c>. For
+        /// example, set <c>type</c> to <c>pricing_override</c> to list only the pricing override
+        /// terms.
         /// </summary>
         public virtual IEnumerable<V2.Billing.ContractTerm> ListContractTermsAutoPaging(string id, TermListContractTermsOptions options = null, RequestOptions requestOptions = null)
         {
@@ -50,7 +56,9 @@ namespace Stripe.V2.Billing.Contracts
         }
 
         /// <summary>
-        /// List the terms on a contract, optionally filtered by type.
+        /// Returns the terms of a contract. To list only one kind of term, set <c>type</c>. For
+        /// example, set <c>type</c> to <c>pricing_override</c> to list only the pricing override
+        /// terms.
         /// </summary>
         public virtual IAsyncEnumerable<V2.Billing.ContractTerm> ListContractTermsAutoPagingAsync(string id, TermListContractTermsOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -58,7 +66,7 @@ namespace Stripe.V2.Billing.Contracts
         }
 
         /// <summary>
-        /// Retrieve a term on a contract.
+        /// Retrieves a term of a contract by its ID.
         /// </summary>
         public virtual V2.Billing.ContractTerm RetrieveContractTerm(string parentId, string id, TermRetrieveContractTermOptions options = null, RequestOptions requestOptions = null)
         {
@@ -66,7 +74,7 @@ namespace Stripe.V2.Billing.Contracts
         }
 
         /// <summary>
-        /// Retrieve a term on a contract.
+        /// Retrieves a term of a contract by its ID.
         /// </summary>
         public virtual Task<V2.Billing.ContractTerm> RetrieveContractTermAsync(string parentId, string id, TermRetrieveContractTermOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

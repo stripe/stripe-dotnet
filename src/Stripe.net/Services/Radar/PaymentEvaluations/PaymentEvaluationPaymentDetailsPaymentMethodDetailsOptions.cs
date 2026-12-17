@@ -23,10 +23,35 @@ namespace Stripe.Radar
         public PaymentEvaluationPaymentDetailsPaymentMethodDetailsCardOptions Card { get; set; }
 
         /// <summary>
+        /// Inline Cash App Pay details.
+        /// </summary>
+        [JsonProperty("cashapp")]
+        [STJS.JsonPropertyName("cashapp")]
+        public PaymentEvaluationPaymentDetailsPaymentMethodDetailsCashappOptions Cashapp { get; set; }
+
+        /// <summary>
         /// ID of the payment method used in this payment evaluation.
         /// </summary>
         [JsonProperty("payment_method")]
         [STJS.JsonPropertyName("payment_method")]
         public string PaymentMethod { get; set; }
+
+        /// <summary>
+        /// Inline PayPal details.
+        /// </summary>
+        [JsonProperty("paypal")]
+        [STJS.JsonPropertyName("paypal")]
+        public PaymentEvaluationPaymentDetailsPaymentMethodDetailsPaypalOptions Paypal { get; set; }
+
+        /// <summary>
+        /// Type of the inline payment method details. Required when <c>payment_method</c> is
+        /// omitted.
+        /// One of: <c>card</c>, <c>cashapp</c>, or <c>paypal</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
+        /// </summary>
+        [JsonProperty("type")]
+        [STJS.JsonPropertyName("type")]
+        public string Type { get; set; }
     }
 }

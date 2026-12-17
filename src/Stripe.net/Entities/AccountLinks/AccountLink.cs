@@ -24,6 +24,14 @@ namespace Stripe
         public string Object { get; set; }
 
         /// <summary>
+        /// The collection options requested for this link. Present for <c>account_onboarding</c>
+        /// and <c>account_update</c> links.
+        /// </summary>
+        [JsonProperty("collection_options")]
+        [STJS.JsonPropertyName("collection_options")]
+        public AccountLinkCollectionOptions CollectionOptions { get; set; }
+
+        /// <summary>
         /// Time at which the object was created. Measured in seconds since the Unix epoch.
         /// </summary>
         [JsonProperty("created")]

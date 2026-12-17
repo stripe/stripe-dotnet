@@ -25,6 +25,13 @@ namespace Stripe
         public string Location { get; set; }
 
         /// <summary>
+        /// ID of the mandate used for this payment, if any.
+        /// </summary>
+        [JsonProperty("mandate")]
+        [STJS.JsonPropertyName("mandate")]
+        public string Mandate { get; set; }
+
+        /// <summary>
         /// Payer bank reference number for the payment.
         /// </summary>
         [JsonProperty("payment_reference")]

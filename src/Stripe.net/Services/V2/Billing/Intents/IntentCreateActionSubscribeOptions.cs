@@ -34,18 +34,18 @@ namespace Stripe.V2.Billing
         public IntentCreateActionSubscribePricingPlanSubscriptionDetailsOptions PricingPlanSubscriptionDetails { get; set; }
 
         /// <summary>
+        /// Details for subscribing to a subscription.
+        /// </summary>
+        [JsonProperty("subscription_details")]
+        [STJS.JsonPropertyName("subscription_details")]
+        public IntentCreateActionSubscribeSubscriptionDetailsOptions SubscriptionDetails { get; set; }
+
+        /// <summary>
         /// Type of the action details.
-        /// One of: <c>pricing_plan_subscription_details</c>, or <c>v1_subscription_details</c>.
+        /// One of: <c>pricing_plan_subscription_details</c>, or <c>subscription_details</c>.
         /// </summary>
         [JsonProperty("type")]
         [STJS.JsonPropertyName("type")]
         public string Type { get; set; }
-
-        /// <summary>
-        /// Details for subscribing to a v1 subscription.
-        /// </summary>
-        [JsonProperty("v1_subscription_details")]
-        [STJS.JsonPropertyName("v1_subscription_details")]
-        public IntentCreateActionSubscribeV1SubscriptionDetailsOptions V1SubscriptionDetails { get; set; }
     }
 }

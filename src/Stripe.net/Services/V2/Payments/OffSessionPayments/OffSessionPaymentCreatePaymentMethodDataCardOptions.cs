@@ -23,6 +23,20 @@ namespace Stripe.V2.Payments
         public string ExpYear { get; set; }
 
         /// <summary>
+        /// The last four digits of the underlying card number.
+        /// </summary>
+        [JsonProperty("last4")]
+        [STJS.JsonPropertyName("last4")]
+        public string Last4 { get; set; }
+
+        /// <summary>
+        /// The network token credential to use with the card.
+        /// </summary>
+        [JsonProperty("network_token")]
+        [STJS.JsonPropertyName("network_token")]
+        public OffSessionPaymentCreatePaymentMethodDataCardNetworkTokenOptions NetworkToken { get; set; }
+
+        /// <summary>
         /// The card number.
         /// </summary>
         [JsonProperty("number")]

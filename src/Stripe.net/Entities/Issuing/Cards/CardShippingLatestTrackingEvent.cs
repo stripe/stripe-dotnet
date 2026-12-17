@@ -12,7 +12,8 @@ namespace Stripe.Issuing
         /// <summary>
         /// What the carrier reported.
         /// One of: <c>arrived_at_facility</c>, <c>delivery_inferred</c>, <c>departed_facility</c>,
-        /// <c>out_for_delivery</c>, <c>processing</c>, or <c>received</c>.
+        /// <c>out_for_delivery</c>, <c>processing</c>, <c>received</c>, <c>rerouted</c>, or
+        /// <c>returning_to_sender</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

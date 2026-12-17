@@ -9,21 +9,24 @@ namespace Stripe.V2.Billing
     public class ContractTermRecurringPrice : StripeEntity<ContractTermRecurringPrice>
     {
         /// <summary>
-        /// The exclusive end of the term. Null for an open end.
+        /// The exclusive end of the term. Empty if the term is open-ended.
         /// </summary>
         [JsonProperty("ends_at")]
         [STJS.JsonPropertyName("ends_at")]
         public ContractTermRecurringPriceEndsAt EndsAt { get; set; }
 
         /// <summary>
-        /// The V1 recurring Price.
+        /// The ID of the recurring price to bill, for example <c>price_123</c>. The price sets the
+        /// amount and the billing interval, such as $20 per seat each month.
         /// </summary>
         [JsonProperty("price")]
         [STJS.JsonPropertyName("price")]
         public string Price { get; set; }
 
         /// <summary>
-        /// Current licensed quantity. Null for metered Prices; history is available separately.
+        /// The current number of units, as a decimal string. For example, <c>"50"</c> for 50 seats.
+        /// To see how the quantity changed over time, use the List contract term quantity changes
+        /// endpoint.
         /// </summary>
         [JsonProperty("quantity")]
         [JsonConverter(typeof(DecimalStringConverter))]
@@ -32,7 +35,7 @@ namespace Stripe.V2.Billing
         public decimal? Quantity { get; set; }
 
         /// <summary>
-        /// The inclusive start of the term.
+        /// When the term starts.
         /// </summary>
         [JsonProperty("starts_at")]
         [STJS.JsonPropertyName("starts_at")]

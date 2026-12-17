@@ -9,14 +9,14 @@ namespace Stripe.V2.Billing
     public class ContractCreateTermScheduledFeeServicePeriodOptions : INestedOptions
     {
         /// <summary>
-        /// The finite exclusive end; must be after starts_at. Never is not supported.
+        /// The exclusive end of the service period. Must be after <c>starts_at</c>.
         /// </summary>
         [JsonProperty("ends_at")]
         [STJS.JsonPropertyName("ends_at")]
         public ContractCreateTermScheduledFeeServicePeriodEndsAtOptions EndsAt { get; set; }
 
         /// <summary>
-        /// The finite inclusive start of the service period.
+        /// The inclusive start of the service period.
         /// </summary>
         [JsonProperty("starts_at")]
         [STJS.JsonPropertyName("starts_at")]

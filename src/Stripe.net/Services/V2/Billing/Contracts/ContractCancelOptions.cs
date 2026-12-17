@@ -10,9 +10,10 @@ namespace Stripe.V2.Billing
     public class ContractCancelOptions : BaseOptions
     {
         /// <summary>
-        /// Additional fields to include in the response.
-        /// One of: <c>billing_settings</c>, <c>one_time_fees</c>, <c>pricing_lines</c>,
-        /// <c>pricing_overrides</c>, or <c>terms</c>.
+        /// Extra data to add to the response. The response doesn't contain the contract's terms or
+        /// billing settings unless you include them. For example, pass <c>include: ["terms"]</c> to
+        /// get the terms.
+        /// One of: <c>billing_settings</c>, or <c>terms</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
@@ -21,8 +22,10 @@ namespace Stripe.V2.Billing
         public List<string> Include { get; set; }
 
         /// <summary>
-        /// Top-level proration behavior for the cancellation. Defaults to <c>prorated</c> if not
-        /// set.
+        /// Whether Stripe prorates charges for partial service periods when the cancellation takes
+        /// effect. With <c>prorated</c>, Stripe credits the unused part of a period that the
+        /// customer already paid for. With <c>none</c>, Stripe doesn't create debits or credits.
+        /// Defaults to <c>prorated</c>. To specify per-term proration behavior, use <c>terms</c>.
         /// One of: <c>none</c>, or <c>prorated</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
@@ -32,7 +35,9 @@ namespace Stripe.V2.Billing
         public string ProrationBehavior { get; set; }
 
         /// <summary>
-        /// Per-term proration overrides.
+        /// Proration settings for specific terms. Each entry overrides the top-level
+        /// <c>proration_behavior</c> for one term. For example, set <c>proration_behavior:
+        /// "none"</c> for a term to not give a credit for that term only.
         /// </summary>
         [JsonProperty("terms")]
         [STJS.JsonPropertyName("terms")]

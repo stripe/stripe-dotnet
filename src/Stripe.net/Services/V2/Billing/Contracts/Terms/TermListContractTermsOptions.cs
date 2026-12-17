@@ -9,7 +9,7 @@ namespace Stripe.V2.Billing.Contracts
     public class TermListContractTermsOptions : V2.ListOptions
     {
         /// <summary>
-        /// Filter terms by type.
+        /// Only return terms of this type, for example <c>pricing_override</c>.
         /// One of: <c>pricing_override</c>, <c>recurring_price</c>, or <c>scheduled_fee</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

@@ -10,14 +10,15 @@ namespace Stripe.V2.Billing
     public class ContractUpdateActionUpdateTermScheduledFeeServicePeriodStartsAtOptions : INestedOptions
     {
         /// <summary>
-        /// The timestamp when the item starts. Required if <c>type</c> is <c>timestamp</c>.
+        /// The start time. Required when <c>type</c> is <c>timestamp</c>.
         /// </summary>
         [JsonProperty("timestamp")]
         [STJS.JsonPropertyName("timestamp")]
         public DateTime? Timestamp { get; set; }
 
         /// <summary>
-        /// The type of the starts_at.
+        /// How to set the start time. Use <c>now</c> to start at the current time, or
+        /// <c>timestamp</c> to start at a specific time.
         /// One of: <c>now</c>, or <c>timestamp</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

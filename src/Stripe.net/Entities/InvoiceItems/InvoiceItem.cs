@@ -46,8 +46,7 @@ namespace Stripe
         public string Object { get; set; }
 
         /// <summary>
-        /// Amount (in the <c>currency</c> specified) of the invoice item. This should always be
-        /// equal to <c>unit_amount * quantity</c>.
+        /// Amount (in the <c>currency</c> specified) of the invoice item.
         /// </summary>
         [JsonProperty("amount")]
         [STJS.JsonPropertyName("amount")]
