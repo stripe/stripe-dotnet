@@ -109,6 +109,7 @@ namespace Stripe
         internal LiveApiRequestor WithStripeContext(StripeContext context)
         {
             var scopedOptions = this.clientOptions.Clone();
+            scopedOptions.HttpClient = this.HttpClient;
             scopedOptions.StripeAccount = null;
             scopedOptions.StripeContext = context;
 
@@ -138,7 +139,7 @@ namespace Stripe
             var response = await this.HttpClient.MakeRequestAsync(request, cancellationToken)
                 .ConfigureAwait(false);
 
-            return this.ProcessResponse<T>(response, apiMode);
+            return this.ProcessResponse<T>(response, apiMode, request.AuthorizationHeader.Parameter);
         }
 
         public override async Task<Stream> RequestStreamingAsync(
@@ -324,7 +325,7 @@ namespace Stripe
                 apiMode);
         }
 
-        private T ProcessResponse<T>(StripeResponse response, ApiMode apiMode)
+        private T ProcessResponse<T>(StripeResponse response, ApiMode apiMode, string apiKey)
             where T : IStripeEntity
         {
             if (response.StatusCode != HttpStatusCode.OK)
@@ -356,6 +357,11 @@ namespace Stripe
                 };
             }
 
+            if (obj == null)
+            {
+                throw BuildInvalidResponseException(response);
+            }
+
             obj.StripeResponse = response;
 
             // Some deserialized types need a reference to the requestor (e.g. V2
@@ -365,17 +371,26 @@ namespace Stripe
             // and ensure the type exposes an internal Requestor property.
             if (obj is V2.Core.Event v2Event)
             {
-                // Scope the requestor to this event's own context (clearing any Stripe-Account
-                // this requestor was configured with) so that fetching the event's related
-                // object never leaks a stale connected-account header alongside the event's
-                // context. If the event carries no context, there's nothing to scope: use the
-                // requestor as-is.
-                v2Event.Requestor = string.IsNullOrEmpty(v2Event.Context)
-                    ? this
-                    : this.WithStripeContext(v2Event.Context);
+                this.InitializeEvent(v2Event, apiKey);
+            }
+            else if (obj is V2.StripeList<V2.Core.Event> eventList && eventList.Data != null)
+            {
+                foreach (var item in eventList.Data)
+                {
+                    if (item != null)
+                    {
+                        this.InitializeEvent(item, apiKey);
+                    }
+                }
             }
 
             return obj;
+        }
+
+        private void InitializeEvent(V2.Core.Event v2Event, string apiKey)
+        {
+            v2Event.Requestor = this.WithStripeContext(v2Event.Context);
+            v2Event.RequestApiKey = apiKey;
         }
 
         /// <summary>Sends a request to Stripe's API as a synchronous operation.</summary>

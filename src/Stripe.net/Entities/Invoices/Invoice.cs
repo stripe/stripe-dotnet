@@ -728,8 +728,8 @@ namespace Stripe
         public StripeList<InvoiceLineItem> Lines { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -946,8 +946,7 @@ namespace Stripe
         /// <summary>
         /// The status of the invoice, one of <c>draft</c>, <c>open</c>, <c>paid</c>,
         /// <c>uncollectible</c>, or <c>void</c>. <a
-        /// href="https://docs.stripe.com/billing/invoices/workflow#workflow-overview">Learn
-        /// more</a>.
+        /// href="https://docs.stripe.com/invoicing/overview#invoice-statuses">Learn more</a>.
         /// One of: <c>draft</c>, <c>open</c>, <c>paid</c>, <c>uncollectible</c>, or <c>void</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

@@ -23,6 +23,10 @@ namespace Stripe.V2.Core
 
         internal ApiRequestor Requestor { get; set; }
 
+        [JsonIgnore]
+        [STJS.JsonIgnore]
+        internal string RequestApiKey { get; set; }
+
         /// <summary>
         /// Makes an API request to fetch the object associated with this event.
         /// </summary>
@@ -85,6 +89,7 @@ namespace Stripe.V2.Core
 
             RequestOptions opts = new RequestOptions
             {
+                ApiKey = this.RequestApiKey,
                 StripeRequestTrigger = $"event={this.Id}",
             };
             if (this.Context != null)

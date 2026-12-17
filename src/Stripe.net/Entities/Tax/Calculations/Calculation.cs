@@ -76,8 +76,8 @@ namespace Stripe.Tax
         public StripeList<CalculationLineItem> LineItems { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -119,11 +119,14 @@ namespace Stripe.Tax
         public List<CalculationTaxBreakdown> TaxBreakdown { get; set; }
 
         /// <summary>
-        /// The calculation uses the tax rules and rates that are in effect at this timestamp. You
-        /// can use a date up to 31 days in the past or up to 31 days in the future. If you use a
-        /// future date, Stripe doesn't guarantee that the expected tax rules and rate being used
-        /// match the actual rules and rate that will be in effect on that date. We deploy tax
-        /// changes before their effective date, but not within a fixed window.
+        /// The calculation uses the tax rules and rates that are in effect at this timestamp,
+        /// expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax
+        /// interprets this timestamp in each taxing jurisdiction's timezone to determine the
+        /// applicable rules and rates. You can use a date up to 31 days in the past or up to 31
+        /// days in the future. If you use a future date, Stripe doesn't guarantee that the expected
+        /// tax rules and rate being used match the actual rules and rate that will be in effect on
+        /// that date. We deploy tax changes before their effective date, but not within a fixed
+        /// window.
         /// </summary>
         [JsonProperty("tax_date")]
         [JsonConverter(typeof(UnixDateTimeConverter))]

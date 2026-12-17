@@ -15,8 +15,7 @@ namespace Stripe.Checkout
         internal SetTracker SetTracker { get; } = new SetTracker();
 
         /// <summary>
-        /// A tax location ID. Depending on the <a
-        /// href="https://stripe.com/tax/tax-for-tickets/reference/tax-location-performance">tax
+        /// A tax location ID. Depending on the <a href="https://stripe.com/tax/tax-codes">tax
         /// code</a>, this is required, optional, or not supported.
         /// </summary>
         [JsonProperty("performance_location")]

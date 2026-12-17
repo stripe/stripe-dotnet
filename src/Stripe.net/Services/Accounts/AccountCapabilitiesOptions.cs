@@ -569,6 +569,13 @@ namespace Stripe
         public AccountCapabilitiesUsBankTransferPaymentsOptions UsBankTransferPayments { get; set; }
 
         /// <summary>
+        /// The vipps_payments capability.
+        /// </summary>
+        [JsonProperty("vipps_payments")]
+        [STJS.JsonPropertyName("vipps_payments")]
+        public AccountCapabilitiesVippsPaymentsOptions VippsPayments { get; set; }
+
+        /// <summary>
         /// The wero_payments capability.
         /// </summary>
         [JsonProperty("wero_payments")]

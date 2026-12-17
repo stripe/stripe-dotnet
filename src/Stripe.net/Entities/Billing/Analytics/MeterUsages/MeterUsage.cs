@@ -7,7 +7,7 @@ namespace Stripe.Billing.Analytics
     using STJS = System.Text.Json.Serialization;
 
     /// <summary>
-    /// A billing meter usage event represents an aggregated view of a customer’s billing meter
+    /// A billing meter usage object represents an aggregated view of a customer’s billing meter
     /// events within a specified timeframe.
     /// </summary>
     [STJS.JsonConverter(typeof(STJStripeEntityConverter))]
@@ -21,8 +21,8 @@ namespace Stripe.Billing.Analytics
         public string Object { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

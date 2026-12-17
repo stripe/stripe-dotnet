@@ -121,6 +121,13 @@ namespace Stripe
         public string Description { get; set; }
 
         /// <summary>
+        /// Information about why the latest payment attempt failed.
+        /// </summary>
+        [JsonProperty("failure_details")]
+        [STJS.JsonPropertyName("failure_details")]
+        public PaymentRecordFailureDetails FailureDetails { get; set; }
+
+        /// <summary>
         /// ID of the latest Payment Attempt Record attached to this Payment Record.
         /// </summary>
         [JsonProperty("latest_payment_attempt_record")]
@@ -128,8 +135,8 @@ namespace Stripe
         public string LatestPaymentAttemptRecord { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

@@ -13,8 +13,9 @@ namespace Stripe
     /// /v1/accounts and /v1/customers to represent a user.
     ///
     /// This is an object representing a Stripe account. You can retrieve it to see properties
-    /// on the account like its current requirements or if the account is enabled to make live
-    /// charges or receive payouts.
+    /// on the account like whether the account is enabled to make live charges or receive
+    /// payouts. Connect platforms can also retrieve a connected account to see its current
+    /// requirements.
     ///
     /// For accounts where <a
     /// href="https://stripe.com/api/accounts/object#account_object-controller-requirement_collection">controller.requirement_collection</a>

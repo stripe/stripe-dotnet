@@ -20,6 +20,16 @@ namespace Stripe
         public InvoiceAutomaticTaxOptions AutomaticTax { get; set; }
 
         /// <summary>
+        /// The identifier of the contract for which you'd like to retrieve the upcoming invoice.
+        /// Cannot be provided when <c>subscription</c>, <c>schedule</c>,
+        /// <c>subscription_details</c>, <c>schedule_details</c>, or <c>billing_group</c> are
+        /// provided.
+        /// </summary>
+        [JsonProperty("contract")]
+        [STJS.JsonPropertyName("contract")]
+        public string Contract { get; set; }
+
+        /// <summary>
         /// The currency to preview this invoice in. Defaults to that of <c>customer</c> if not
         /// specified.
         /// </summary>

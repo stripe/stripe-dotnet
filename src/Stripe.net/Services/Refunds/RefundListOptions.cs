@@ -31,5 +31,12 @@ namespace Stripe
         [JsonProperty("payment_intent")]
         [STJS.JsonPropertyName("payment_intent")]
         public string PaymentIntent { get; set; }
+
+        /// <summary>
+        /// Only return refunds for the PaymentRecord specified by this ID.
+        /// </summary>
+        [JsonProperty("payment_record")]
+        [STJS.JsonPropertyName("payment_record")]
+        public string PaymentRecord { get; set; }
     }
 }

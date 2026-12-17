@@ -9,11 +9,25 @@ namespace Stripe.Terminal
     public class ReaderActionConfirmPaymentIntentConfirmConfig : StripeEntity<ReaderActionConfirmPaymentIntentConfirmConfig>
     {
         /// <summary>
+        /// Surcharge amount to be used when confirming the PaymentIntent.
+        /// </summary>
+        [JsonProperty("amount_surcharge")]
+        [STJS.JsonPropertyName("amount_surcharge")]
+        public long AmountSurcharge { get; set; }
+
+        /// <summary>
         /// If the customer doesn't abandon authenticating the payment, they're redirected to this
         /// URL after completion.
         /// </summary>
         [JsonProperty("return_url")]
         [STJS.JsonPropertyName("return_url")]
         public string ReturnUrl { get; set; }
+
+        /// <summary>
+        /// Configure surcharge related parameters for the transaction.
+        /// </summary>
+        [JsonProperty("surcharge")]
+        [STJS.JsonPropertyName("surcharge")]
+        public ReaderActionConfirmPaymentIntentConfirmConfigSurcharge Surcharge { get; set; }
     }
 }

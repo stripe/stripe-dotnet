@@ -39,6 +39,10 @@ namespace Stripe
         [STJS.JsonPropertyName("lodging_data")]
         public List<PaymentIntentPaymentDetailsLodgingDatum> LodgingData { get; set; }
 
+        [JsonProperty("money_services")]
+        [STJS.JsonPropertyName("money_services")]
+        public PaymentIntentPaymentDetailsMoneyServices MoneyServices { get; set; }
+
         /// <summary>
         /// A unique value assigned by the business to identify the transaction. Required for L2 and
         /// L3 rates.

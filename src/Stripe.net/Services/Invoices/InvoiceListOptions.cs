@@ -21,6 +21,13 @@ namespace Stripe
         public string CollectionMethod { get; set; }
 
         /// <summary>
+        /// Only return invoices for the contract specified by this contract ID.
+        /// </summary>
+        [JsonProperty("contract")]
+        [STJS.JsonPropertyName("contract")]
+        public string Contract { get; set; }
+
+        /// <summary>
         /// Only return invoices that were created during the given date interval.
         /// </summary>
         [JsonProperty("created")]
@@ -53,8 +60,7 @@ namespace Stripe
         /// <summary>
         /// The status of the invoice, one of <c>draft</c>, <c>open</c>, <c>paid</c>,
         /// <c>uncollectible</c>, or <c>void</c>. <a
-        /// href="https://docs.stripe.com/billing/invoices/workflow#workflow-overview">Learn
-        /// more</a>.
+        /// href="https://docs.stripe.com/invoicing/overview#invoice-statuses">Learn more</a>.
         /// One of: <c>draft</c>, <c>open</c>, <c>paid</c>, <c>uncollectible</c>, or <c>void</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

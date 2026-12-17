@@ -12,6 +12,8 @@ namespace Stripe
     /// server for confirming a PaymentIntent or SetupIntent. If the confirmation is successful,
     /// values present on the ConfirmationToken are written onto the Intent.
     ///
+    /// If unused, the ConfirmationToken expires 12 hours after creation.
+    ///
     /// To learn more about how to use ConfirmationToken, visit the related guides: - <a
     /// href="https://docs.stripe.com/payments/finalize-payments-on-the-server">Finalize
     /// payments on the server</a> - <a
@@ -46,7 +48,8 @@ namespace Stripe
 
         /// <summary>
         /// Time at which this ConfirmationToken expires and can no longer be used to confirm a
-        /// PaymentIntent or SetupIntent.
+        /// PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after
+        /// creation.
         /// </summary>
         [JsonProperty("expires_at")]
         [JsonConverter(typeof(UnixDateTimeConverter))]
@@ -55,8 +58,8 @@ namespace Stripe
         public DateTime? ExpiresAt { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

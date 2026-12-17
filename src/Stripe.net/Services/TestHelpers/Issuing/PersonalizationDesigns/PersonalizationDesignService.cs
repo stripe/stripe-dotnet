@@ -25,8 +25,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Updates the <c>status</c> of the specified testmode personalization design object to
-        /// <c>active</c>.</p>.
+        /// <p>Updates the <c>status</c> of the specified personalization design object in a sandbox
+        /// to <c>active</c>.</p>.
         /// </summary>
         public virtual Stripe.Issuing.PersonalizationDesign Activate(string id, PersonalizationDesignActivateOptions options = null, RequestOptions requestOptions = null)
         {
@@ -34,8 +34,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Updates the <c>status</c> of the specified testmode personalization design object to
-        /// <c>active</c>.</p>.
+        /// <p>Updates the <c>status</c> of the specified personalization design object in a sandbox
+        /// to <c>active</c>.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.PersonalizationDesign> ActivateAsync(string id, PersonalizationDesignActivateOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -43,8 +43,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Updates the <c>status</c> of the specified testmode personalization design object to
-        /// <c>inactive</c>.</p>.
+        /// <p>Updates the <c>status</c> of the specified personalization design object in a sandbox
+        /// to <c>inactive</c>.</p>.
         /// </summary>
         public virtual Stripe.Issuing.PersonalizationDesign Deactivate(string id, PersonalizationDesignDeactivateOptions options = null, RequestOptions requestOptions = null)
         {
@@ -52,8 +52,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Updates the <c>status</c> of the specified testmode personalization design object to
-        /// <c>inactive</c>.</p>.
+        /// <p>Updates the <c>status</c> of the specified personalization design object in a sandbox
+        /// to <c>inactive</c>.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.PersonalizationDesign> DeactivateAsync(string id, PersonalizationDesignDeactivateOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -61,8 +61,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Updates the <c>status</c> of the specified testmode personalization design object to
-        /// <c>rejected</c>.</p>.
+        /// <p>Updates the <c>status</c> of the specified personalization design object in a sandbox
+        /// to <c>rejected</c>.</p>.
         /// </summary>
         public virtual Stripe.Issuing.PersonalizationDesign Reject(string id, PersonalizationDesignRejectOptions options = null, RequestOptions requestOptions = null)
         {
@@ -70,8 +70,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Updates the <c>status</c> of the specified testmode personalization design object to
-        /// <c>rejected</c>.</p>.
+        /// <p>Updates the <c>status</c> of the specified personalization design object in a sandbox
+        /// to <c>rejected</c>.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.PersonalizationDesign> RejectAsync(string id, PersonalizationDesignRejectOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

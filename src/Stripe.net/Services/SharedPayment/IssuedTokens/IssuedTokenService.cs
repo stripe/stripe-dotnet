@@ -26,7 +26,7 @@ namespace Stripe.SharedPayment
         }
 
         /// <summary>
-        /// <p>Creates a new SharedPaymentIssuedToken object</p>.
+        /// <p>Creates a SharedPaymentIssuedToken.</p>.
         /// </summary>
         public virtual IssuedToken Create(IssuedTokenCreateOptions options, RequestOptions requestOptions = null)
         {
@@ -34,7 +34,7 @@ namespace Stripe.SharedPayment
         }
 
         /// <summary>
-        /// <p>Creates a new SharedPaymentIssuedToken object</p>.
+        /// <p>Creates a SharedPaymentIssuedToken.</p>.
         /// </summary>
         public virtual Task<IssuedToken> CreateAsync(IssuedTokenCreateOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
