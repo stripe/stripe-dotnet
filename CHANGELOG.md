@@ -91,28 +91,28 @@ This release changes the pinned API version to `2026-12-16.endive`.
   * Add support for event notifications `V2SignalsAccountSignalFraudulentMerchantReadyEvent` and `V2SignalsAccountSignalFraudulentWebsiteReadyEvent` with related object `V2.Signals.AccountSignal`
 
 ## <a id="53-2-1"></a>53.2.1 - 2026-12-07
-* Reject request paths with a "." or ".." segment, such as an ID of ".", instead of letting System.Uri send the request to a different endpoint <!-- .hark/changes/2026-11-20_zacchua_reject-dot-segments.change.md -->
-* Annotate `BaseOptions.Expand` as nullable and document how to initialize it. <!-- .hark/changes/2026-11-23_jar_document-expand-initialization.change.md -->
-* Stop sending the client's default `StripeAccount` and `StripeContext` when fetching a platform-owned event or its related object <!-- .hark/changes/2026-11-30_jar_event-null-context-scoping.change.md -->
+* [#3500](https://github.com/stripe/stripe-dotnet/pull/3500) Reject request paths with a "." or ".." segment, such as an ID of ".", instead of letting System.Uri send the request to a different endpoint <!-- .hark/changes/2026-11-20_zacchua_reject-dot-segments.change.md -->
+* [#3501](https://github.com/stripe/stripe-dotnet/pull/3501) Annotate `BaseOptions.Expand` as nullable and document how to initialize it. <!-- .hark/changes/2026-11-23_jar_document-expand-initialization.change.md -->
+* [#3505](https://github.com/stripe/stripe-dotnet/pull/3505) Stop sending the client's default `StripeAccount` and `StripeContext` when fetching a platform-owned event or its related object <!-- .hark/changes/2026-11-30_jar_event-null-context-scoping.change.md -->
 
   For an `EventNotification` or `V2.Core.Event` with no `Context`, `FetchEvent` and `FetchRelatedObject` now send neither `Stripe-Account` nor `Stripe-Context`, matching the other Stripe SDKs.
-* Preserve per-request API keys when fetching related objects from retrieved and listed events <!-- .hark/changes/2026-12-03_jar_preserve-event-fetch-authentication.change.md -->
+* [#3507](https://github.com/stripe/stripe-dotnet/pull/3507) Preserve per-request API keys when fetching related objects from retrieved and listed events <!-- .hark/changes/2026-12-03_jar_preserve-event-fetch-authentication.change.md -->
 * [#3508](https://github.com/stripe/stripe-dotnet/pull/3508) Don't cap TLS on old .NET Framework versions <!-- .hark/changes/2026-12-03_xavdid_remove-tls-cap.change.md -->
   - On .NET Framework 4.7+, preserve the system-default TLS setting instead of replacing it with `Tls12`. Explicit protocol selections still have TLS 1.2 added.
 
 ## <a id="53-2-0"></a>53.2.0 - 2026-11-18
 This release changes the pinned API version to `2026-11-18.endive`.
 
-* Improve webhook signature verification error messages <!-- .hark/changes/2026-10-12_orrc_webhook-signature-diagnostics.change.md -->
+* [#3488](https://github.com/stripe/stripe-dotnet/pull/3488) Improve webhook signature verification error messages <!-- .hark/changes/2026-10-12_orrc_webhook-signature-diagnostics.change.md -->
   - When diagnostic metadata is present in the `Stripe-Signature` header, error messages help identify an incorrect signing secret or altered request body.
-* Fix forward-compatible deserialization of unknown discriminated-union variants <!-- .hark/changes/2026-10-28_sdk_unknown-discriminated-union-fallback.change.md -->
+* [#3487](https://github.com/stripe/stripe-dotnet/pull/3487) Fix forward-compatible deserialization of unknown discriminated-union variants <!-- .hark/changes/2026-10-28_sdk_unknown-discriminated-union-fallback.change.md -->
 
   Preserve unknown string discriminators on concrete union bases with both Newtonsoft.Json and System.Text.Json, including safe serialization of fallback values.
 * [#3491](https://github.com/stripe/stripe-dotnet/pull/3491) Prefix request_id (if available) in exception Message property <!-- .hark/changes/2026-11-05_markisaackogan_req-id-prefix-in-exception-messages.change.md -->
 * [#3494](https://github.com/stripe/stripe-dotnet/pull/3494) Stop leaking a stale Stripe-Account when fetching an event's related object <!-- .hark/changes/2026-11-06_jar_event-context-account-scoping.change.md -->
 
   Adds `StripeClient.WithStripeContext()` to construct a `StripeClient` with the supplied `StripeContext` with `Stripe-Account` cleared.  Adds calls to `WithStripeClient` from `EventNotification.FromJson` and when processing a `V2.Core.Event` API response.
-* Keep `StripeContext` segments when serializing it with Newtonsoft.Json or System.Text.Json <!-- .hark/changes/2026-11-16_zacchua_stripecontext-json-roundtrip.change.md -->
+* [#3498](https://github.com/stripe/stripe-dotnet/pull/3498) Keep `StripeContext` segments when serializing it with Newtonsoft.Json or System.Text.Json <!-- .hark/changes/2026-11-16_zacchua_stripecontext-json-roundtrip.change.md -->
 
   `StripeContext` now serializes as its `Stripe-Context` string (e.g. `"acct_123/acct_456"`), matching the API's wire format, instead of `{"Segments": [...]}`, which didn't deserialize correctly. Payloads previously serialized as `{"Segments": [...]}` still deserialize correctly.
 * [#3493](https://github.com/stripe/stripe-dotnet/pull/3493) Update generated code <!-- .hark/changes/2026-11-19_stripe-openapi_53fae5d3.change.md -->
@@ -214,12 +214,12 @@ This release changes the pinned API version to `2026-09-30.endive`.
 * [#3451](https://github.com/stripe/stripe-dotnet/pull/3451) Allow suppressing Stripe notices <!-- .hark/changes/2026-09-15_zacchua_add-stripe-suppress-notices.change.md -->
 
   Set the `STRIPE_SUPPRESS_NOTICES` environment variable to `true` to suppress Stripe notices in test and sandbox environments when not running under a detected AI agent. Notices remain enabled by default and continue to be shown to AI agents.
-* ⚠️ Generate operation-specific address options for V2 requests <!-- .hark/changes/2026-09-23_stripe_fix-v2-address-options.change.md -->
+* ⚠️ [#3458](https://github.com/stripe/stripe-dotnet/pull/3458) Generate operation-specific address options for V2 requests <!-- .hark/changes/2026-09-23_stripe_fix-v2-address-options.change.md -->
   * Change V2 request address properties from shared V1 address option types to operation-specific V2 address option types.
-* Add support for .NET 10 <!-- .hark/changes/2026-09-25_jar_add-dotnet10-support.change.md -->
+* [#3465](https://github.com/stripe/stripe-dotnet/pull/3465) Add support for .NET 10 <!-- .hark/changes/2026-09-25_jar_add-dotnet10-support.change.md -->
 
   Adds support for `net10.0` as a target framework in Stripe.net.
-* ⚠️ ⚠️ Drop support for .NET 6 <!-- .hark/changes/2026-09-25_unknown_drop-dotnet-6-support.change.md -->
+* ⚠️ [#3463](https://github.com/stripe/stripe-dotnet/pull/3463) ⚠️ Drop support for .NET 6 <!-- .hark/changes/2026-09-25_unknown_drop-dotnet-6-support.change.md -->
 
   Per our [language runtime support policy](https://docs.stripe.com/sdks/versioning#language-policies), Stripe.net now requires .NET Core 8 or later. .NET Standard 2.0 and .NET Framework 4.6.2 remain supported.
 * [#3466](https://github.com/stripe/stripe-dotnet/pull/3466) Use ordinal comparisons for request path validation <!-- .hark/changes/2026-09-28_zacchua_use-ordinal-path-comparisons.change.md -->
@@ -355,9 +355,9 @@ This release changes the pinned API version to `2026-08-26.dahlia`.
 
 * [#3426](https://github.com/stripe/stripe-dotnet/pull/3426) Add new `EventNotificationHandler` class for better thin event management <!-- .hark/changes/2026-08-19_xavdid_add-new-eventnotific.change.md -->
   - We've been putting a lot of time into rethinking the event handling experience in the SDKs. This new class is the culmination [of that effort](https://stripe.dev/blog/event-notification-handlers-thin-events).
-  - They're designed for a tight coupling with both `StripeClient` and the fully-typed nature of [thin events](https://docs.stripe.com/event-destinations#thin-events). This delivers painless event destination upgrades, in-editor checks for common mistakes, and better code modularity.
+  - They're designed for a tight coupling with both `StripeClient` and the fully-typed nature of [thin events](https://docs.stripe.com/events/how-events-work#thin-events). This delivers painless event destination upgrades, in-editor checks for common mistakes, and better code modularity.
   - Now that we've released [thin event notifications for v1 objects](https://docs.stripe.com/changelog#2026-08-26.dahlia), these new handlers are our recommended path for all integrations using thin event notifications.
-  - See more detailed docs here: https://docs.stripe.com/webhooks/event-notification-handlers
+  - See more detailed docs here: https://docs.stripe.com/events/manage-webhook-endpoints#event-notification-handlers
 * ⚠️ [#3436](https://github.com/stripe/stripe-dotnet/pull/3436) Update generated code <!-- .hark/changes/2026-08-26_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `Billing.FeedbackOption`
   * Add support for `Create`, `Deactivate`, `Get`, `List`, and `Update` methods on resource `Billing.FeedbackOption`
@@ -541,24 +541,24 @@ Please review details for the breaking changes and alternatives in the [Stripe A
 * ⚠️ [#3338](https://github.com/stripe/stripe-dotnet/pull/3338) Throw an error when using the wrong webhook parsing method <!-- .hark/changes/2026-03-24_xavdid_throw-error-using.change.md -->
 
 ### ⚠️ Breaking changes due to changes in the Stripe API
-* ⚠️ Generated changes from [#3333](https://github.com/stripe/stripe-dotnet/pull/3333), [#3341](https://github.com/stripe/stripe-dotnet/pull/3341), [#3350](https://github.com/stripe/stripe-dotnet/pull/3350), [#3343](https://github.com/stripe/stripe-dotnet/pull/3343) <!-- .hark/changes/2026-03-25_unknown_generated-changes-3333.change.md -->
-  * Add support for `UpiPayments` on `Account.Capabilities` and `AccountCapabilitiesOptions`
-  * Add support for `Upi` on `Charge.PaymentMethodDetails`, `Checkout.Session.PaymentMethodOptions`, `CheckoutSessionPaymentMethodOptionsOptions`, `ConfirmationToken.PaymentMethodPreview`, `ConfirmationTokenPaymentMethodDataOptions`, `Mandate.PaymentMethodDetails`, `PaymentAttemptRecord.PaymentMethodDetails`, `PaymentIntent.PaymentMethodOptions`, `PaymentIntentPaymentMethodDataOptions`, `PaymentIntentPaymentMethodOptionsOptions`, `PaymentMethodConfigurationCreateOptions`, `PaymentMethodConfigurationUpdateOptions`, `PaymentMethodConfiguration`, `PaymentMethodCreateOptions`, `PaymentMethod`, `PaymentRecord.PaymentMethodDetails`, `SetupAttempt.PaymentMethodDetails`, `SetupIntent.PaymentMethodOptions`, `SetupIntentPaymentMethodDataOptions`, and `SetupIntentPaymentMethodOptionsOptions`
-  * Add support for `IntegrationIdentifier` on `Checkout.SessionCreateOptions` and `Checkout.Session`
-  * Add support for `Crypto` on `CheckoutSessionPaymentMethodOptionsOptions`
-  * Add support for `PendingInvoiceItemInterval` on `CheckoutSessionSubscriptionDataOptions`
-  * Add support for `Metadata` on `CreditNoteLineItem` and `CreditNoteLineOptions`
-  * Add support for `QuantityDecimal` on `InvoiceInvoiceItemOptions`, `InvoiceItemCreateOptions`, `InvoiceItemUpdateOptions`, `InvoiceItem`, `InvoiceLineItemUpdateOptions`, `InvoiceLineItem`, and `InvoiceLineOptions`
-  * ⚠️ Add support for `Level` on `IssuingAuthorizationRiskAssessmentCardTestingRiskOptions` and `IssuingAuthorizationRiskAssessmentMerchantDisputeRiskOptions`
-  * ⚠️ Remove support for `RiskLevel` on `IssuingAuthorizationRiskAssessmentCardTestingRiskOptions` and `IssuingAuthorizationRiskAssessmentMerchantDisputeRiskOptions`
-  * Add support for `LifecycleControls` on `Issuing.CardCreateOptions` and `Issuing.Card`
-  * ⚠️ Change type of `PaymentAttemptRecord.PaymentMethodDetails.Card.ExpMonth` and `PaymentRecord.PaymentMethodDetails.Card.ExpMonth` from `longInteger` to `nullable(longInteger)`
-  * ⚠️ Change type of `PaymentAttemptRecord.PaymentMethodDetails.Card.ExpYear` and `PaymentRecord.PaymentMethodDetails.Card.ExpYear` from `longInteger` to `nullable(longInteger)`
-  * ⚠️ Change type of `PaymentAttemptRecord.PaymentMethodDetails.Card.Moto` and `PaymentRecord.PaymentMethodDetails.Card.Moto` from `boolean` to `nullable(boolean)`
-  * Add support for `Cryptogram`, `ElectronicCommerceIndicator`, `ExemptionIndicatorApplied`, and `ExemptionIndicator` on `PaymentAttemptRecord.PaymentMethodDetails.Card.ThreeDSecure` and `PaymentRecord.PaymentMethodDetails.Card.ThreeDSecure`
-  * Add support for `UpiHandleRedirectOrDisplayQrCode` on `PaymentIntent.NextAction` and `SetupIntent.NextAction`
-  * Add support for `RecommendedAction` and `Signals` on `Radar.PaymentEvaluation`
-  * ⚠️ Remove support for `Insights` on `Radar.PaymentEvaluation`
+* ⚠️ Generated changes <!-- .hark/changes/2026-03-25_unknown_generated-changes-3333.change.md -->
+  - Add support for `UpiPayments` on `Account.Capabilities` and `AccountCapabilitiesOptions`
+  - Add support for `Upi` on `Charge.PaymentMethodDetails`, `Checkout.Session.PaymentMethodOptions`, `CheckoutSessionPaymentMethodOptionsOptions`, `ConfirmationToken.PaymentMethodPreview`, `ConfirmationTokenPaymentMethodDataOptions`, `Mandate.PaymentMethodDetails`, `PaymentAttemptRecord.PaymentMethodDetails`, `PaymentIntent.PaymentMethodOptions`, `PaymentIntentPaymentMethodDataOptions`, `PaymentIntentPaymentMethodOptionsOptions`, `PaymentMethodConfigurationCreateOptions`, `PaymentMethodConfigurationUpdateOptions`, `PaymentMethodConfiguration`, `PaymentMethodCreateOptions`, `PaymentMethod`, `PaymentRecord.PaymentMethodDetails`, `SetupAttempt.PaymentMethodDetails`, `SetupIntent.PaymentMethodOptions`, `SetupIntentPaymentMethodDataOptions`, and `SetupIntentPaymentMethodOptionsOptions`
+  - Add support for `IntegrationIdentifier` on `Checkout.SessionCreateOptions` and `Checkout.Session`
+  - Add support for `Crypto` on `CheckoutSessionPaymentMethodOptionsOptions`
+  - Add support for `PendingInvoiceItemInterval` on `CheckoutSessionSubscriptionDataOptions`
+  - Add support for `Metadata` on `CreditNoteLineItem` and `CreditNoteLineOptions`
+  - Add support for `QuantityDecimal` on `InvoiceInvoiceItemOptions`, `InvoiceItemCreateOptions`, `InvoiceItemUpdateOptions`, `InvoiceItem`, `InvoiceLineItemUpdateOptions`, `InvoiceLineItem`, and `InvoiceLineOptions`
+  - ⚠️ Add support for `Level` on `IssuingAuthorizationRiskAssessmentCardTestingRiskOptions` and `IssuingAuthorizationRiskAssessmentMerchantDisputeRiskOptions`
+  - ⚠️ Remove support for `RiskLevel` on `IssuingAuthorizationRiskAssessmentCardTestingRiskOptions` and `IssuingAuthorizationRiskAssessmentMerchantDisputeRiskOptions`
+  - Add support for `LifecycleControls` on `Issuing.CardCreateOptions` and `Issuing.Card`
+  - ⚠️ Change type of `PaymentAttemptRecord.PaymentMethodDetails.Card.ExpMonth` and `PaymentRecord.PaymentMethodDetails.Card.ExpMonth` from `longInteger` to `nullable(longInteger)`
+  - ⚠️ Change type of `PaymentAttemptRecord.PaymentMethodDetails.Card.ExpYear` and `PaymentRecord.PaymentMethodDetails.Card.ExpYear` from `longInteger` to `nullable(longInteger)`
+  - ⚠️ Change type of `PaymentAttemptRecord.PaymentMethodDetails.Card.Moto` and `PaymentRecord.PaymentMethodDetails.Card.Moto` from `boolean` to `nullable(boolean)`
+  - Add support for `Cryptogram`, `ElectronicCommerceIndicator`, `ExemptionIndicatorApplied`, and `ExemptionIndicator` on `PaymentAttemptRecord.PaymentMethodDetails.Card.ThreeDSecure` and `PaymentRecord.PaymentMethodDetails.Card.ThreeDSecure`
+  - Add support for `UpiHandleRedirectOrDisplayQrCode` on `PaymentIntent.NextAction` and `SetupIntent.NextAction`
+  - Add support for `RecommendedAction` and `Signals` on `Radar.PaymentEvaluation`
+  - ⚠️ Remove support for `Insights` on `Radar.PaymentEvaluation`
 
 ## <a id="50-4-1"></a>50.4.1 - 2026-03-06
 * [#3310](https://github.com/stripe/stripe-dotnet/pull/3310) Add agent information to UserAgent <!-- .hark/changes/2026-03-03_xavdid_add-agent-information.change.md -->
@@ -728,7 +728,7 @@ This release contains breaking changes (prefixed with ⚠️ below)
 * ⚠️ [#3172](https://github.com/stripe/stripe-dotnet/pull/3172) Update generated code <!-- .hark/changes/2025-09-19_stripe-openapi_update-generated-code.change.md -->
   * ⚠️ Changes type of `UseStripeSdk` in `PaymentIntentNextAction` and `SetupIntentNextAction` to be `Dictionary<string, object>`
   * ⚠️ Removes `PaymentIntentNextActionUseStripeSdk` and `SetupIntentNextActionUseStripeSdk`
-* ⚠️ [#3175](https://github.com/stripe/stripe-dotnet/pull/3175) , [#3190](https://github.com/stripe/stripe-dotnet/pull/3190), [#3205](https://github.com/stripe/stripe-dotnet/pull/3205) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_3190-3205-update.change.md -->
+* ⚠️ [#3175](https://github.com/stripe/stripe-dotnet/pull/3175) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_3190-3205-update.change.md -->
   * ⚠️ Remove support for `BalanceReport` and `PayoutReconciliationReport` on `AccountSession.Components` and `AccountSessionComponentsOptions`
   * ⚠️ Change type of `InvoiceSubscriptionDetailsOptions.CancelAt`, `SubscriptionCreateOptions.CancelAt` and `SubscriptionUpdateOptions.CancelAt` from `DateTime` to `DateTime | enum('max_period_end'|'min_period_end')`
   * ⚠️ Remove support for `Coupon` on `Discount`, `PromotionCodeCreateOptions`, and `PromotionCode`. Use `Discount.Source.Coupon`, `PromotionCodeCreateOptions.Promotion.Coupon`, and `PromotionCode.Promotion.Coupon` instead.
@@ -868,17 +868,17 @@ This release changes the pinned API version to `2025-04-30.basil`.
 ## <a id="48-0-3"></a>48.0.3 - 2025-04-17
 
 ## <a id="48-0-2"></a>48.0.2 - 2025-04-15
-* [#3101](https://github.com/stripe/stripe-dotnet/pull/3101) Replace Dictionary with ConcurrentDictionary in SerializablePropertyCache to fix a concurrency related error reported in [#3100](https://github.com/stripe/stripe-dotnet/issues/3100) <!-- .hark/changes/2025-04-15_jar_replace-dictionary-concurrentdi.change.md -->
+* [#3101](https://github.com/stripe/stripe-dotnet/pull/3101) Replace Dictionary with ConcurrentDictionary in SerializablePropertyCache to fix a concurrency related error <!-- .hark/changes/2025-04-15_jar_replace-dictionary-concurrentdi.change.md -->
 
 ## <a id="48-0-1"></a>48.0.1 - 2025-04-14
-* [#3090](https://github.com/stripe/stripe-dotnet/pull/3090) Disable Json.NET metadata special handling. Fixes issue [#3068](https://github.com/stripe/stripe-dotnet/issues/3068) <!-- .hark/changes/2025-04-04_jar_disable-json-net.change.md -->
+* [#3090](https://github.com/stripe/stripe-dotnet/pull/3090) Disable Json.NET metadata special handling. <!-- .hark/changes/2025-04-04_jar_disable-json-net.change.md -->
 
 ## <a id="48-0-0"></a>48.0.0 - 2025-04-01
 This release changes the pinned API version to `2025-03-31.basil`.
 
 * [#3074](https://github.com/stripe/stripe-dotnet/pull/3074) System.Text.Json Serialization Support release to GA <!-- .hark/changes/2025-03-27_jar_system-text-json.change.md -->
   * Add System.Text.Json support for serializing Stripe.net entities and objects for applications running on .NET 6 and above. Now you can pass a Stripe.net object or collection of objects to the System.Text.Json serializer and it will produce the correct JSON string.
-* [#3078](https://github.com/stripe/stripe-dotnet/pull/3078) and [#3085](https://github.com/stripe/stripe-dotnet/pull/3085) Remove `ListOptionsWithCreated` and clean up services that incorrectly extend `ListOptions` <!-- .hark/changes/2025-03-31_mbroshi_3085-remove-listoptionsw.change.md -->
+* [#3078](https://github.com/stripe/stripe-dotnet/pull/3078) Remove `ListOptionsWithCreated` and clean up services that incorrectly extend `ListOptions` <!-- .hark/changes/2025-03-31_mbroshi_3085-remove-listoptionsw.change.md -->
   * Remove `ListOptionsWithCreated` base class. The classes that use to extend it now extend `ListOptions` and have the the `created` field defined explicitly.
   * Classes`ReportTypeService` and `AccountCapabilityService` no longer implement the `IListable` interface, and the `ListAutoPaging` and `ListAutoPagingAsync` methods are removed. This is because the list APIs here are not pageable. See #2227 for more details.
      * As a consequence, the classes `ReportTypeOptions` and `AccountCapabilityOptions` no longer extend `ListOptions` as well
@@ -1112,8 +1112,8 @@ However, [a bug](https://github.com/stripe/stripe-dotnet/pull/3010) in the `46.x
   * Add support for `UsageThreshold` on `Billing.AlertCreateOptions` and `BillingAlert`
   * Add support for `CustomUnitAmount` on `ProductDefaultPriceDataOptions`
   * Add support for `AllowRedisplay` on `Terminal.ReaderProcessSetupIntentOptions` and `TerminalReaderProcessConfigOptions`
-  * Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` under the [v2 namespace ](https://docs.corp.stripe.com/api-v2-overview)
-  * Add method `ParseThinEvent()` on the `StripeClient` class to parse [thin events](https://docs.corp.stripe.com/event-destinations#events-overview).
+  * Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` under the [v2 namespace ](https://docs.stripe.com/api-v2-overview)
+  * Add method `ParseThinEvent()` on the `StripeClient` class to parse [thin events](https://docs.stripe.com/events/how-events-work#thin-events).
   * Add methods [RawRequestAsync()](https://github.com/stripe/stripe-dotnet/tree/master?tab=readme-ov-file#custom-requests) on the `StripeClient` class that takes a HTTP method type, url and relevant parameters to make requests to the Stripe API that are not yet supported in the SDK.
 
   #### StripeClient
@@ -1627,7 +1627,6 @@ This release changes the pinned API version to `2024-04-10`.
 ## <a id="43-0-0"></a>43.0.0 - 2023-10-16
 This release changes the pinned API version to `2023-10-16`.
 
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-10-16) and carefully review the API changes before upgrading `Stripe.net`. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
 * [#2781](https://github.com/stripe/stripe-dotnet/pull/2781) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
   * Add support for `LegalGuardian` on `AccountRelationshipOptions` and `TokenPersonRelationshipOptions`
   * Add support for `AdditionalTosAcceptances` on `TokenPersonOptions`
@@ -1724,8 +1723,6 @@ This release changes the pinned API version to `2023-08-16`.
   * ⚠️ Make `Discount.Start` non-nullable
   * ⚠️ Reflect that `Discount.Subscription` is not expandable
   * ⚠️ Reflect that several fields on `InvoiceLineItem` are expandable.
-* More information is available in the [stripe-dotnet v42 migration guide](https://github.com/stripe/stripe-dotnet/wiki/Migration-guide-for-v42) <!-- .hark/changes/2023-08-16_unknown_more-information-available.change.md -->
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-08-16) and carefully review the API changes before upgrading `stripe-dotnet`. <!-- .hark/changes/2023-08-16_unknown_please-read-api.change.md -->
 * ⚠️ [#2750](https://github.com/stripe/stripe-dotnet/pull/2750) Update generated code <!-- .hark/changes/2023-08-16_stripe-openapi_update-generated-code.change.md -->
 
   "⚠️" symbol highlights breaking changes.
@@ -1967,8 +1964,8 @@ Breaking changes that arose during code generation of the library that we postpo
 * [#2588](https://github.com/stripe/stripe-dotnet/pull/2588) Removed unused `SessionDisplayItemCustom` class. <!-- .hark/changes/2022-10-17_anniel_removed-unused-sessiondispl2.change.md -->
 * [#2605](https://github.com/stripe/stripe-dotnet/pull/2605) Remove support for `TosShownAndAccepted` on `Checkout.SessionPaymentMethodOptionsPaynowOptions`. The property was mistakenly released and never worked. <!-- .hark/changes/2022-11-10_anniel_remove-support-tosshownanda.change.md -->
 * `IncrementalAuthorizationSupported` and `OvercaptureSupported` become non-nullable in `ChargePaymentMethodDetailsCardPresent`. <!-- .hark/changes/2022-11-16_unknown_incrementala-overcaptures-become.change.md -->
-* Removed `Charges` field on `PaymentIntent` and replace it with `LatestCharge`. (https://github.com/stripe/stripe-dotnet/pull/2604) <!-- .hark/changes/2022-11-16_unknown_removed-charges-field.change.md -->
-* Removed deprecated `Amount`, `Currency`, `Description`, `Images`, `Name` properties from `SessionLineItemOptions` (https://github.com/stripe/stripe-dotnet/pull/2604) <!-- .hark/changes/2022-11-16_unknown_removed-deprecated-amount.change.md -->
+* [#2604](https://github.com/stripe/stripe-dotnet/pull/2604) Removed `Charges` field on `PaymentIntent` and replace it with `LatestCharge`. <!-- .hark/changes/2022-11-16_unknown_removed-charges-field.change.md -->
+* [#2604](https://github.com/stripe/stripe-dotnet/pull/2604) Removed deprecated `Amount`, `Currency`, `Description`, `Images`, `Name` properties from `SessionLineItemOptions` <!-- .hark/changes/2022-11-16_unknown_removed-deprecated-amount.change.md -->
 
 ## <a id="40-16-0"></a>40.16.0 - 2022-11-08
 * [#2598](https://github.com/stripe/stripe-dotnet/pull/2598) Next major release changes <!-- .hark/changes/2022-11-04_pakrym_next-major-release.change.md -->
@@ -2068,10 +2065,14 @@ This release includes breaking changes resulting from:
 
 "⚠️" symbol highlights breaking changes.
 
-* Cleaning up the SDK to remove deprecated/unused APIs and rename classes/methods/properties to sync with product APIs. Read more detailed description at https://github.com/stripe/stripe-dotnet/wiki/Migration-guide-for-v40. <!-- .hark/changes/2022-08-02_unknown_cleaning-up-sdk.change.md -->
-* Moving to use the new API version "2022-08-01". To learn more about these changes to Stripe products, see https://docs.stripe.com/changelog/2022-08-01 <!-- .hark/changes/2022-08-02_unknown_moving-use-new.change.md -->
+* Cleaning up the SDK to remove deprecated/unused APIs and rename classes/methods/properties to sync with product APIs. <!-- .hark/changes/2022-08-02_unknown_cleaning-up-sdk.change.md -->
+
+  Read more detailed description at https://github.com/stripe/stripe-dotnet/wiki/Migration-guide-for-v40.
 * [#2547](https://github.com/stripe/stripe-dotnet/pull/2547) Next major release changes <!-- .hark/changes/2022-08-01_pakrym_next-major-release.change.md -->
 * [#2549](https://github.com/stripe/stripe-dotnet/pull/2549) API Updates <!-- .hark/changes/2022-08-02_pakrym_api-updates.change.md -->
+* Moving to use the new API version "2022-08-01". <!-- .hark/changes/2022-08-02_unknown_moving-use-new.change.md -->
+
+  To learn more about these changes to Stripe products, see https://docs.stripe.com/changelog/2022-08-01
 
 ### Added
 * Add `DataString`, `NativeUrl`, and `StatementDescriptor` properties to `SourceAlipay` entity. <!-- .hark/changes/2022-08-02_unknown_add-datastring-nativeurl.change.md -->
@@ -2385,7 +2386,7 @@ This release includes breaking changes resulting from:
   * Add support for `ProrationDetails` on `InvoiceLineItem`
 
 ## <a id="39-94-0"></a>39.94.0 - 2022-03-01
-* [#2430](https://github.com/stripe/stripe-dotnet/pull/2430) [#2431](https://github.com/stripe/stripe-dotnet/pull/2431) API Updates <!-- .hark/changes/2022-03-01_richardm_2431-api-updates.change.md -->
+* [#2430](https://github.com/stripe/stripe-dotnet/pull/2430) API Updates <!-- .hark/changes/2022-03-01_richardm_2431-api-updates.change.md -->
   * Add support for new resource `TestHelpers.TestClock`
   * Add support for `TestClock` on `CustomerCreateOptions`, `Customer`, `Invoice`, `InvoiceItem`, `QuoteCreateOptions`, `Quote`, `Subscription`, and `SubscriptionSchedule`
   * Add support for `PendingInvoiceItemsBehavior` on `InvoiceCreateOptions`
@@ -2838,7 +2839,7 @@ Major version release for API version 2020-08-27.
 Pull requests included in this release (⚠️ = breaking changes):
 
 * ⚠️ [#2102](https://github.com/stripe/stripe-dotnet/pull/2102) Update Newtonsoft.Json for netstandard2.0 target <!-- .hark/changes/2020-07-01_ob_update-newtonsoft-json.change.md -->
-* ⚠️ [#2099](https://github.com/stripe/stripe-dotnet/pull/2099) and [#2036](https://github.com/stripe/stripe-dotnet/pull/2036) Rename all arguments names for services methods to use `id` and `parentId` and be consistent <!-- .hark/changes/2020-07-01_remi_2036-rename-all.change.md -->
+* ⚠️ [#2099](https://github.com/stripe/stripe-dotnet/pull/2099) Rename all arguments names for services methods to use `id` and `parentId` and be consistent <!-- .hark/changes/2020-07-01_remi_2036-rename-all.change.md -->
 * [#2097](https://github.com/stripe/stripe-dotnet/pull/2097) Correct namespaces for Issuing and Checkout <!-- .hark/changes/2020-07-01_remi_correct-namespaces-issuing.change.md -->
 * [#2006](https://github.com/stripe/stripe-dotnet/pull/2006) Default the number of network retries to 2 <!-- .hark/changes/2020-07-01_remi_default-number-network.change.md -->
 * ⚠️ [#2101](https://github.com/stripe/stripe-dotnet/pull/2101) Drop support for .NET Framework 4.5 and require .NET Framework 4.6.1 at a minimum <!-- .hark/changes/2020-07-01_remi_drop-support-net.change.md -->
@@ -3444,7 +3445,6 @@ Pull requests included in this release (cf. [#1694](https://github.com/stripe/st
 * ⚠️ [#1806](https://github.com/stripe/stripe-dotnet/pull/1806) Fix `ExternalAccountUpdateOptions` <!-- .hark/changes/2019-10-08_ob_fix-externalacco.change.md -->
 * ⚠️ [#1805](https://github.com/stripe/stripe-dotnet/pull/1805) Rename `SourceThreeDSecureCreateOptions.CardId` to `SourceThreeDSecureCreateOptions.Card` <!-- .hark/changes/2019-10-08_ob_rename-sourcethreed-cardid.change.md -->
 * ⚠️ [#1807](https://github.com/stripe/stripe-dotnet/pull/1807) Rename `AccountOpener` to `Representative` and move to latest API version `2019-10-08` <!-- .hark/changes/2019-10-08_remi_rename-accountopene-representati.change.md -->
-* [#1694](https://github.com/stripe/stripe-dotnet/pull/1694) Major version release. Refer to our [migration guide for v30](https://github.com/stripe/stripe-dotnet/wiki/Migration-guide-for-v30) for a list of backwards incompatible changes to watch out for. <!-- .hark/changes/2019-10-09_ob_major-version-release.change.md -->
 
 ## <a id="29-6-0"></a>29.6.0 - 2019-10-03
 * [#1798](https://github.com/stripe/stripe-dotnet/pull/1798) Exclude auto-implemented properties from code coverage <!-- .hark/changes/2019-09-30_ob_exclude-auto-implemented.change.md -->
@@ -3474,7 +3474,9 @@ Pull requests included in this release (cf. [#1694](https://github.com/stripe/st
   * This is technically a breaking change, but we're releasing as a patch version as the non-nullable type made it impossible to deserialize `credit_note` objects in most cases.
 
 ## <a id="29-0-0"></a>29.0.0 - 2019-09-10
-* [#1780](https://github.com/stripe/stripe-dotnet/pull/1780) Bump API version to [`2019-09-09`](https://docs.stripe.com/changelog/2019-09-09) <!-- .hark/changes/2019-09-10_ob_bump-api-version.change.md -->
+* [#1780](https://github.com/stripe/stripe-dotnet/pull/1780) Bump API version to `2019-09-09` <!-- .hark/changes/2019-09-10_ob_bump-api-version.change.md -->
+
+  See [`2019-09-09`](https://docs.stripe.com/changelog/2019-09-09).
 
 ## <a id="28-11-0"></a>28.11.0 - 2019-09-09
 * [#1778](https://github.com/stripe/stripe-dotnet/pull/1778) Changes to `Account` and `Person` for identity verification <!-- .hark/changes/2019-09-09_ob_changes-account-person.change.md -->
@@ -3517,9 +3519,11 @@ Pull requests included in this release (cf. [#1694](https://github.com/stripe/st
 
 ## <a id="28-0-0"></a>28.0.0 - 2019-08-14
 * [#1746](https://github.com/stripe/stripe-dotnet/pull/1746) Fix argument names in `SetupIntentService` methods <!-- .hark/changes/2019-08-14_ob_fix-argument-names.change.md -->
-* [#1747](https://github.com/stripe/stripe-dotnet/pull/1747) Move to API version [`2019-08-14`](https://docs.stripe.com/changelog/2019-08-14) <!-- .hark/changes/2019-08-14_ob_move-api-version.change.md -->
-  * Rename `platform_payments` to `transfers` in `Account`
-  * Introduce `executive` as a relationship on `Person`
+* [#1747](https://github.com/stripe/stripe-dotnet/pull/1747) Move to API version `2019-08-14` <!-- .hark/changes/2019-08-14_ob_move-api-version.change.md -->
+  - Rename `platform_payments` to `transfers` in `Account`
+  - Introduce `executive` as a relationship on `Person`
+
+  See [`2019-08-14`](https://docs.stripe.com/changelog/2019-08-14).
 
 ## <a id="27-25-1"></a>27.25.1 - 2019-08-14
 * [#1745](https://github.com/stripe/stripe-dotnet/pull/1745) Fix duplicate expand values issue <!-- .hark/changes/2019-08-14_ob_fix-duplicate-expand.change.md -->
@@ -3786,10 +3790,12 @@ Pull requests included in this release (cf. [#1482](https://github.com/stripe/st
 * [#1557](https://github.com/stripe/stripe-dotnet/pull/1557) Add support for `person_token` on `Person` creation <!-- .hark/changes/2019-03-22_remi_add-support-persontoken.change.md -->
 
 ## <a id="25-0-0"></a>25.0.0 - 2019-03-19
-* [#1552](https://github.com/stripe/stripe-dotnet/pull/1552) Add support for API version [2019-03-14](https://docs.stripe.com/changelog/2019-03-14): <!-- .hark/changes/2019-03-19_remi_add-support-api.change.md -->
-  * The library is now pinned to API version `2019-03-14`.
-  * Subscriptions are now created with `status: "incomplete"` if the first payment fails.
-  * `PaymentIntentLastPaymentError` was removed in favour of `StripeError`.
+* [#1552](https://github.com/stripe/stripe-dotnet/pull/1552) Add support for API version 2019-03-14 <!-- .hark/changes/2019-03-19_remi_add-support-api.change.md -->
+  - The library is now pinned to API version `2019-03-14`.
+  - Subscriptions are now created with `status: "incomplete"` if the first payment fails.
+  - `PaymentIntentLastPaymentError` was removed in favour of `StripeError`.
+
+  See [2019-03-14](https://docs.stripe.com/changelog/2019-03-14).
 
 ## <a id="24-7-0"></a>24.7.0 - 2019-03-19
 
@@ -4082,13 +4088,15 @@ Pull requests included in this release (cf. [#1293](https://github.com/stripe/st
 ## <a id="19-0-0"></a>19.0.0 - 2018-08-27
 List of backwards incompatible changes:
 
-* [#1259](https://github.com/stripe/stripe-dotnet/pull/1259) Upgrade to API version [2018-08-23](https://docs.stripe.com/changelog/2018-08-23) <!-- .hark/changes/2018-08-27_ob_upgrade-api-version.change.md -->
 * `Amount` on `StripePlanTier` / `StripePlanTierOptions` is replaced with `UnitAmount` <!-- .hark/changes/2018-08-27_unknown_amount-stripeplanti-stripeplanti.change.md -->
 * `BusinessVatId` on `StripeCustomer` / `StripeCustomerCreateOptions` / `StripeCustomerUpdateOptions` is replaced with `TaxInfo` <!-- .hark/changes/2018-08-27_unknown_businessvati-stripecustom-stripecustom.change.md -->
 * `PercentOff` on `StripeCouponCreateOptions` is now a `decimal` (used to be an `int`) <!-- .hark/changes/2018-08-27_unknown_percentoff-stripecoupon-now.change.md -->
 * Request methods on `StripeSubscriptionService` no longer accept a `string customerId` argument. Instead, the customer ID should be provided in the appropriate options class (`StripeSubscriptionCreateOptions`, etc.) <!-- .hark/changes/2018-08-27_unknown_request-methods-stripesubscr.change.md -->
 * `StripeProduct` no longer has a `Skus` property <!-- .hark/changes/2018-08-27_unknown_stripeproduc-longer-skus.change.md -->
 * `StripeSubscriptionService.Cancel` & `CancelAsync` no longer accept a `bool cancelAtPeriodEnd` argument. If you want to delete a subscription at the end of the period, you can _update_ the subscription with `CancelAtPeriodEnd` <!-- .hark/changes/2018-08-27_unknown_stripesubscr-cancel-cancelasync.change.md -->
+* [#1259](https://github.com/stripe/stripe-dotnet/pull/1259) Upgrade to API version 2018-08-23 <!-- .hark/changes/2018-08-27_ob_upgrade-api-version.change.md -->
+
+  See [2018-08-23](https://docs.stripe.com/changelog/2018-08-23).
 
 ## <a id="18-0-0"></a>18.0.0 - 2018-08-23
 * [#1257](https://github.com/stripe/stripe-dotnet/pull/1257) Add support for passing options to `StripeInvoiceService.Pay` / `PayAsync` <!-- .hark/changes/2018-08-23_ob_add-support-passing.change.md -->
@@ -4119,7 +4127,6 @@ List of backwards incompatible changes:
 * [#1165](https://github.com/stripe/stripe-dotnet/pull/1165) Add support for expanding `Source` on `StripeBalanceTransaction` <!-- .hark/changes/2018-07-23_ob_add-support-expanding.change.md -->
 
 ## <a id="17-3-1"></a>17.3.1 - 2018-07-16
-* [#1232](https://github.com/stripe/stripe-dotnet/pull/1232) Fix some code style issues reported by [StyleCop.Analyzers](https://github.com/DotNetAnalyzers/StyleCopAnalyzers). This should have no functional impact on the library. <!-- .hark/changes/2018-07-16_ob_fix-some-code.change.md -->
 
 ## <a id="17-3-0"></a>17.3.0 - 2018-07-13
 * [#1234](https://github.com/stripe/stripe-dotnet/pull/1234) Add `Customer` to `StripeSourceCreateOptions` <!-- .hark/changes/2018-07-13_ob_add-customer-stripesource.change.md -->

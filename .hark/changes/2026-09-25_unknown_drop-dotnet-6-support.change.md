@@ -1,5 +1,6 @@
 ---
 title: ⚠️ Drop support for .NET 6
+pr_url: https://github.com/stripe/stripe-dotnet/pull/3463
 semver_level: major
 released_in_version: 53.0.0
 ---

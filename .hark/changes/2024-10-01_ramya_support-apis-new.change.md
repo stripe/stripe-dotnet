@@ -30,8 +30,8 @@ Refer to our [migration guide for v46](https://github.com/stripe/stripe-dotnet/w
 * Add support for `UsageThreshold` on `Billing.AlertCreateOptions` and `BillingAlert`
 * Add support for `CustomUnitAmount` on `ProductDefaultPriceDataOptions`
 * Add support for `AllowRedisplay` on `Terminal.ReaderProcessSetupIntentOptions` and `TerminalReaderProcessConfigOptions`
-* Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` under the [v2 namespace ](https://docs.corp.stripe.com/api-v2-overview)
-* Add method `ParseThinEvent()` on the `StripeClient` class to parse [thin events](https://docs.corp.stripe.com/event-destinations#events-overview).
+* Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` under the [v2 namespace ](https://docs.stripe.com/api-v2-overview)
+* Add method `ParseThinEvent()` on the `StripeClient` class to parse [thin events](https://docs.stripe.com/events/how-events-work#thin-events).
 * Add methods [RawRequestAsync()](https://github.com/stripe/stripe-dotnet/tree/master?tab=readme-ov-file#custom-requests) on the `StripeClient` class that takes a HTTP method type, url and relevant parameters to make requests to the Stripe API that are not yet supported in the SDK.
 
 #### StripeClient
