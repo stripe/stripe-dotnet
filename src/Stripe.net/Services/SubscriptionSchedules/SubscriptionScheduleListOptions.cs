@@ -10,7 +10,7 @@ namespace Stripe
     public class SubscriptionScheduleListOptions : ListOptions
     {
         /// <summary>
-        /// Only return subscription schedules that were created canceled the given date interval.
+        /// Only return subscription schedules that were canceled during the given date interval.
         /// </summary>
         [JsonProperty("canceled_at")]
         [JsonConverter(typeof(AnyOfConverter))]

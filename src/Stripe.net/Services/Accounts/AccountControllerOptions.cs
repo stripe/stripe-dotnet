@@ -24,8 +24,11 @@ namespace Stripe
         public AccountControllerLossesOptions Losses { get; set; }
 
         /// <summary>
-        /// A value indicating responsibility for collecting updated information when requirements
-        /// on the account are due or change. Defaults to <c>stripe</c>.
+        /// Who collects updated information when the account's requirements are due or change.
+        /// Defaults to <c>stripe</c>. Setting this to <c>application</c> can require you to
+        /// acknowledge responsibility for collecting requirements in your <a
+        /// href="https://dashboard.stripe.com/settings/connect/platform-profile">Platform
+        /// profile</a> before you create the account.
         /// One of: <c>application</c>, or <c>stripe</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

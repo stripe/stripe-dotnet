@@ -113,8 +113,8 @@ namespace Stripe
         public string Invoice { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -123,10 +123,11 @@ namespace Stripe
         /// <summary>
         /// Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can
         /// attach to an object. This can be useful for storing additional information about the
-        /// object in a structured format. Note that for line items with <c>type=subscription</c>,
-        /// <c>metadata</c> reflects the current metadata from the subscription associated with the
-        /// line item, unless the invoice line was directly updated with different metadata after
-        /// creation.
+        /// object in a structured format. Note that for line items whose <c>parent.type</c> is
+        /// <c>subscription_item_details</c> and that weren't generated from an invoice item
+        /// (<c>parent.subscription_item_details.invoice_item</c> is null), <c>metadata</c> reflects
+        /// the current metadata from the subscription associated with the line item, unless the
+        /// invoice line was directly updated with different metadata after creation.
         /// </summary>
         [JsonProperty("metadata")]
         [STJS.JsonPropertyName("metadata")]

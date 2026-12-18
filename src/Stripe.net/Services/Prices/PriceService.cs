@@ -67,7 +67,7 @@ namespace Stripe
 
         /// <summary>
         /// <p>Returns a list of your active prices, excluding <a
-        /// href="https://stripe.com/docs/products-prices/pricing-models#inline-pricing">inline
+        /// href="https://stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing">inline
         /// prices</a>. For the list of inactive prices, set <c>active</c> to false.</p>.
         /// </summary>
         public virtual StripeList<Price> List(PriceListOptions options = null, RequestOptions requestOptions = null)
@@ -77,7 +77,7 @@ namespace Stripe
 
         /// <summary>
         /// <p>Returns a list of your active prices, excluding <a
-        /// href="https://stripe.com/docs/products-prices/pricing-models#inline-pricing">inline
+        /// href="https://stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing">inline
         /// prices</a>. For the list of inactive prices, set <c>active</c> to false.</p>.
         /// </summary>
         public virtual Task<StripeList<Price>> ListAsync(PriceListOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
@@ -87,7 +87,7 @@ namespace Stripe
 
         /// <summary>
         /// <p>Returns a list of your active prices, excluding <a
-        /// href="https://stripe.com/docs/products-prices/pricing-models#inline-pricing">inline
+        /// href="https://stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing">inline
         /// prices</a>. For the list of inactive prices, set <c>active</c> to false.</p>.
         /// </summary>
         public virtual IEnumerable<Price> ListAutoPaging(PriceListOptions options = null, RequestOptions requestOptions = null)
@@ -97,7 +97,7 @@ namespace Stripe
 
         /// <summary>
         /// <p>Returns a list of your active prices, excluding <a
-        /// href="https://stripe.com/docs/products-prices/pricing-models#inline-pricing">inline
+        /// href="https://stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing">inline
         /// prices</a>. For the list of inactive prices, set <c>active</c> to false.</p>.
         /// </summary>
         public virtual IAsyncEnumerable<Price> ListAutoPagingAsync(PriceListOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)

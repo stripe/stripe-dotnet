@@ -16,7 +16,7 @@ namespace Stripe.Treasury
         public string Id { get; set; }
 
         /// <summary>
-        /// The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over
+        /// The rails used to move the funds. A FinancialAccount can only move funds over
         /// <c>stripe</c>.
         /// </summary>
         [JsonProperty("network")]

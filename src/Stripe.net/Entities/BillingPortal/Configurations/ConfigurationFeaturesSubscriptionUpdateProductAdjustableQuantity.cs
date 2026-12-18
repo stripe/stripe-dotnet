@@ -9,7 +9,8 @@ namespace Stripe.BillingPortal
     public class ConfigurationFeaturesSubscriptionUpdateProductAdjustableQuantity : StripeEntity<ConfigurationFeaturesSubscriptionUpdateProductAdjustableQuantity>
     {
         /// <summary>
-        /// If true, the quantity can be adjusted to any non-negative integer.
+        /// If true, the quantity can be adjusted to any integer between <c>minimum</c> and
+        /// <c>maximum</c>.
         /// </summary>
         [JsonProperty("enabled")]
         [STJS.JsonPropertyName("enabled")]

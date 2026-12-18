@@ -57,6 +57,20 @@ namespace Stripe.Terminal
         public bool? Deleted { get; set; }
 
         /// <summary>
+        /// A hash with key as device_type, value as ID of a device deploy group.
+        /// </summary>
+        [JsonProperty("device_deploy_group_details")]
+        [STJS.JsonPropertyName("device_deploy_group_details")]
+        public Dictionary<string, object> DeviceDeployGroupDetails { get; set; }
+
+        /// <summary>
+        /// An array of device deploy groups.
+        /// </summary>
+        [JsonProperty("device_deploy_groups")]
+        [STJS.JsonPropertyName("device_deploy_groups")]
+        public List<string> DeviceDeployGroups { get; set; }
+
+        /// <summary>
         /// The display name of the location.
         /// </summary>
         [JsonProperty("display_name")]
@@ -78,8 +92,8 @@ namespace Stripe.Terminal
         public string DisplayNameKanji { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]

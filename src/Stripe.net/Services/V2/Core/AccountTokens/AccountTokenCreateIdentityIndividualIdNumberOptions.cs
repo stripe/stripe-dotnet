@@ -22,9 +22,10 @@ namespace Stripe.V2.Core
         /// <c>lu_nif</c>, <c>lv_pk</c>, <c>mx_rfc</c>, <c>my_nric</c>, <c>mz_nuit</c>,
         /// <c>ng_nin</c>, <c>nl_bsn</c>, <c>no_nin</c>, <c>nz_ird</c>, <c>pe_dni</c>,
         /// <c>pk_cnic</c>, <c>pk_snic</c>, <c>pl_pesel</c>, <c>pt_nif</c>, <c>ro_cnp</c>,
-        /// <c>sa_tin</c>, <c>se_pin</c>, <c>sg_fin</c>, <c>sg_nric</c>, <c>sk_dic</c>,
-        /// <c>th_lc</c>, <c>th_pin</c>, <c>tr_tin</c>, <c>us_itin</c>, <c>us_itin_last_4</c>,
-        /// <c>us_ssn</c>, <c>us_ssn_last_4</c>, <c>uy_dni</c>, or <c>za_id</c>.
+        /// <c>rs_jmbg</c>, <c>sa_tin</c>, <c>se_pin</c>, <c>sg_fin</c>, <c>sg_nric</c>,
+        /// <c>sk_dic</c>, <c>th_lc</c>, <c>th_pin</c>, <c>tr_tin</c>, <c>us_itin</c>,
+        /// <c>us_itin_last_4</c>, <c>us_ssn</c>, <c>us_ssn_last_4</c>, <c>uy_dni</c>, or
+        /// <c>za_id</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

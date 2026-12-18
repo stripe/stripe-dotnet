@@ -25,7 +25,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Capture a test-mode authorization.</p>.
+        /// <p>Capture an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Authorization Capture(string id, AuthorizationCaptureOptions options = null, RequestOptions requestOptions = null)
         {
@@ -33,7 +33,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Capture a test-mode authorization.</p>.
+        /// <p>Capture an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Authorization> CaptureAsync(string id, AuthorizationCaptureOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -41,7 +41,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Create a test-mode authorization.</p>.
+        /// <p>Create an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Authorization Create(AuthorizationCreateOptions options, RequestOptions requestOptions = null)
         {
@@ -49,7 +49,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Create a test-mode authorization.</p>.
+        /// <p>Create an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Authorization> CreateAsync(AuthorizationCreateOptions options, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -57,7 +57,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Expire a test-mode Authorization.</p>.
+        /// <p>Expire an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Authorization Expire(string id, AuthorizationExpireOptions options = null, RequestOptions requestOptions = null)
         {
@@ -65,7 +65,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Expire a test-mode Authorization.</p>.
+        /// <p>Expire an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Authorization> ExpireAsync(string id, AuthorizationExpireOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -91,7 +91,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Increment a test-mode Authorization.</p>.
+        /// <p>Increment an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Authorization Increment(string id, AuthorizationIncrementOptions options = null, RequestOptions requestOptions = null)
         {
@@ -99,7 +99,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Increment a test-mode Authorization.</p>.
+        /// <p>Increment an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Authorization> IncrementAsync(string id, AuthorizationIncrementOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -107,8 +107,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Respond to a fraud challenge on a testmode Issuing authorization, simulating either a
-        /// confirmation of fraud or a correction of legitimacy.</p>.
+        /// <p>Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating
+        /// either a confirmation of fraud or a correction of legitimacy.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Authorization Respond(string id, AuthorizationRespondOptions options = null, RequestOptions requestOptions = null)
         {
@@ -116,8 +116,8 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Respond to a fraud challenge on a testmode Issuing authorization, simulating either a
-        /// confirmation of fraud or a correction of legitimacy.</p>.
+        /// <p>Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating
+        /// either a confirmation of fraud or a correction of legitimacy.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Authorization> RespondAsync(string id, AuthorizationRespondOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {
@@ -125,7 +125,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Reverse a test-mode Authorization.</p>.
+        /// <p>Reverse an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Stripe.Issuing.Authorization Reverse(string id, AuthorizationReverseOptions options = null, RequestOptions requestOptions = null)
         {
@@ -133,7 +133,7 @@ namespace Stripe.TestHelpers.Issuing
         }
 
         /// <summary>
-        /// <p>Reverse a test-mode Authorization.</p>.
+        /// <p>Reverse an Authorization in a sandbox.</p>.
         /// </summary>
         public virtual Task<Stripe.Issuing.Authorization> ReverseAsync(string id, AuthorizationReverseOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

@@ -49,7 +49,8 @@ namespace Stripe
         /// <c>2025-12-15.clover</c>, <c>2026-01-28.clover</c>, <c>2026-02-25.clover</c>,
         /// <c>2026-03-25.dahlia</c>, <c>2026-04-22.dahlia</c>, <c>2026-05-27.dahlia</c>,
         /// <c>2026-06-24.dahlia</c>, <c>2026-07-29.dahlia</c>, <c>2026-08-26.dahlia</c>,
-        /// <c>2026-09-30.endive</c>, <c>2026-10-28.endive</c>, or <c>2026-11-18.endive</c>.
+        /// <c>2026-09-30.endive</c>, <c>2026-10-28.endive</c>, <c>2026-11-18.endive</c>, or
+        /// <c>2026-12-16.endive</c>.
         /// </summary>
         [JsonProperty("api_version")]
         [STJS.JsonPropertyName("api_version")]
@@ -193,8 +194,12 @@ namespace Stripe
         /// <c>subscription_schedule.completed</c>, <c>subscription_schedule.created</c>,
         /// <c>subscription_schedule.expiring</c>, <c>subscription_schedule.released</c>,
         /// <c>subscription_schedule.updated</c>, <c>tax.settings.updated</c>,
-        /// <c>tax_rate.created</c>, <c>tax_rate.updated</c>, <c>terminal.reader.action_failed</c>,
-        /// <c>terminal.reader.action_succeeded</c>, <c>terminal.reader.action_updated</c>,
+        /// <c>tax_rate.created</c>, <c>tax_rate.updated</c>,
+        /// <c>terminal.device_asset_version.app_review_approved</c>,
+        /// <c>terminal.device_asset_version.app_review_rejected</c>,
+        /// <c>terminal.reader.action_failed</c>, <c>terminal.reader.action_succeeded</c>,
+        /// <c>terminal.reader.action_updated</c>, <c>terminal.reader.deployment_deferred</c>,
+        /// <c>terminal.reader.deployment_failed</c>, <c>terminal.reader.deployment_succeeded</c>,
         /// <c>test_helpers.test_clock.advancing</c>, <c>test_helpers.test_clock.created</c>,
         /// <c>test_helpers.test_clock.deleted</c>, <c>test_helpers.test_clock.internal_failure</c>,
         /// <c>test_helpers.test_clock.ready</c>, <c>three_d_secure.authentication.canceled</c>,

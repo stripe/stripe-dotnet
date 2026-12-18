@@ -9,6 +9,10 @@ namespace Stripe
     {
         private Terminal.ConfigurationService configurations;
         private Terminal.ConnectionTokenService connectionTokens;
+        private Terminal.DeployPlanService deployPlans;
+        private Terminal.DeviceAssetService deviceAssets;
+        private Terminal.DeviceAssetVersionService deviceAssetVersions;
+        private Terminal.DeviceDeployGroupService deviceDeployGroups;
         private Terminal.LocationService locations;
         private Terminal.OnboardingLinkService onboardingLinks;
         private Terminal.ReaderService readers;
@@ -27,6 +31,18 @@ namespace Stripe
             this.Requestor);
 
         public virtual Terminal.ConnectionTokenService ConnectionTokens => this.connectionTokens ??= new Terminal.ConnectionTokenService(
+            this.Requestor);
+
+        public virtual Terminal.DeployPlanService DeployPlans => this.deployPlans ??= new Terminal.DeployPlanService(
+            this.Requestor);
+
+        public virtual Terminal.DeviceAssetService DeviceAssets => this.deviceAssets ??= new Terminal.DeviceAssetService(
+            this.Requestor);
+
+        public virtual Terminal.DeviceAssetVersionService DeviceAssetVersions => this.deviceAssetVersions ??= new Terminal.DeviceAssetVersionService(
+            this.Requestor);
+
+        public virtual Terminal.DeviceDeployGroupService DeviceDeployGroups => this.deviceDeployGroups ??= new Terminal.DeviceDeployGroupService(
             this.Requestor);
 
         public virtual Terminal.LocationService Locations => this.locations ??= new Terminal.LocationService(

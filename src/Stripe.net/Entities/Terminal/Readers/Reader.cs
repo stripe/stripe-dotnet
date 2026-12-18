@@ -47,6 +47,48 @@ namespace Stripe.Terminal
         public bool? Deleted { get; set; }
 
         /// <summary>
+        /// Details about the last deployment for this Reader.
+        /// </summary>
+        [JsonProperty("deployment_details")]
+        [STJS.JsonPropertyName("deployment_details")]
+        public ReaderDeploymentDetails DeploymentDetails { get; set; }
+
+        #region Expandable DeviceDeployGroup
+
+        /// <summary>
+        /// (ID of the DeviceDeployGroup)
+        /// The DeviceDeployGroup which this reader belongs to.
+        /// </summary>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
+        public string DeviceDeployGroupId
+        {
+            get => this.InternalDeviceDeployGroup?.Id;
+            set => this.InternalDeviceDeployGroup = SetExpandableFieldId(value, this.InternalDeviceDeployGroup);
+        }
+
+        /// <summary>
+        /// (Expanded)
+        /// The DeviceDeployGroup which this reader belongs to.
+        ///
+        /// For more information, see the <a href="https://stripe.com/docs/expand">expand documentation</a>.
+        /// </summary>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
+        public DeviceDeployGroup DeviceDeployGroup
+        {
+            get => this.InternalDeviceDeployGroup?.ExpandedObject;
+            set => this.InternalDeviceDeployGroup = SetExpandableFieldObject(value, this.InternalDeviceDeployGroup);
+        }
+
+        [JsonProperty("device_deploy_group")]
+        [JsonConverter(typeof(ExpandableFieldConverter<DeviceDeployGroup>))]
+        [STJS.JsonPropertyName("device_deploy_group")]
+        [STJS.JsonConverter(typeof(STJExpandableFieldConverter<DeviceDeployGroup>))]
+        internal ExpandableField<DeviceDeployGroup> InternalDeviceDeployGroup { get; set; }
+        #endregion
+
+        /// <summary>
         /// The current software version of the reader.
         /// </summary>
         [JsonProperty("device_sw_version")]
@@ -86,6 +128,16 @@ namespace Stripe.Terminal
         public string Label { get; set; }
 
         /// <summary>
+        /// The last time this reader reported to Stripe backend. Measured in seconds since the Unix
+        /// epoch.
+        /// </summary>
+        [JsonProperty("last_reported_at")]
+        [JsonConverter(typeof(UnixDateTimeConverter))]
+        [STJS.JsonPropertyName("last_reported_at")]
+        [STJS.JsonConverter(typeof(STJUnixDateTimeConverter))]
+        public DateTime? LastReportedAt { get; set; }
+
+        /// <summary>
         /// The last time this reader reported to Stripe backend. Timestamp is measured in
         /// milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use
         /// seconds, this field uses milliseconds.
@@ -97,8 +149,8 @@ namespace Stripe.Terminal
         public DateTime? LastSeenAt { get; set; }
 
         /// <summary>
-        /// If the object exists in live mode, the value is <c>true</c>. If the object exists in
-        /// test mode, the value is <c>false</c>.
+        /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
+        /// <c>false</c>, including for objects in a sandbox.
         /// </summary>
         [JsonProperty("livemode")]
         [STJS.JsonPropertyName("livemode")]
@@ -154,6 +206,13 @@ namespace Stripe.Terminal
         [JsonProperty("serial_number")]
         [STJS.JsonPropertyName("serial_number")]
         public string SerialNumber { get; set; }
+
+        /// <summary>
+        /// A description of software versions on this reader.
+        /// </summary>
+        [JsonProperty("software")]
+        [STJS.JsonPropertyName("software")]
+        public ReaderSoftware Software { get; set; }
 
         /// <summary>
         /// The networking status of the reader. This value is <c>null</c> for mobile readers. We do
