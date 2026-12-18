@@ -1,5 +1,5 @@
 ---
-title: ", [#3190](https://github.com/stripe/stripe-dotnet/pull/3190), [#3205](https://github.com/stripe/stripe-dotnet/pull/3205) Update generated code based on incoming API changes in the `2025-09-30.clover` API version."
+title: "Update generated code based on incoming API changes in the `2025-09-30.clover` API version."
 pr_url: https://github.com/stripe/stripe-dotnet/pull/3175
 semver_level: major
 is_stripe_api_change: true
