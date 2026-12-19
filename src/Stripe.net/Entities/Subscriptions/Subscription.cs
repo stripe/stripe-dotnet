@@ -436,6 +436,9 @@ namespace Stripe
         /// (ID of the Invoice)
         /// The most recent invoice this subscription has generated over its lifecycle (for example,
         /// when it cycles or is updated).
+        ///
+        /// If the latest invoice is revised using invoice revisions, then the revised invoice will
+        /// be attached as the latest invoice when it is finalized.
         /// </summary>
         [JsonIgnore]
         [STJS.JsonIgnore]
@@ -449,6 +452,9 @@ namespace Stripe
         /// (Expanded)
         /// The most recent invoice this subscription has generated over its lifecycle (for example,
         /// when it cycles or is updated).
+        ///
+        /// If the latest invoice is revised using invoice revisions, then the revised invoice will
+        /// be attached as the latest invoice when it is finalized.
         ///
         /// For more information, see the <a href="https://stripe.com/docs/expand">expand documentation</a>.
         /// </summary>

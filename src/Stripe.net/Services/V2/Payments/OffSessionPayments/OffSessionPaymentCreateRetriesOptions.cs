@@ -9,7 +9,11 @@ namespace Stripe.V2.Payments
     public class OffSessionPaymentCreateRetriesOptions : INestedOptions
     {
         /// <summary>
-        /// Whether Stripe should retry failed payment attempts.
+        /// Whether Stripe retries this payment if an attempt fails. If <c>true</c>, Stripe follows
+        /// the retry settings <a
+        /// href="https://dashboard.stripe.com/settings/payment-retries">configured in your
+        /// Dashboard</a>. If <c>false</c>, Stripe makes a single attempt and the payment fails if
+        /// that attempt is unsuccessful.
         /// </summary>
         [JsonProperty("enabled")]
         [STJS.JsonPropertyName("enabled")]

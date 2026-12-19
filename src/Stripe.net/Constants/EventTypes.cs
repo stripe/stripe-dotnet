@@ -1118,6 +1118,23 @@ namespace Stripe
         public const string PriceUpdated = "price.updated";
 
         /// <summary>
+        /// Occurs when the pricing groups API creates a group and assigns its profile config.
+        /// </summary>
+        public const string PricingGroupCreated = "pricing_group.created";
+
+        /// <summary>
+        /// Occurs when the pricing groups API deletes a group. Contains the group as it appeared
+        /// before deletion. No membership or pricing config events are sent for its members.
+        /// </summary>
+        public const string PricingGroupDeleted = "pricing_group.deleted";
+
+        /// <summary>
+        /// Occurs when the pricing groups API changes a group's display name or assigned profile
+        /// config. A combined update emits one event for the group.
+        /// </summary>
+        public const string PricingGroupUpdated = "pricing_group.updated";
+
+        /// <summary>
         /// Occurs whenever a redaction job is canceled.
         /// </summary>
         public const string PrivacyRedactionJobCanceled = "privacy.redaction_job.canceled";
