@@ -9,6 +9,8 @@ namespace Stripe
     using Newtonsoft.Json;
     using Stripe.V2.Core;
 
+    using STJS = System.Text.Json.Serialization;
+
     /// <summary>
     /// A Stripe client, used to issue requests to Stripe's API and deserialize responses.
     /// </summary>
@@ -100,6 +102,8 @@ namespace Stripe
 
         /// <summary>Gets the API key used by the client to send requests.</summary>
         /// <value>The API key used by the client to send requests.</value>
+        [JsonIgnore]
+        [STJS.JsonIgnore]
         public string ApiKey => this.Requestor?.ApiKey;
 
         /// <summary>Gets the client ID used by the client in OAuth requests.</summary>
