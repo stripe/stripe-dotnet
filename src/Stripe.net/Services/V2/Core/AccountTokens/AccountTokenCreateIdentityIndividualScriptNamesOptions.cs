@@ -9,6 +9,14 @@ namespace Stripe.V2.Core
     public class AccountTokenCreateIdentityIndividualScriptNamesOptions : INestedOptions
     {
         /// <summary>
+        /// Persons name in Chinese script. The surname and given name combined can't exceed 32
+        /// characters.
+        /// </summary>
+        [JsonProperty("chinese")]
+        [STJS.JsonPropertyName("chinese")]
+        public AccountTokenCreateIdentityIndividualScriptNamesChineseOptions Chinese { get; set; }
+
+        /// <summary>
         /// Persons name in kana script.
         /// </summary>
         [JsonProperty("kana")]

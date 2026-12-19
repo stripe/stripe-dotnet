@@ -433,6 +433,9 @@ namespace Stripe
                     Events.V1ApplicationFeeRefundUpdatedEvent)
                 },
                 { "v1.application_fee.refunded", typeof(Events.V1ApplicationFeeRefundedEvent) },
+                { "v1.apps.install.created", typeof(Events.V1AppsInstallCreatedEvent) },
+                { "v1.apps.install.deleted", typeof(Events.V1AppsInstallDeletedEvent) },
+                { "v1.apps.install.updated", typeof(Events.V1AppsInstallUpdatedEvent) },
                 { "v1.balance.available", typeof(Events.V1BalanceAvailableEvent) },
                 { "v1.balance_settings.updated", typeof(Events.V1BalanceSettingsUpdatedEvent) },
                 { "v1.billing.alert.triggered", typeof(Events.V1BillingAlertTriggeredEvent) },
@@ -993,10 +996,6 @@ namespace Stripe
                     Events.V1IssuingAuthorizationExpiredEvent)
                 },
                 {
-                    "v1.issuing_authorization.request", typeof(
-                    Events.V1IssuingAuthorizationRequestEvent)
-                },
-                {
                     "v1.issuing_authorization.reversed", typeof(
                     Events.V1IssuingAuthorizationReversedEvent)
                 },
@@ -1491,6 +1490,14 @@ namespace Stripe
                     Events.V2BillingContractCanceledEvent)
                 },
                 {
+                    "v2.billing.contract.cancellation_scheduled", typeof(
+                    Events.V2BillingContractCancellationScheduledEvent)
+                },
+                {
+                    "v2.billing.contract.cancellation_unscheduled", typeof(
+                    Events.V2BillingContractCancellationUnscheduledEvent)
+                },
+                {
                     "v2.billing.contract.collection_blocked", typeof(
                     Events.V2BillingContractCollectionBlockedEvent)
                 },
@@ -1540,6 +1547,18 @@ namespace Stripe
                 {
                     "v2.billing.contract_term.scheduled_fee_service_period_started", typeof(
                     Events.V2BillingContractTermScheduledFeeServicePeriodStartedEvent)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_ended", typeof(
+                    Events.V2BillingContractTermTimeCommitmentEndedEvent)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_renewed", typeof(
+                    Events.V2BillingContractTermTimeCommitmentRenewedEvent)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_started", typeof(
+                    Events.V2BillingContractTermTimeCommitmentStartedEvent)
                 },
                 {
                     "v2.billing.contract_term.updated", typeof(
@@ -2087,6 +2106,18 @@ namespace Stripe
                 {
                     "v1.application_fee.refunded", typeof(
                     Events.V1ApplicationFeeRefundedEventNotification)
+                },
+                {
+                    "v1.apps.install.created", typeof(
+                    Events.V1AppsInstallCreatedEventNotification)
+                },
+                {
+                    "v1.apps.install.deleted", typeof(
+                    Events.V1AppsInstallDeletedEventNotification)
+                },
+                {
+                    "v1.apps.install.updated", typeof(
+                    Events.V1AppsInstallUpdatedEventNotification)
                 },
                 { "v1.balance.available", typeof(Events.V1BalanceAvailableEventNotification) },
                 {
@@ -2768,10 +2799,6 @@ namespace Stripe
                     Events.V1IssuingAuthorizationExpiredEventNotification)
                 },
                 {
-                    "v1.issuing_authorization.request", typeof(
-                    Events.V1IssuingAuthorizationRequestEventNotification)
-                },
-                {
                     "v1.issuing_authorization.reversed", typeof(
                     Events.V1IssuingAuthorizationReversedEventNotification)
                 },
@@ -3410,6 +3437,14 @@ namespace Stripe
                     Events.V2BillingContractCanceledEventNotification)
                 },
                 {
+                    "v2.billing.contract.cancellation_scheduled", typeof(
+                    Events.V2BillingContractCancellationScheduledEventNotification)
+                },
+                {
+                    "v2.billing.contract.cancellation_unscheduled", typeof(
+                    Events.V2BillingContractCancellationUnscheduledEventNotification)
+                },
+                {
                     "v2.billing.contract.collection_blocked", typeof(
                     Events.V2BillingContractCollectionBlockedEventNotification)
                 },
@@ -3468,6 +3503,18 @@ namespace Stripe
                 {
                     "v2.billing.contract_term.scheduled_fee_service_period_started", typeof(
                     Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_ended", typeof(
+                    Events.V2BillingContractTermTimeCommitmentEndedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_renewed", typeof(
+                    Events.V2BillingContractTermTimeCommitmentRenewedEventNotification)
+                },
+                {
+                    "v2.billing.contract_term.time_commitment_started", typeof(
+                    Events.V2BillingContractTermTimeCommitmentStartedEventNotification)
                 },
                 {
                     "v2.billing.contract_term.updated", typeof(

@@ -9,8 +9,9 @@ namespace Stripe.V2.Core
     public class AccountTokenCreateIdentityAttestationsTermsOfServiceOptions : INestedOptions
     {
         /// <summary>
-        /// Details on the Account's acceptance of the [Stripe Services Agreement]; IP, date, and
-        /// User Agent are expanded by Stripe.
+        /// Details on the Account's acceptance of the <a
+        /// href="https://stripe.com/connect/updating-service-agreements#tos-acceptance">Stripe
+        /// Services Agreement</a>; IP, date, and User Agent are expanded by Stripe.
         /// </summary>
         [JsonProperty("account")]
         [STJS.JsonPropertyName("account")]
