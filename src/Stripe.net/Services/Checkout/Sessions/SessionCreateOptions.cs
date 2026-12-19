@@ -266,6 +266,13 @@ namespace Stripe.Checkout
 
         /// <summary>
         /// Generate a post-purchase Invoice for one-time payments.
+        ///
+        /// You can't use <c>invoice_creation</c> with manual capture. If you set
+        /// <c>payment_intent_data.capture_method</c> to <c>manual</c>, omit
+        /// <c>invoice_creation</c>. For supported payment methods, <a
+        /// href="https://docs.stripe.com/api/payment_intents/capture">capture the Session's
+        /// PaymentIntent</a> when its status is <c>requires_capture</c> and before the
+        /// authorization expires.
         /// </summary>
         [JsonProperty("invoice_creation")]
         [STJS.JsonPropertyName("invoice_creation")]

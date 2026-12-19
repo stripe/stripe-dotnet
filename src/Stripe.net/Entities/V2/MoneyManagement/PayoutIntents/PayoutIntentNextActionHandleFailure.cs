@@ -20,6 +20,7 @@ namespace Stripe.V2.MoneyManagement
         /// Open Enum. The reason for the failure.
         /// One of: <c>account_not_configured_as_recipient</c>,
         /// <c>fx_rate_drift_exceeded_after_review</c>, <c>insufficient_funds</c>,
+        /// <c>network_not_supported_for_payout_method</c>,
         /// <c>payout_method_account_type_incorrect</c>, <c>payout_method_amount_limit_exceeded</c>,
         /// <c>payout_method_canceled_by_customer</c>, <c>payout_method_closed</c>,
         /// <c>payout_method_currency_unsupported</c>, <c>payout_method_declined</c>,
