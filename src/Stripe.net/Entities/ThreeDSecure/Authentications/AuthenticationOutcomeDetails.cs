@@ -79,7 +79,8 @@ namespace Stripe.ThreeDSecure
         /// challenge is requested for this Authentication. This indicator should match the
         /// flow_preference you specified but may be overridden (for compliance reasons or protocol
         /// version supportability for example).
-        /// One of: <c>01</c>, <c>02</c>, <c>03</c>, <c>04</c>, <c>05</c>, or <c>06</c>.
+        /// One of: <c>01</c>, <c>02</c>, <c>03</c>, <c>04</c>, <c>05</c>, <c>06</c>, <c>07</c>,
+        /// <c>08</c>, <c>09</c>, <c>10</c>, <c>11</c>, or <c>13</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

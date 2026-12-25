@@ -43,6 +43,9 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeCreatedEventNotification>> v1ApplicationFeeCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeRefundUpdatedEventNotification>> v1ApplicationFeeRefundUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeRefundedEventNotification>> v1ApplicationFeeRefunded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallCreatedEventNotification>> v1AppsInstallCreated;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallDeletedEventNotification>> v1AppsInstallDeleted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallUpdatedEventNotification>> v1AppsInstallUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BalanceAvailableEventNotification>> v1BalanceAvailable;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BalanceSettingsUpdatedEventNotification>> v1BalanceSettingsUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1BillingAlertTriggeredEventNotification>> v1BillingAlertTriggered;
@@ -236,7 +239,6 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationClosedEventNotification>> v1IssuingAuthorizationClosed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationCreatedEventNotification>> v1IssuingAuthorizationCreated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationExpiredEventNotification>> v1IssuingAuthorizationExpired;
-        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationRequestEventNotification>> v1IssuingAuthorizationRequest;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationReversedEventNotification>> v1IssuingAuthorizationReversed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationUpdatedEventNotification>> v1IssuingAuthorizationUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingCardActivatedEventNotification>> v1IssuingCardActivated;
@@ -437,6 +439,8 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1TreasuryReceivedDebitSucceededEventNotification>> v1TreasuryReceivedDebitSucceeded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractActivatedEventNotification>> v2BillingContractActivated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCanceledEventNotification>> v2BillingContractCanceled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationScheduledEventNotification>> v2BillingContractCancellationScheduled;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification>> v2BillingContractCancellationUnscheduled;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionBlockedEventNotification>> v2BillingContractCollectionBlocked;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionCurrentEventNotification>> v2BillingContractCollectionCurrent;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionPastDueEventNotification>> v2BillingContractCollectionPastDue;
@@ -452,6 +456,9 @@ namespace Stripe
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermRecurringPriceStartedEventNotification>> v2BillingContractTermRecurringPriceStarted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification>> v2BillingContractTermScheduledFeeServicePeriodEnded;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification>> v2BillingContractTermScheduledFeeServicePeriodStarted;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification>> v2BillingContractTermTimeCommitmentEnded;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification>> v2BillingContractTermTimeCommitmentRenewed;
+        private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification>> v2BillingContractTermTimeCommitmentStarted;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermUpdatedEventNotification>> v2BillingContractTermUpdated;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CommerceProductCatalogImportsFailedEventNotification>> v2CommerceProductCatalogImportsFailed;
         private EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2CommerceProductCatalogImportsProcessingEventNotification>> v2CommerceProductCatalogImportsProcessing;
@@ -726,6 +733,24 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeRefundedEventNotification>> V1ApplicationFeeRefunded
         {
             add { this.AddEventHandler(ref this.v1ApplicationFeeRefunded, value, "v1.application_fee.refunded"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallCreatedEventNotification>> V1AppsInstallCreated
+        {
+            add { this.AddEventHandler(ref this.v1AppsInstallCreated, value, "v1.apps.install.created"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallDeletedEventNotification>> V1AppsInstallDeleted
+        {
+            add { this.AddEventHandler(ref this.v1AppsInstallDeleted, value, "v1.apps.install.deleted"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallUpdatedEventNotification>> V1AppsInstallUpdated
+        {
+            add { this.AddEventHandler(ref this.v1AppsInstallUpdated, value, "v1.apps.install.updated"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -1884,12 +1909,6 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationExpiredEventNotification>> V1IssuingAuthorizationExpired
         {
             add { this.AddEventHandler(ref this.v1IssuingAuthorizationExpired, value, "v1.issuing_authorization.expired"); }
-            remove { this.RemoveEventHandler(); }
-        }
-
-        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationRequestEventNotification>> V1IssuingAuthorizationRequest
-        {
-            add { this.AddEventHandler(ref this.v1IssuingAuthorizationRequest, value, "v1.issuing_authorization.request"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -3093,6 +3112,18 @@ namespace Stripe
             remove { this.RemoveEventHandler(); }
         }
 
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationScheduledEventNotification>> V2BillingContractCancellationScheduled
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCancellationScheduled, value, "v2.billing.contract.cancellation_scheduled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification>> V2BillingContractCancellationUnscheduled
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractCancellationUnscheduled, value, "v2.billing.contract.cancellation_unscheduled"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionBlockedEventNotification>> V2BillingContractCollectionBlocked
         {
             add { this.AddEventHandler(ref this.v2BillingContractCollectionBlocked, value, "v2.billing.contract.collection_blocked"); }
@@ -3180,6 +3211,24 @@ namespace Stripe
         public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification>> V2BillingContractTermScheduledFeeServicePeriodStarted
         {
             add { this.AddEventHandler(ref this.v2BillingContractTermScheduledFeeServicePeriodStarted, value, "v2.billing.contract_term.scheduled_fee_service_period_started"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification>> V2BillingContractTermTimeCommitmentEnded
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermTimeCommitmentEnded, value, "v2.billing.contract_term.time_commitment_ended"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification>> V2BillingContractTermTimeCommitmentRenewed
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermTimeCommitmentRenewed, value, "v2.billing.contract_term.time_commitment_renewed"); }
+            remove { this.RemoveEventHandler(); }
+        }
+
+        public event EventHandler<StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification>> V2BillingContractTermTimeCommitmentStarted
+        {
+            add { this.AddEventHandler(ref this.v2BillingContractTermTimeCommitmentStarted, value, "v2.billing.contract_term.time_commitment_started"); }
             remove { this.RemoveEventHandler(); }
         }
 
@@ -4197,6 +4246,18 @@ namespace Stripe
                 {
                     this.v1ApplicationFeeRefunded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1ApplicationFeeRefundedEventNotification>((Stripe.Events.V1ApplicationFeeRefundedEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V1AppsInstallCreatedEventNotification)
+                {
+                    this.v1AppsInstallCreated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallCreatedEventNotification>((Stripe.Events.V1AppsInstallCreatedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AppsInstallDeletedEventNotification)
+                {
+                    this.v1AppsInstallDeleted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallDeletedEventNotification>((Stripe.Events.V1AppsInstallDeletedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V1AppsInstallUpdatedEventNotification)
+                {
+                    this.v1AppsInstallUpdated.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1AppsInstallUpdatedEventNotification>((Stripe.Events.V1AppsInstallUpdatedEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V1BalanceAvailableEventNotification)
                 {
                     this.v1BalanceAvailable.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1BalanceAvailableEventNotification>((Stripe.Events.V1BalanceAvailableEventNotification)eventNotification, client));
@@ -4968,10 +5029,6 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V1IssuingAuthorizationExpiredEventNotification)
                 {
                     this.v1IssuingAuthorizationExpired.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationExpiredEventNotification>((Stripe.Events.V1IssuingAuthorizationExpiredEventNotification)eventNotification, client));
-                }
-                else if (eventNotification is Stripe.Events.V1IssuingAuthorizationRequestEventNotification)
-                {
-                    this.v1IssuingAuthorizationRequest.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V1IssuingAuthorizationRequestEventNotification>((Stripe.Events.V1IssuingAuthorizationRequestEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V1IssuingAuthorizationReversedEventNotification)
                 {
@@ -5773,6 +5830,14 @@ namespace Stripe
                 {
                     this.v2BillingContractCanceled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCanceledEventNotification>((Stripe.Events.V2BillingContractCanceledEventNotification)eventNotification, client));
                 }
+                else if (eventNotification is Stripe.Events.V2BillingContractCancellationScheduledEventNotification)
+                {
+                    this.v2BillingContractCancellationScheduled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationScheduledEventNotification>((Stripe.Events.V2BillingContractCancellationScheduledEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification)
+                {
+                    this.v2BillingContractCancellationUnscheduled.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification>((Stripe.Events.V2BillingContractCancellationUnscheduledEventNotification)eventNotification, client));
+                }
                 else if (eventNotification is Stripe.Events.V2BillingContractCollectionBlockedEventNotification)
                 {
                     this.v2BillingContractCollectionBlocked.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractCollectionBlockedEventNotification>((Stripe.Events.V2BillingContractCollectionBlockedEventNotification)eventNotification, client));
@@ -5832,6 +5897,18 @@ namespace Stripe
                 else if (eventNotification is Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification)
                 {
                     this.v2BillingContractTermScheduledFeeServicePeriodStarted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification>((Stripe.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification)
+                {
+                    this.v2BillingContractTermTimeCommitmentEnded.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification>((Stripe.Events.V2BillingContractTermTimeCommitmentEndedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification)
+                {
+                    this.v2BillingContractTermTimeCommitmentRenewed.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification>((Stripe.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification)eventNotification, client));
+                }
+                else if (eventNotification is Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification)
+                {
+                    this.v2BillingContractTermTimeCommitmentStarted.Invoke(this, new StripeEventNotificationEventArgs<Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification>((Stripe.Events.V2BillingContractTermTimeCommitmentStartedEventNotification)eventNotification, client));
                 }
                 else if (eventNotification is Stripe.Events.V2BillingContractTermUpdatedEventNotification)
                 {

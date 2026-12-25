@@ -46,6 +46,13 @@ namespace Stripe.V2.MoneyManagement
         public string Currency { get; set; }
 
         /// <summary>
+        /// The SWIFT code of the intermediary bank, if present.
+        /// </summary>
+        [JsonProperty("intermediary_swift_code")]
+        [STJS.JsonPropertyName("intermediary_swift_code")]
+        public string IntermediarySwiftCode { get; set; }
+
+        /// <summary>
         /// The routing number of the bank account, if present.
         /// </summary>
         [JsonProperty("routing_number")]

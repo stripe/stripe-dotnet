@@ -10,7 +10,8 @@ namespace Stripe.V2.Billing.Contracts
     {
         /// <summary>
         /// Only return terms of this type, for example <c>pricing_override</c>.
-        /// One of: <c>pricing_override</c>, <c>recurring_price</c>, or <c>scheduled_fee</c>.
+        /// One of: <c>pricing_override</c>, <c>recurring_price</c>, <c>scheduled_fee</c>, or
+        /// <c>time_commitment</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>
