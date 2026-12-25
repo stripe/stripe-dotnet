@@ -234,6 +234,8 @@ namespace Stripe
         /// <c>payout.reconciliation_completed</c>, <c>payout.updated</c>, <c>person.created</c>,
         /// <c>person.deleted</c>, <c>person.updated</c>, <c>plan.created</c>, <c>plan.deleted</c>,
         /// <c>plan.updated</c>, <c>price.created</c>, <c>price.deleted</c>, <c>price.updated</c>,
+        /// <c>pricing_group.created</c>, <c>pricing_group.deleted</c>,
+        /// <c>pricing_group.updated</c>, <c>pricing_group_membership.updated</c>,
         /// <c>privacy.redaction_job.canceled</c>, <c>privacy.redaction_job.created</c>,
         /// <c>privacy.redaction_job.ready</c>, <c>privacy.redaction_job.succeeded</c>,
         /// <c>privacy.redaction_job.validation_error</c>, <c>product.created</c>,

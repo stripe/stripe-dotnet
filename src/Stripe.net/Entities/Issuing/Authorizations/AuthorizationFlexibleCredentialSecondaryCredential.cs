@@ -10,7 +10,7 @@ namespace Stripe.Issuing
     {
         /// <summary>
         /// The funding source that this credential can support.
-        /// One of: <c>credit</c>.
+        /// One of: <c>credit</c>, <c>debit</c>, or <c>prepaid</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

@@ -233,7 +233,10 @@ namespace Stripe
         public List<CustomerTaxIdDataOptions> TaxIdData { get; set; }
 
         /// <summary>
-        /// ID of the test clock to attach to the customer.
+        /// ID of the test clock to attach to the customer. By default, you can attach up to three
+        /// customers to each test clock. See <a
+        /// href="https://stripe.com/billing/testing/test-clocks/api-advanced-usage#restrictions">test
+        /// clock limits</a>.
         /// </summary>
         [JsonProperty("test_clock")]
         [STJS.JsonPropertyName("test_clock")]
