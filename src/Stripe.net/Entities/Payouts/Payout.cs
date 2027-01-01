@@ -413,8 +413,8 @@ namespace Stripe
         public PayoutTraceId TraceId { get; set; }
 
         /// <summary>
-        /// Can be <c>bank_account</c> or <c>card</c>.
-        /// One of: <c>bank_account</c>, or <c>card</c>.
+        /// Can be <c>bank_account</c>, <c>card</c>, or <c>payout_method</c>.
+        /// One of: <c>bank_account</c>, <c>card</c>, or <c>payout_method</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

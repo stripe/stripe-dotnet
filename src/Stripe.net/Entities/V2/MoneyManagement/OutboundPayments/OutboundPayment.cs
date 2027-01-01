@@ -61,9 +61,9 @@ namespace Stripe.V2.MoneyManagement
 
         /// <summary>
         /// The date when funds are expected to arrive in the payout method. This field is not set
-        /// if the payout method is in a <c>failed</c>, <c>canceled</c>, or <c>returned</c> state.
-        /// Represented as a RFC 3339 date &amp; time UTC value in millisecond precision, for
-        /// example: 2022-09-18T13:22:18.123Z.
+        /// if the OutboundPayment is in a <c>failed</c> or <c>returned</c> state. Represented as a
+        /// RFC 3339 date &amp; time UTC value in millisecond precision, for example:
+        /// 2022-09-18T13:22:18.123Z.
         /// </summary>
         [JsonProperty("expected_arrival_date")]
         [STJS.JsonPropertyName("expected_arrival_date")]

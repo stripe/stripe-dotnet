@@ -9,6 +9,13 @@ namespace Stripe.V2.Core
     public class AccountTokenCreateIdentityBusinessDetailsScriptNamesOptions : INestedOptions
     {
         /// <summary>
+        /// Chinese name. The registered name can't exceed 32 characters.
+        /// </summary>
+        [JsonProperty("chinese")]
+        [STJS.JsonPropertyName("chinese")]
+        public AccountTokenCreateIdentityBusinessDetailsScriptNamesChineseOptions Chinese { get; set; }
+
+        /// <summary>
         /// Kana name.
         /// </summary>
         [JsonProperty("kana")]

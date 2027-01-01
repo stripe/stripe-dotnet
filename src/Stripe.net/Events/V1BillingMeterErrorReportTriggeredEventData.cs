@@ -10,7 +10,7 @@ namespace Stripe.Events
     public class V1BillingMeterErrorReportTriggeredEventData : StripeEntity<V1BillingMeterErrorReportTriggeredEventData>
     {
         /// <summary>
-        /// Extra field included in the event's <c>data</c> when fetched from /v2/events.
+        /// Extra field included in the event's <c>data</c> when fetched from /v2/core/events.
         /// </summary>
         [JsonProperty("developer_message_summary")]
         [STJS.JsonPropertyName("developer_message_summary")]

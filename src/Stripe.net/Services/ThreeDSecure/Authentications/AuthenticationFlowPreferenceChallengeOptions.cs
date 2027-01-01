@@ -10,7 +10,8 @@ namespace Stripe.ThreeDSecure
     {
         /// <summary>
         /// Type of challenge flow you requested for this 3DS Authentication.
-        /// One of: <c>mandated</c>, or <c>preferred</c>.
+        /// One of: <c>issuer_requested</c>, <c>mandated</c>, <c>preferred</c>, or
+        /// <c>trust_list_prompt_requested</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

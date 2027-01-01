@@ -38,6 +38,14 @@ namespace Stripe
         public string Mandate { get; set; }
 
         /// <summary>
+        /// The payment reference for this transaction. Your customer's bank can use it to locate
+        /// the payment.
+        /// </summary>
+        [JsonProperty("payment_reference")]
+        [STJS.JsonPropertyName("payment_reference")]
+        public string PaymentReference { get; set; }
+
+        /// <summary>
         /// Sort code of the bank account. (e.g., <c>10-20-30</c>).
         /// </summary>
         [JsonProperty("sort_code")]

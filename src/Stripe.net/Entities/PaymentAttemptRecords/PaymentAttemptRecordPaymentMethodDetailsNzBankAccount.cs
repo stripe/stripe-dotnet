@@ -52,6 +52,14 @@ namespace Stripe
         public string Last4 { get; set; }
 
         /// <summary>
+        /// The payment reference for this transaction. Your customer's bank can use it to locate
+        /// the payment.
+        /// </summary>
+        [JsonProperty("payment_reference")]
+        [STJS.JsonPropertyName("payment_reference")]
+        public string PaymentReference { get; set; }
+
+        /// <summary>
         /// The suffix of the bank account number.
         /// </summary>
         [JsonProperty("suffix")]

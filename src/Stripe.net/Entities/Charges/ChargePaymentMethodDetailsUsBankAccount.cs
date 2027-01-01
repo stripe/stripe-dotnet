@@ -100,6 +100,14 @@ namespace Stripe
         public string PaymentReference { get; set; }
 
         /// <summary>
+        /// Reference number of the ACH return entry sent by the customer's bank when this payment
+        /// was returned.
+        /// </summary>
+        [JsonProperty("return_reference")]
+        [STJS.JsonPropertyName("return_reference")]
+        public string ReturnReference { get; set; }
+
+        /// <summary>
         /// Routing number of the bank account.
         /// </summary>
         [JsonProperty("routing_number")]

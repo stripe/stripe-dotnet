@@ -47,12 +47,13 @@ namespace Stripe.V2.Core
 
         /// <summary>
         /// The account or organization scopes that can supply events. Use this with
-        /// <c>enabled_events</c> to define the subscription. <c>@self</c>: Receive events from the
-        /// account that owns the event destination. <c>@accounts</c>: Receive events emitted from
-        /// other accounts you manage, including your v1 and v2 accounts.
-        /// <c>@organization_members</c>: Receive events from accounts directly linked to the
-        /// organization. <c>@organization_members/@accounts</c>: Receive events from all accounts
-        /// connected to any platform accounts in the organization.
+        /// <c>enabled_events</c> to define the subscription. When <c>event_payload</c> is
+        /// <c>snapshot</c>, you can specify only one scope in <c>events_from</c>. <c>@self</c>:
+        /// Receive events from the account that owns the event destination. <c>@accounts</c>:
+        /// Receive events emitted from other accounts you manage, including your v1 and v2
+        /// accounts. <c>@organization_members</c>: Receive events from accounts directly linked to
+        /// the organization. <c>@organization_members/@accounts</c>: Receive events from all
+        /// accounts connected to any platform accounts in the organization.
         /// </summary>
         [JsonProperty("events_from")]
         [STJS.JsonPropertyName("events_from")]
