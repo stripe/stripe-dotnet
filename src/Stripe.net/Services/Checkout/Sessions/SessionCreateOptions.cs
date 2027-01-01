@@ -20,7 +20,7 @@ namespace Stripe.Checkout
 
         /// <summary>
         /// Configure actions after a Checkout Session has expired. You can't set this parameter if
-        /// <c>ui_mode</c> is <c>elements</c>.
+        /// <c>ui_mode</c> is <c>elements</c> or <c>form</c>.
         /// </summary>
         [JsonProperty("after_expiration")]
         [STJS.JsonPropertyName("after_expiration")]
@@ -331,6 +331,13 @@ namespace Stripe.Checkout
 
         /// <summary>
         /// Generate a post-purchase Invoice for one-time payments.
+        ///
+        /// You can't use <c>invoice_creation</c> with manual capture. If you set
+        /// <c>payment_intent_data.capture_method</c> to <c>manual</c>, omit
+        /// <c>invoice_creation</c>. For supported payment methods, <a
+        /// href="https://docs.stripe.com/api/payment_intents/capture">capture the Session's
+        /// PaymentIntent</a> when its status is <c>requires_capture</c> and before the
+        /// authorization expires.
         /// </summary>
         [JsonProperty("invoice_creation")]
         [STJS.JsonPropertyName("invoice_creation")]

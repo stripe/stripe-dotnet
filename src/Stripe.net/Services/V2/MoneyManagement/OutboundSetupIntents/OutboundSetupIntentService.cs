@@ -69,7 +69,7 @@ namespace Stripe.V2.MoneyManagement
         }
 
         /// <summary>
-        /// Create an OutboundSetupIntent object from a bank account token.
+        /// Create an Outbound Setup Intent object from a token.
         /// </summary>
         public virtual OutboundSetupIntent CreateFromToken(OutboundSetupIntentCreateFromTokenOptions options = null, RequestOptions requestOptions = null)
         {
@@ -77,7 +77,7 @@ namespace Stripe.V2.MoneyManagement
         }
 
         /// <summary>
-        /// Create an OutboundSetupIntent object from a bank account token.
+        /// Create an Outbound Setup Intent object from a token.
         /// </summary>
         public virtual Task<OutboundSetupIntent> CreateFromTokenAsync(OutboundSetupIntentCreateFromTokenOptions options = null, RequestOptions requestOptions = null, CancellationToken cancellationToken = default)
         {

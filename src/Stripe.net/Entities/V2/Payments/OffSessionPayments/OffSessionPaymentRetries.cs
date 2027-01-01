@@ -16,7 +16,8 @@ namespace Stripe.V2.Payments
         public long Attempts { get; set; }
 
         /// <summary>
-        /// Whether retries are enabled for this OffSessionPayment.
+        /// Whether Stripe retries this payment if an attempt fails, following the retry settings in
+        /// your Dashboard. If <c>false</c>, the payment fails after a single unsuccessful attempt.
         /// </summary>
         [JsonProperty("enabled")]
         [STJS.JsonPropertyName("enabled")]

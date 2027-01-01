@@ -10,7 +10,7 @@ namespace Stripe.Treasury
     public class FinancialAccountFeaturesFinancialAddressesAba : StripeEntity<FinancialAccountFeaturesFinancialAddressesAba>
     {
         /// <summary>
-        /// Requested bank partner for this Financial Account.
+        /// Bank partner requested for this FinancialAccount's ABA FinancialAddress.
         /// One of: <c>evolve</c>, <c>fifth_third</c>, or <c>goldman_sachs</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.

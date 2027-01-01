@@ -10,7 +10,7 @@ namespace Stripe.V2.Core.Vault
     {
         /// <summary>
         /// The request and response body format.
-        /// One of: <c>FORM_URLENCODED</c>, or <c>JSON</c>.
+        /// One of: <c>FORM_URLENCODED</c>, <c>JSON</c>, or <c>XML</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

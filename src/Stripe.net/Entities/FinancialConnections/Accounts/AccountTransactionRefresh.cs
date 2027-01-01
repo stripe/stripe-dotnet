@@ -38,6 +38,18 @@ namespace Stripe.FinancialConnections
         public DateTime? NextRefreshAvailableAt { get; set; }
 
         /// <summary>
+        /// The lookback mode configured for the platform when this refresh was requested:
+        /// <c>extended</c> or <c>standard</c>. This is not a guarantee of the transaction history
+        /// range actually retrieved.
+        /// One of: <c>extended</c>, or <c>standard</c>.
+        ///
+        /// This enum can grow over time; additional values may be added in the future.
+        /// </summary>
+        [JsonProperty("requested_lookback")]
+        [STJS.JsonPropertyName("requested_lookback")]
+        public string RequestedLookback { get; set; }
+
+        /// <summary>
         /// The status of the last refresh attempt.
         /// One of: <c>failed</c>, <c>pending</c>, or <c>succeeded</c>.
         ///

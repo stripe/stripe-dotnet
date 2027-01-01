@@ -23338,7 +23338,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/vault/outbound_routes",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.Vault.OutboundRoutes;
             Stripe.V2.StripeList<Stripe.V2.Core.Vault.OutboundRoute> outboundRoutes = service
@@ -23355,7 +23355,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/vault/outbound_routes",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.Vault.OutboundRoutes;
             Stripe.V2.StripeList<Stripe.V2.Core.Vault.OutboundRoute> outboundRoutes = await service
@@ -23372,7 +23372,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/vault/outbound_routes",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.Vault.OutboundRoutes;
             var outboundRoute = service.ListAutoPaging().First();
@@ -23388,7 +23388,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/vault/outbound_routes",
                 (HttpStatusCode)200,
-                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
+                "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.Vault.OutboundRoutes;
             var outboundRoute = await service.ListAutoPagingAsync()
@@ -23405,10 +23405,10 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/vault/outbound_routes",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
             var options = new Stripe.V2.Core.Vault.OutboundRouteCreateOptions
             {
-                ContentType = "FORM_URLENCODED",
+                ContentType = "JSON",
                 Host = "host",
                 Name = "name",
                 Operation = new Stripe.V2.Core.Vault.OutboundRouteCreateOperationOptions
@@ -23432,10 +23432,10 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/vault/outbound_routes",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
             var options = new Stripe.V2.Core.Vault.OutboundRouteCreateOptions
             {
-                ContentType = "FORM_URLENCODED",
+                ContentType = "JSON",
                 Host = "host",
                 Name = "name",
                 Operation = new Stripe.V2.Core.Vault.OutboundRouteCreateOperationOptions
@@ -23492,7 +23492,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/vault/outbound_routes/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.Vault.OutboundRoutes;
             Stripe.V2.Core.Vault.OutboundRoute outboundRoute = service.Get(
@@ -23509,7 +23509,7 @@ namespace StripeTests
                 HttpMethod.Get,
                 "/v2/core/vault/outbound_routes/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.Vault.OutboundRoutes;
             Stripe.V2.Core.Vault.OutboundRoute outboundRoute = await service
@@ -23526,7 +23526,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/vault/outbound_routes/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
             var options = new Stripe.V2.Core.Vault.OutboundRouteUpdateOptions();
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.Vault.OutboundRoutes;
@@ -23545,7 +23545,7 @@ namespace StripeTests
                 HttpMethod.Post,
                 "/v2/core/vault/outbound_routes/id_123",
                 (HttpStatusCode)200,
-                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
+                "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}");
             var options = new Stripe.V2.Core.Vault.OutboundRouteUpdateOptions();
             var client = new StripeClient(this.Requestor);
             var service = client.V2.Core.Vault.OutboundRoutes;

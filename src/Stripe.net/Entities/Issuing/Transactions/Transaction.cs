@@ -261,6 +261,13 @@ namespace Stripe.Issuing
         #endregion
 
         /// <summary>
+        /// Details about the credential used on this transaction, if flexed.
+        /// </summary>
+        [JsonProperty("flexible_credential")]
+        [STJS.JsonPropertyName("flexible_credential")]
+        public TransactionFlexibleCredential FlexibleCredential { get; set; }
+
+        /// <summary>
         /// If the object exists in live mode, the value is <c>true</c>. Otherwise, the value is
         /// <c>false</c>, including for objects in a sandbox.
         /// </summary>

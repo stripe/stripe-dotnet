@@ -179,6 +179,8 @@ namespace Stripe
                 { "price", typeof(Price) },
                 { "pricing_experiment", typeof(PricingExperiment) },
                 { "pricing_experiment_assignment", typeof(PricingExperimentAssignment) },
+                { "pricing_group", typeof(PricingGroup) },
+                { "pricing_group_membership", typeof(PricingGroupMembership) },
                 { "privacy.redaction_job", typeof(Privacy.RedactionJob) },
                 {
                     "privacy.redaction_job_validation_error", typeof(

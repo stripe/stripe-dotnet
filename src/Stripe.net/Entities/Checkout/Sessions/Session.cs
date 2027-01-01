@@ -402,7 +402,10 @@ namespace Stripe.Checkout
         public List<SessionItem> Items { get; set; }
 
         /// <summary>
-        /// The line items purchased by the customer.
+        /// The line items purchased by the customer. When expanded, this list includes only the
+        /// first 10 items. Check <c>has_more</c> and use the <a
+        /// href="https://stripe.com/api/checkout/sessions/line_items">list line items endpoint</a>
+        /// to retrieve the remaining items.
         /// </summary>
         [JsonProperty("line_items")]
         [STJS.JsonPropertyName("line_items")]
