@@ -41,6 +41,15 @@ namespace Stripe.V2.Data
         public DateTime Created { get; set; } = Stripe.Infrastructure.DateTimeUtils.UnixEpoch;
 
         /// <summary>
+        /// Execution duration, rounded to the nearest second, including engine queuing and result
+        /// streaming. Excludes time queued before submission to the query engine and subsequent
+        /// result-file preparation. Null while running or when execution timing is unavailable.
+        /// </summary>
+        [JsonProperty("execution_seconds")]
+        [STJS.JsonPropertyName("execution_seconds")]
+        public long? ExecutionSeconds { get; set; }
+
+        /// <summary>
         /// The file format of the result.
         /// One of: <c>csv</c>.
         ///
@@ -123,5 +132,12 @@ namespace Stripe.V2.Data
         [JsonProperty("status_details")]
         [STJS.JsonPropertyName("status_details")]
         public ReportRunStatusDetails StatusDetails { get; set; }
+
+        /// <summary>
+        /// Timestamps of when the <c>ReportRun</c> entered each terminal status.
+        /// </summary>
+        [JsonProperty("status_transitions")]
+        [STJS.JsonPropertyName("status_transitions")]
+        public ReportRunStatusTransitions StatusTransitions { get; set; }
     }
 }

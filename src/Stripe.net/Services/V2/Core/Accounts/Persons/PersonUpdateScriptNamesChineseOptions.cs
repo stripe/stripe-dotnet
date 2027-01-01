@@ -1,0 +1,25 @@
+// File generated from our OpenAPI spec
+namespace Stripe.V2.Core.Accounts
+{
+    using Newtonsoft.Json;
+    using Stripe.Infrastructure;
+    using STJS = System.Text.Json.Serialization;
+
+    [STJS.JsonConverter(typeof(STJStripeOptionsConverter))]
+    public class PersonUpdateScriptNamesChineseOptions : INestedOptions
+    {
+        /// <summary>
+        /// The person's first or given name.
+        /// </summary>
+        [JsonProperty("given_name")]
+        [STJS.JsonPropertyName("given_name")]
+        public string GivenName { get; set; }
+
+        /// <summary>
+        /// The person's last or family name.
+        /// </summary>
+        [JsonProperty("surname")]
+        [STJS.JsonPropertyName("surname")]
+        public string Surname { get; set; }
+    }
+}

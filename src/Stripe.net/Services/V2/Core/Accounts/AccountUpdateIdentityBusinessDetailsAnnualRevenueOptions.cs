@@ -9,7 +9,8 @@ namespace Stripe.V2.Core
     public class AccountUpdateIdentityBusinessDetailsAnnualRevenueOptions : INestedOptions
     {
         /// <summary>
-        /// A non-negative integer representing the amount in the smallest currency unit.
+        /// The amount, as a non-negative integer <c>value</c> in the smallest currency unit and its
+        /// <c>currency</c>.
         /// </summary>
         [JsonProperty("amount")]
         [STJS.JsonPropertyName("amount")]

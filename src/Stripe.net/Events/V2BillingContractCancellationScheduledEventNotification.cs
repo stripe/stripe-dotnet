@@ -7,11 +7,11 @@ namespace Stripe.Events
     using STJS = System.Text.Json.Serialization;
 
     /// <summary>
-    /// Represents a synchronous request for authorization, see <a
-    /// href="https://docs.stripe.com/issuing/purchases/authorizations#authorization-handling">Using
-    /// your integration to handle authorization requests</a>.
+    /// Occurs when cancellation of a Contract is scheduled or rescheduled for a future
+    /// timestamp. Not emitted for immediate cancellation, failed scheduling, or <c>draft</c>
+    /// Contracts.
     /// </summary>
-    public class V1IssuingAuthorizationRequestEventNotification : V2.Core.EventNotification
+    public class V2BillingContractCancellationScheduledEventNotification : V2.Core.EventNotification
     {
         /// <summary>
         /// Object containing the reference to API resource relevant to the event.
@@ -24,27 +24,27 @@ namespace Stripe.Events
         /// Asynchronously retrieves the related object from the API. Make an API request on every
         /// call.
         /// </summary>
-        public Task<Issuing.Authorization> FetchRelatedObjectAsync()
+        public Task<V2.Billing.Contract> FetchRelatedObjectAsync()
         {
-            return this.FetchRelatedObjectAsync<Issuing.Authorization>(this.RelatedObject);
+            return this.FetchRelatedObjectAsync<V2.Billing.Contract>(this.RelatedObject);
         }
 
         /// <summary>
         /// Retrieves the related object from the API. Make an API request on every call.
         /// </summary>
-        public Issuing.Authorization FetchRelatedObject()
+        public V2.Billing.Contract FetchRelatedObject()
         {
-            return this.FetchRelatedObject<Issuing.Authorization>(this.RelatedObject);
+            return this.FetchRelatedObject<V2.Billing.Contract>(this.RelatedObject);
         }
 
-        public V1IssuingAuthorizationRequestEvent FetchEvent()
+        public V2BillingContractCancellationScheduledEvent FetchEvent()
         {
-            return this.FetchEvent<V1IssuingAuthorizationRequestEvent>();
+            return this.FetchEvent<V2BillingContractCancellationScheduledEvent>();
         }
 
-        public Task<V1IssuingAuthorizationRequestEvent> FetchEventAsync()
+        public Task<V2BillingContractCancellationScheduledEvent> FetchEventAsync()
         {
-            return this.FetchEventAsync<V1IssuingAuthorizationRequestEvent>();
+            return this.FetchEventAsync<V2BillingContractCancellationScheduledEvent>();
         }
     }
 }

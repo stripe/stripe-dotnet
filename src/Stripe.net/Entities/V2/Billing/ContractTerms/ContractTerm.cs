@@ -83,10 +83,18 @@ namespace Stripe.V2.Billing
         public ContractTermScheduledFee ScheduledFee { get; set; }
 
         /// <summary>
+        /// Present when <c>type</c> is <c>time_commitment</c>.
+        /// </summary>
+        [JsonProperty("time_commitment")]
+        [STJS.JsonPropertyName("time_commitment")]
+        public ContractTermTimeCommitment TimeCommitment { get; set; }
+
+        /// <summary>
         /// The kind of term. The attribute with the same name as the type holds the term's details.
         /// For example, if <c>type</c> is <c>recurring_price</c>, then <c>recurring_price</c> holds
         /// the details of the term.
-        /// One of: <c>pricing_override</c>, <c>recurring_price</c>, or <c>scheduled_fee</c>.
+        /// One of: <c>pricing_override</c>, <c>recurring_price</c>, <c>scheduled_fee</c>, or
+        /// <c>time_commitment</c>.
         ///
         /// This enum can grow over time; additional values may be added in the future.
         /// </summary>

@@ -31,7 +31,7 @@ namespace Stripe.V2.Core
         public AccountCreateIdentityBusinessDetailsAnnualRevenueOptions AnnualRevenue { get; set; }
 
         /// <summary>
-        /// A document verifying the business.
+        /// Documents that may be submitted to satisfy various informational requests.
         /// </summary>
         [JsonProperty("documents")]
         [STJS.JsonPropertyName("documents")]

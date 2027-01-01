@@ -54,6 +54,13 @@ namespace Stripe.V2.Billing
         public ContractBillingSettings BillingSettings { get; set; }
 
         /// <summary>
+        /// Details around the contract's cancellation, if applicable.
+        /// </summary>
+        [JsonProperty("cancellation")]
+        [STJS.JsonPropertyName("cancellation")]
+        public ContractCancellation Cancellation { get; set; }
+
+        /// <summary>
         /// Whether the customer is up to date with payments for the contract's invoices.
         /// One of: <c>blocked</c>, <c>current</c>, <c>past_due</c>, or <c>unpaid</c>.
         ///
@@ -143,7 +150,7 @@ namespace Stripe.V2.Billing
         /// </summary>
         [JsonProperty("terms")]
         [STJS.JsonPropertyName("terms")]
-        public ContractTerms Terms { get; set; }
+        public V2.StripeList<ContractTerm> Terms { get; set; }
 
         /// <summary>
         /// The test clock this contract's customer is attached to, if any.

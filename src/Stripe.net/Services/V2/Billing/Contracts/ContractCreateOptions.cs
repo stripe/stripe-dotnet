@@ -20,8 +20,11 @@ namespace Stripe.V2.Billing
         public ContractCreateBillingCycleAnchorOptions BillingCycleAnchor { get; set; }
 
         /// <summary>
-        /// The billing settings for the contract. In the flat format, omitting these settings or
-        /// collection_method defaults collection_method to charge_automatically.
+        /// Customize how Stripe calculates and collects the contract's invoices. All settings are
+        /// optional. If you omit <c>collection_method</c>, Stripe charges the customer's payment
+        /// method automatically (<c>charge_automatically</c>). Settings that you omit fall back to
+        /// the defaults of the customer and your account, where they apply. If you omit <c>tax</c>,
+        /// Stripe doesn't calculate tax (<c>off</c>).
         /// </summary>
         [JsonProperty("billing_settings")]
         [STJS.JsonPropertyName("billing_settings")]

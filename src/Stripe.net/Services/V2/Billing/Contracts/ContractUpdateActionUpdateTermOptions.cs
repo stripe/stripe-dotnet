@@ -65,6 +65,13 @@ namespace Stripe.V2.Billing
         [STJS.JsonPropertyName("term")]
         public ContractUpdateActionUpdateTermTermOptions Term { get; set; }
 
+        /// <summary>
+        /// Must match the existing term's type. The time commitment type is immutable.
+        /// </summary>
+        [JsonProperty("time_commitment")]
+        [STJS.JsonPropertyName("time_commitment")]
+        public ContractUpdateActionUpdateTermTimeCommitmentOptions TimeCommitment { get; set; }
+
         bool IHasSetTracking.IsPropertySet(string propertyName)
         {
             return this.SetTracker.IsSet(propertyName);

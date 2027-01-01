@@ -31,6 +31,13 @@ namespace Stripe.V2.Billing
         public ContractUpdateBillingSettingsOptions BillingSettings { get; set; }
 
         /// <summary>
+        /// Update scheduled cancellation. Applies before term actions.
+        /// </summary>
+        [JsonProperty("cancellation")]
+        [STJS.JsonPropertyName("cancellation")]
+        public ContractUpdateCancellationOptions Cancellation { get; set; }
+
+        /// <summary>
         /// Your own reference number for the contract, for example <c>C-2026-0001</c>. You can
         /// change it only while the contract is a <c>draft</c>. It must be unique among your
         /// <c>draft</c> and <c>active</c> contracts. Maximum length of 200 characters.

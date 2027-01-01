@@ -63,6 +63,13 @@ namespace Stripe.V2.MoneyManagement
         public string Fingerprint { get; set; }
 
         /// <summary>
+        /// The SWIFT code of the intermediary bank, if present.
+        /// </summary>
+        [JsonProperty("intermediary_swift_code")]
+        [STJS.JsonPropertyName("intermediary_swift_code")]
+        public string IntermediarySwiftCode { get; set; }
+
+        /// <summary>
         /// The last 4 digits of the account number.
         /// </summary>
         [JsonProperty("last4")]
